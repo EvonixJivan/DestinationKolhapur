@@ -51,54 +51,58 @@ class _HistoricalMonumentsDetailsState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        title: Text(
-          widget.app_title,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: AppColors.textColor,
-              fontFamily: 'segoe-ui',
-              fontWeight: FontWeight.w600,
-              fontSize: 18),
-        ),
-        leading: IconButton(
-          icon: Icon(FontAwesomeIcons.chevronLeft,
-              color: AppColors.hometextColor, size: 18),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
-            child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.btnTextColor,
-      ),
-      body: Stack(
-        children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
-            child: ListView(
-              children: [
-                CardHistoricalMomentsDetails(
-                  app_title: widget.app_title,
-                  headintTitle: widget.title,
-                  hours: '',
-                  paraText: widget.description,
-                  address: 'New Palace, Kolhapur, Maharashtra 416003',
-                  image: AppAssetsConstants.historical_momentColor,
-                  masterImagesList: widget.masterImagesListNew,
-                  dataList: widget.dataList,
-                  map_url: widget.map_url,
-                  apple_url: widget.apple_url,
-                ),
-              ],
-            ),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          title: Text(
+            widget.app_title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: AppColors.textColor,
+                fontFamily: 'segoe-ui',
+                fontWeight: FontWeight.w600,
+                fontSize: 18),
           ),
-        ],
+          leading: IconButton(
+            icon: Icon(FontAwesomeIcons.chevronLeft,
+                color: AppColors.hometextColor, size: 18),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          centerTitle: true,
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.btnTextColor,
+        ),
+        body: Stack(
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
+              child: ListView(
+                children: [
+                  CardHistoricalMomentsDetails(
+                    app_title: widget.app_title,
+                    headintTitle: widget.title,
+                    hours: '',
+                    paraText: widget.description,
+                    address: 'New Palace, Kolhapur, Maharashtra 416003',
+                    image: AppAssetsConstants.historical_momentColor,
+                    masterImagesList: widget.masterImagesListNew,
+                    dataList: widget.dataList,
+                    map_url: widget.map_url,
+                    apple_url: widget.apple_url,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

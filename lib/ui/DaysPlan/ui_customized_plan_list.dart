@@ -1,10 +1,7 @@
 import 'dart:convert';
-import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
-import 'dart:typed_data';
 import 'dart:ui';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -12,18 +9,11 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart';
 import 'package:intl/intl.dart';
-import 'package:kolhapur_tourism/ui/Cards/card_Historical_moments.dart';
-import 'package:kolhapur_tourism/ui/Dashboard/dashboard.dart';
 import 'package:kolhapur_tourism/ui/DaysPlan/LocationTrailModel.dart';
 import 'package:kolhapur_tourism/ui/DaysPlan/crd_customized_plan.dart';
-import 'package:kolhapur_tourism/ui/DaysPlan/crd_days_plan.dart';
 import 'package:kolhapur_tourism/ui/DaysPlan/crd_sub_category.dart';
 import 'package:kolhapur_tourism/ui/DaysPlan/model_cusomized_plan.dart';
-import 'package:kolhapur_tourism/ui/DaysPlan/pdf_api.dart';
-import 'package:kolhapur_tourism/ui/DaysPlan/ui_web_location_trail.dart';
 import 'package:kolhapur_tourism/ui/Location_Trail/ui_web_view_customize_trail_iOS.dart';
-import 'package:kolhapur_tourism/ui/historica_monuments/model_historical_list_call_back.dart';
-import 'package:kolhapur_tourism/ui/historica_monuments/ui_historical_moments.dart';
 import 'package:kolhapur_tourism/ui/waysToTravel/card_WaysToTravel.dart';
 import 'package:kolhapur_tourism/util/analytics_GA4.dart';
 import 'package:kolhapur_tourism/util/app_util.dart';
@@ -34,20 +24,15 @@ import 'package:kolhapur_tourism/util/size_config.dart';
 import 'package:kolhapur_tourism/util/user_preferences.dart';
 import 'package:location/location.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:screenshot/screenshot.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:geolocator/geolocator.dart';
 // import 'package:flutter_downloader/flutter_downloader.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:open_file/open_file.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:path/path.dart' as path;
 // import 'package:downloads_path_provider_28/downloads_path_provider_28.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class CustomizedPlanlist extends StatefulWidget {
   final double startLat, startLng, endLat, endLng;
@@ -234,375 +219,379 @@ class _CustomizedPlanlistState extends State<CustomizedPlanlist> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          title: Text(
-            'Customized Plan',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                color: AppColors.textColor,
-                fontFamily: 'segoe-ui',
-                fontWeight: FontWeight.w600,
-                fontSize: 18),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+          appBar: AppBar(
+            title: Text(
+              'Customized Plan',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: AppColors.textColor,
+                  fontFamily: 'segoe-ui',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18),
+            ),
+            leading: IconButton(
+              icon: Icon(FontAwesomeIcons.chevronLeft,
+                  color: AppColors.hometextColor, size: 18),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            centerTitle: true,
+            // bottom: PreferredSize(
+            //     child: Container(
+            //       color: AppColors.btnPinkColor,
+            //       height: 4.0,
+            //     ),
+            //     preferredSize: Size.fromHeight(4.0)),
+            backgroundColor: AppColors.appBarColor,
           ),
-          leading: IconButton(
-            icon: Icon(FontAwesomeIcons.chevronLeft,
-                color: AppColors.hometextColor, size: 18),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-          centerTitle: true,
-          // bottom: PreferredSize(
-          //     child: Container(
-          //       color: AppColors.btnPinkColor,
-          //       height: 4.0,
-          //     ),
-          //     preferredSize: Size.fromHeight(4.0)),
-          backgroundColor: AppColors.appBarColor,
-        ),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 0, 8),
-              child: Column(
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.greyAccountTextColor,
-                              alignment: Alignment.center),
-                          child: const Text(
-                            'Step 1',
-                            style: TextStyle(
-                              letterSpacing: 0.8,
-                              fontFamily: 'segoe-ui',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                              color: Color(0xFFFFFFFF),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.greyAccountTextColor,
-                              alignment: Alignment.center),
-                          child: const Text(
-                            'Step 2',
-                            style: TextStyle(
-                              letterSpacing: 0.8,
-                              fontFamily: 'segoe-ui',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                              color: Color(0xFFFFFFFF),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.btnPinkColor,
-                              alignment: Alignment.center),
-                          child: const Text(
-                            'Step 3',
-                            style: TextStyle(
-                              letterSpacing: 0.8,
-                              fontFamily: 'segoe-ui',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                              color: Color(0xFFFFFFFF),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  Row(
-                    children: [
-                      Text(
-                        'For Trip details and Map trail',
-                        style: TextStyle(
-                            color: AppColors.textColor,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16),
-                      ),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Container(
-                                height: 40,
-                                width: 100,
-                                //margin: EdgeInsets.fromLTRB(40, 0, 0, 0),
-                                color: AppColors.btnPinkColor,
-                                child: Row(
-                                  children: [
-                                    const Padding(
-                                      padding:
-                                          EdgeInsets.fromLTRB(4, 0, 0, 0),
-                                      child: Icon(
-                                        Icons.my_location,
-                                        size: 18,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    TextButton(
-                                      onPressed: () {
-                                        // print(body);
-                                        // if (Platform.isAndroid) {
-                                        //   print(
-                                        //       '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=${body}');
-                                        //   Navigator.push(
-                                        //     context,
-                                        //     MaterialPageRoute(
-                                        //         builder: (context) =>
-                                        //             LocationTrailsWebView(
-                                        //                 title: '',
-                                        //                 url:
-                                        //                     '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=${body}')),
-                                        //   );
-                                        // } else {
-                                        //   print(
-                                        //       '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=${body}');
-                                        //   Navigator.push(
-                                        //     context,
-                                        //     MaterialPageRoute(
-                                        //         builder: (context) =>
-                                        //             CustomizeTrailWebViewIOS(
-                                        //                 title: '',
-                                        //                 url:
-                                        //                     'https://democheck.in/kolhapur_tourism/map-route.php?lat=18.60012754144917&long=73.76316438314372&station=[{%22lat%22:%2216.889434913475004%22,%22lng%22:%2273.81137340094365%22},{%22lat%22:%2216.803737922848313%22,%22lng%22:%2274.12861630468831%22},{%22lat%22:%2216.732508414439835%22,%22lng%22:%2274.2389297659487%22},{%22lat%22:%2216.46452279130656%22,%22lng%22:%2274.07846249844913%22},{%22lat%22:%2215.90255%22,%22lng%22:%2274.38436%22}]'
-                                        //                 // '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=${body}'
-                                        //                 )),
-                                        //   );
-                                        // }
-                                        print(body1);
-                                        // if (Platform.isAndroid) {
-                                        //   FirebaseAnalyticsGA4()
-                                        //       .setCurrentScreen(
-                                        //           "LocationTrailsWebView",
-                                        //           "CustomizedPlanlistScreen");
-                                        //   FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                        //       'customizedPlanlistSn_clickhere_btn_click',
-                                        //       'CustomizedPlanlistScreen',
-                                        //       'CustomizedPlanlistScreen click here button click');
-                                        //   Navigator.push(
-                                        //     context,
-                                        //     MaterialPageRoute(
-                                        //         builder: (context) =>
-                                        //             LocationTrailsWebView(
-                                        //                 title: '',
-                                        //                 url:
-                                        //                     '${googleUrl}lat=${widget.startLat}&long=${widget.startLng}&station=${body1}')),
-                                        //   );
-                                        // } else {
-                                        FirebaseAnalyticsGA4().setCurrentScreen(
-                                            "CustomizeTrailWebViewIOS",
-                                            "CustomizedPlanlistScreen");
-                                        FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                            'customizedPlanlistSn_clickhere_btn_click',
-                                            'CustomizedPlanlistScreen',
-                                            'CustomizedPlanlistScreen click here button click');
-                                        print(
-                                            'G1--->${googleUrl}lat=${widget.startLat}&long=${widget.startLng}&station=$body1');
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  CustomizeTrailWebViewIOS(
-                                                      title: '',
-                                                      url:
-                                                          '${googleUrl}lat=${widget.startLat}&long=${widget.startLng}&station=$body1')),
-                                        );
-                                        // /}
-                                      },
-                                      child: const Text(
-                                        'Click Here',
-                                        style: TextStyle(
-                                            color: Colors.white,
-                                            fontFamily: 'segoe-ui',
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 12),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+          body: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 0, 8),
+                child: Column(
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.greyAccountTextColor,
+                                alignment: Alignment.center),
+                            child: const Text(
+                              'Step 1',
+                              style: TextStyle(
+                                letterSpacing: 0.8,
+                                fontFamily: 'segoe-ui',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                color: Color(0xFFFFFFFF),
                               ),
-                            ],
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  // Padding(
-                  //   padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                  //   child: Row(
-                  //     mainAxisAlignment: MainAxisAlignment.center,
-                  //     children: [
-                  //       Container(
-                  //         height: 40,
-                  //         width: 100,
-                  //         //margin: EdgeInsets.fromLTRB(40, 0, 0, 0),
-                  //         color: AppColors.btnPinkColor,
-                  //         child: Row(
-                  //           children: [
-                  //             Padding(
-                  //               padding: const EdgeInsets.fromLTRB(4, 0, 0, 0),
-                  //               child: Icon(
-                  //                 Icons.my_location,
-                  //                 size: 18,
-                  //                 color: Colors.white,
-                  //               ),
-                  //             ),
-                  //             TextButton(
-                  //               onPressed: () async {
-                  //                 //      createSingleTextPDF();
-                  //                 createmultipleTextPdf(dataList);
-                  //
-                  //                 // print(await file.readAsString());
-                  //                 //  _download("_fileName", "pathFile.pdf");
-                  //                 print("fifnishpdf");
-                  //               },
-                  //               child: const Text(
-                  //                 'PDF',
-                  //                 style: TextStyle(
-                  //                     color: Colors.white,
-                  //                     fontFamily: 'segoe-ui',
-                  //                     fontWeight: FontWeight.w600,
-                  //                     fontSize: 12),
-                  //               ),
-                  //             ),
-                  //           ],
-                  //         ),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-                ],
-              ),
-            ),
-            SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-                child: Column(children: [
-                  // ConstrainedBox(constraints:
-                  // new BoxConstraints(
-                  //  minHeight: 5.0,
-                  //  maxHeight: 30.0,),
-
-                  // )
-
-                  SizedBox(
-                    height: SizeConfig.heightMultiplier * 70,
-                    child: dataList != null && dataList!.isNotEmpty
-                        ? ListView.builder(
-                            itemCount: dataList!.length,
-                            itemBuilder: (context, index) {
-                              return GestureDetector(
-                                onTap: () {},
-                                child: CrdCustomizedPlan(
-                                  Visitcount: countArray[index],
-                                  app_title: 'Customized Plan',
-                                  headintTitle: dataList![index].title,
-                                  btnText: "Direction",
-                                  paraText: dataList![index].description,
-                                  subText: 'Historical Monuments',
-                                  map_url: dataList![index].map_url,
-                                  masterImagesList:
-                                      dataList![index].master_images,
-                                  dataList: dataList,
-                                ),
-                              );
-                            },
-                          )
-                        : const Center(
-                            child: Text(""),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.greyAccountTextColor,
+                                alignment: Alignment.center),
+                            child: const Text(
+                              'Step 2',
+                              style: TextStyle(
+                                letterSpacing: 0.8,
+                                fontFamily: 'segoe-ui',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                color: Color(0xFFFFFFFF),
+                              ),
+                            ),
                           ),
-                  ),
-                ]),
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.btnPinkColor,
+                                alignment: Alignment.center),
+                            child: const Text(
+                              'Step 3',
+                              style: TextStyle(
+                                letterSpacing: 0.8,
+                                fontFamily: 'segoe-ui',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                color: Color(0xFFFFFFFF),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Row(
+                      children: [
+                        Text(
+                          'For Trip details and Map trail',
+                          style: TextStyle(
+                              color: AppColors.textColor,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16),
+                        ),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  height: 40,
+                                  width: 110,
+                                  //margin: EdgeInsets.fromLTRB(40, 0, 0, 0),
+                                  color: AppColors.btnPinkColor,
+                                  child: Row(
+                                    children: [
+                                      const Padding(
+                                        padding:
+                                            EdgeInsets.fromLTRB(4, 0, 0, 0),
+                                        child: Icon(
+                                          Icons.my_location,
+                                          size: 18,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      TextButton(
+                                        onPressed: () {
+                                          // print(body);
+                                          // if (Platform.isAndroid) {
+                                          //   print(
+                                          //       '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=${body}');
+                                          //   Navigator.push(
+                                          //     context,
+                                          //     MaterialPageRoute(
+                                          //         builder: (context) =>
+                                          //             LocationTrailsWebView(
+                                          //                 title: '',
+                                          //                 url:
+                                          //                     '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=${body}')),
+                                          //   );
+                                          // } else {
+                                          //   print(
+                                          //       '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=${body}');
+                                          //   Navigator.push(
+                                          //     context,
+                                          //     MaterialPageRoute(
+                                          //         builder: (context) =>
+                                          //             CustomizeTrailWebViewIOS(
+                                          //                 title: '',
+                                          //                 url:
+                                          //                     'https://democheck.in/kolhapur_tourism/map-route.php?lat=18.60012754144917&long=73.76316438314372&station=[{%22lat%22:%2216.889434913475004%22,%22lng%22:%2273.81137340094365%22},{%22lat%22:%2216.803737922848313%22,%22lng%22:%2274.12861630468831%22},{%22lat%22:%2216.732508414439835%22,%22lng%22:%2274.2389297659487%22},{%22lat%22:%2216.46452279130656%22,%22lng%22:%2274.07846249844913%22},{%22lat%22:%2215.90255%22,%22lng%22:%2274.38436%22}]'
+                                          //                 // '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=${body}'
+                                          //                 )),
+                                          //   );
+                                          // }
+                                          print(body1);
+                                          // if (Platform.isAndroid) {
+                                          //   FirebaseAnalyticsGA4()
+                                          //       .setCurrentScreen(
+                                          //           "LocationTrailsWebView",
+                                          //           "CustomizedPlanlistScreen");
+                                          //   FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                          //       'customizedPlanlistSn_clickhere_btn_click',
+                                          //       'CustomizedPlanlistScreen',
+                                          //       'CustomizedPlanlistScreen click here button click');
+                                          //   Navigator.push(
+                                          //     context,
+                                          //     MaterialPageRoute(
+                                          //         builder: (context) =>
+                                          //             LocationTrailsWebView(
+                                          //                 title: '',
+                                          //                 url:
+                                          //                     '${googleUrl}lat=${widget.startLat}&long=${widget.startLng}&station=${body1}')),
+                                          //   );
+                                          // } else {
+                                          FirebaseAnalyticsGA4().setCurrentScreen(
+                                              "CustomizeTrailWebViewIOS",
+                                              "CustomizedPlanlistScreen");
+                                          FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                              'customizedPlanlistSn_clickhere_btn_click',
+                                              'CustomizedPlanlistScreen',
+                                              'CustomizedPlanlistScreen click here button click');
+                                          print(
+                                              'G1--->${googleUrl}lat=${widget.startLat}&long=${widget.startLng}&station=$body1');
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    CustomizeTrailWebViewIOS(
+                                                        title: '',
+                                                        url:
+                                                            '${googleUrl}lat=${widget.startLat}&long=${widget.startLng}&station=$body1')),
+                                          );
+                                          // /}
+                                        },
+                                        child: const Text(
+                                          'Click Here',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontFamily: 'segoe-ui',
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 12),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    // Padding(
+                    //   padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.center,
+                    //     children: [
+                    //       Container(
+                    //         height: 40,
+                    //         width: 100,
+                    //         //margin: EdgeInsets.fromLTRB(40, 0, 0, 0),
+                    //         color: AppColors.btnPinkColor,
+                    //         child: Row(
+                    //           children: [
+                    //             Padding(
+                    //               padding: const EdgeInsets.fromLTRB(4, 0, 0, 0),
+                    //               child: Icon(
+                    //                 Icons.my_location,
+                    //                 size: 18,
+                    //                 color: Colors.white,
+                    //               ),
+                    //             ),
+                    //             TextButton(
+                    //               onPressed: () async {
+                    //                 //      createSingleTextPDF();
+                    //                 createmultipleTextPdf(dataList);
+                    //
+                    //                 // print(await file.readAsString());
+                    //                 //  _download("_fileName", "pathFile.pdf");
+                    //                 print("fifnishpdf");
+                    //               },
+                    //               child: const Text(
+                    //                 'PDF',
+                    //                 style: TextStyle(
+                    //                     color: Colors.white,
+                    //                     fontFamily: 'segoe-ui',
+                    //                     fontWeight: FontWeight.w600,
+                    //                     fontSize: 12),
+                    //               ),
+                    //             ),
+                    //           ],
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
+                  ],
+                ),
+              ),
+              SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                  child: Column(children: [
+                    // ConstrainedBox(constraints:
+                    // new BoxConstraints(
+                    //  minHeight: 5.0,
+                    //  maxHeight: 30.0,),
+      
+                    // )
+      
+                    SizedBox(
+                      height: SizeConfig.heightMultiplier * 70,
+                      child: dataList != null && dataList!.isNotEmpty
+                          ? ListView.builder(
+                              itemCount: dataList!.length,
+                              itemBuilder: (context, index) {
+                                return GestureDetector(
+                                  onTap: () {},
+                                  child: CrdCustomizedPlan(
+                                    Visitcount: countArray[index],
+                                    app_title: 'Customized Plan',
+                                    headintTitle: dataList![index].title,
+                                    btnText: "Direction",
+                                    paraText: dataList![index].description,
+                                    subText: 'Historical Monuments',
+                                    map_url: dataList![index].map_url,
+                                    masterImagesList:
+                                        dataList![index].master_images,
+                                    dataList: dataList,
+                                  ),
+                                );
+                              },
+                            )
+                          : const Center(
+                              child: Text(""),
+                            ),
+                    ),
+                  ]),
+                ),
+              ),
+            ],
+          ),
+          // floatingActionButton: Stack(
+          //   children: [
+          //     FloatingActionButton.extended(
+          //       backgroundColor: AppColors.btnPinkColor,
+          //       label: Text(
+          //         "Download PDF",style: TextStyle(
+          //         color: AppColors.btnTextColor,
+          //       ),),
+          //       icon: Icon(
+          //        Icons.download,
+          //        color: Colors.white,
+          //      ),
+          //       onPressed: () {
+          //         download_pdf = modelCustomizedPlan.download_pdf;
+          //         print(download_pdf);
+          //         startDownloading();
+          //       },
+          //     ),
+          //     Positioned(right: 0.0, top: 0.0, child: Text("")),
+          //   ],
+          // )
+          floatingActionButton: FloatingActionButton(
+            backgroundColor: AppColors.btnPinkColor,
+            child: Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Image.asset(
+                AppAssetsConstants.pdf_download,
               ),
             ),
-          ],
-        ),
-        // floatingActionButton: Stack(
-        //   children: [
-        //     FloatingActionButton.extended(
-        //       backgroundColor: AppColors.btnPinkColor,
-        //       label: Text(
-        //         "Download PDF",style: TextStyle(
-        //         color: AppColors.btnTextColor,
-        //       ),),
-        //       icon: Icon(
-        //        Icons.download,
-        //        color: Colors.white,
-        //      ),
-        //       onPressed: () {
-        //         download_pdf = modelCustomizedPlan.download_pdf;
-        //         print(download_pdf);
-        //         startDownloading();
-        //       },
-        //     ),
-        //     Positioned(right: 0.0, top: 0.0, child: Text("")),
-        //   ],
-        // )
-        floatingActionButton: FloatingActionButton(
-          backgroundColor: AppColors.btnPinkColor,
-          child: Padding(
-            padding: const EdgeInsets.all(5.0),
-            child: Image.asset(
-              AppAssetsConstants.pdf_download,
-            ),
-          ),
-          onPressed: () async {
-            // showLoader(context);
-            download_pdf = modelCustomizedPlan.download_pdf;
-            print(download_pdf);
-            FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                'customizedPlanlistSn_pdf_icon_click',
-                'CustomizedPlanlistScreen',
-                'CustomizedPlanlistScreen pdf iconclick');
-            if (Platform.isIOS) {
-              getStoragePermission();
-            } else {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => PDFScreen(path: download_pdf),
-                ),
-              );
-            }
-
-            // startDownloading();
-            //
-            // _download("abc",
-            //     "https://democheck.in/kolhapur_tourism/20220524135948.pdf");
-          },
-        ));
+            onPressed: () async {
+              // showLoader(context);
+              download_pdf = modelCustomizedPlan.download_pdf;
+              print(download_pdf);
+              FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                  'customizedPlanlistSn_pdf_icon_click',
+                  'CustomizedPlanlistScreen',
+                  'CustomizedPlanlistScreen pdf iconclick');
+              if (Platform.isIOS) {
+                getStoragePermission();
+              } else {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => PDFScreen(path: download_pdf),
+                  ),
+                );
+              }
+      
+              // startDownloading();
+              //
+              // _download("abc",
+              //     "https://democheck.in/kolhapur_tourism/20220524135948.pdf");
+            },
+          )),
+    );
   }
 
   Future customizedPlan() async {

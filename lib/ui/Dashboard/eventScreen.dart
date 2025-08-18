@@ -37,114 +37,118 @@ class _EventScreenState extends State<EventScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Important ongoing events',
-          textAlign: TextAlign.left,
-          style: TextStyle(
-              color: AppColors.textColor,
-              fontFamily: 'segoe-ui',
-              fontWeight: FontWeight.w600,
-              fontSize: 18,
-              letterSpacing: 0.9),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Important ongoing events',
+            textAlign: TextAlign.left,
+            style: TextStyle(
+                color: AppColors.textColor,
+                fontFamily: 'segoe-ui',
+                fontWeight: FontWeight.w600,
+                fontSize: 18,
+                letterSpacing: 0.9),
+          ),
+          leading: IconButton(
+            icon: Icon(FontAwesomeIcons.chevronLeft,
+                color: AppColors.hometextColor, size: 18),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          centerTitle: true,
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.btnTextColor,
         ),
-        leading: IconButton(
-          icon: Icon(FontAwesomeIcons.chevronLeft,
-              color: AppColors.hometextColor, size: 18),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
-            child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.btnTextColor,
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-              child: GridView.builder(
-                shrinkWrap: true,
-                scrollDirection: Axis.vertical,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 1,
-                  crossAxisSpacing: 1,
-                ),
-                itemCount: widget.currentEventListList.length,
-                itemBuilder: (context, index) {
-                  return Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        side: BorderSide(
-                          color: AppColors.btnPinkColor,
-                          width: 0.5,
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  scrollDirection: Axis.vertical,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 1,
+                    crossAxisSpacing: 1,
+                  ),
+                  itemCount: widget.currentEventListList.length,
+                  itemBuilder: (context, index) {
+                    return Card(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          side: BorderSide(
+                            color: AppColors.btnPinkColor,
+                            width: 0.5,
+                          ),
                         ),
-                      ),
-                      // color: AppColors.btnPinkColor,
-                      child: InkWell(
-                          onTap: () {
-                            FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                'dashboardSn_image_click',
-                                'DashboardScreen',
-                                'DashboardScreen ${widget.currentEventListList[index].image} link Click');
-                            _pdfViewerKey.currentState?.openBookmarkView();
-                            var url =
-                                '${widget.currentEventListList[index].pdf}';
-                            print(url);
-                            print(widget.currentEventListList[index].pdf);
-                            if (Platform.isIOS) {
-                              _launchURL_Event(url);
-                            } else {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => PDFScreen(path: url),
-                                ),
-                              );
-                            }
-                          },
-                          child: widget.currentEventListList[index].image ==
-                                      null ||
-                                  widget.currentEventListList[index].image == ''
-                              ? Container(
-                                  decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(5),
-                                  image: DecorationImage(
-                                      image: AssetImage(
-                                          AppAssetsConstants.noImage),
-                                      fit: BoxFit.contain),
-                                ))
-                              : ClipRRect(
-                                  borderRadius: BorderRadius.circular(10),
-                                child: CachedNetworkImage(
-                                    imageUrl:
-                                        widget.currentEventListList[index].image,
-                                    fit: BoxFit.contain,
-                                    placeholder: (context, url) => const Center(
-                                        child: CircularProgressIndicator()),
-                                    errorWidget: (context, url, error) =>
-                                        Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(5),
-                                        image: DecorationImage(
-                                            image: AssetImage(
-                                                AppAssetsConstants.noImage),
-                                            fit: BoxFit.contain),
+                        // color: AppColors.btnPinkColor,
+                        child: InkWell(
+                            onTap: () {
+                              FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                  'dashboardSn_image_click',
+                                  'DashboardScreen',
+                                  'DashboardScreen ${widget.currentEventListList[index].image} link Click');
+                              _pdfViewerKey.currentState?.openBookmarkView();
+                              var url =
+                                  '${widget.currentEventListList[index].pdf}';
+                              print(url);
+                              print(widget.currentEventListList[index].pdf);
+                              if (Platform.isIOS) {
+                                _launchURL_Event(url);
+                              } else {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => PDFScreen(path: url),
+                                  ),
+                                );
+                              }
+                            },
+                            child: widget.currentEventListList[index].image ==
+                                        null ||
+                                    widget.currentEventListList[index].image == ''
+                                ? Container(
+                                    decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(5),
+                                    image: DecorationImage(
+                                        image: AssetImage(
+                                            AppAssetsConstants.noImage),
+                                        fit: BoxFit.contain),
+                                  ))
+                                : ClipRRect(
+                                    borderRadius: BorderRadius.circular(10),
+                                  child: CachedNetworkImage(
+                                      imageUrl:
+                                          widget.currentEventListList[index].image,
+                                      fit: BoxFit.contain,
+                                      placeholder: (context, url) => const Center(
+                                          child: CircularProgressIndicator()),
+                                      errorWidget: (context, url, error) =>
+                                          Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(5),
+                                          image: DecorationImage(
+                                              image: AssetImage(
+                                                  AppAssetsConstants.noImage),
+                                              fit: BoxFit.contain),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                              )));
-                },
+                                )));
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

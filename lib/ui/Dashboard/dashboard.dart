@@ -3,22 +3,13 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart' as cs;
-import 'package:connectivity_plus/connectivity_plus.dart';
 // import 'package:device_info/device_info.dart';
-import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' as cs;
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:kolhapur_tourism/model/model_current_event.dart';
 import 'package:kolhapur_tourism/ui/Auth/ui_login_screen.dart';
-import 'package:kolhapur_tourism/ui/Cards/card_shopping_destination.dart';
 import 'package:kolhapur_tourism/ui/Dashboard/comming_soon.dart';
 import 'package:kolhapur_tourism/ui/Dashboard/eventScreen.dart';
 import 'package:kolhapur_tourism/ui/Dashboard/pdfshow.dart';
@@ -26,30 +17,24 @@ import 'package:kolhapur_tourism/ui/Dashboard/ui_home_screen.dart';
 import 'package:kolhapur_tourism/ui/Dashboard/ui_web_view_facebook.dart';
 import 'package:kolhapur_tourism/ui/Dashboard/ui_web_view_twitter.dart';
 import 'package:kolhapur_tourism/ui/DaysPlan/DaysPlanNew.dart';
-import 'package:kolhapur_tourism/ui/DaysPlan/ui_web_location_trail.dart';
 import 'package:kolhapur_tourism/ui/HelpAndSupport/ui_help_and_support.dart';
 import 'package:kolhapur_tourism/ui/NewsAndEvents/ui_news_details.dart';
 import 'package:kolhapur_tourism/ui/NewsAndEvents/ui_news_events_screen.dart';
 import 'package:kolhapur_tourism/ui/Profile/ui_edit_profile.dart';
 import 'package:kolhapur_tourism/ui/emegency_services/ui_emergency_services.dart';
-import 'package:kolhapur_tourism/ui/guide/ui_book_a_guide.dart';
 import 'package:kolhapur_tourism/ui/kolhapur_darshan/ui_kolhapur_darshan.dart';
 import 'package:kolhapur_tourism/ui/languageTranslator/ui_language_translator.dart';
 import 'package:kolhapur_tourism/ui/languageTranslator/ui_language_translator_iOS.dart';
 import 'package:kolhapur_tourism/ui/planYourTrip/crd_plan_trip.dart';
 import 'package:kolhapur_tourism/ui/planYourTrip/ui_plan_trip.dart';
 import 'package:kolhapur_tourism/ui/topPlaces/ui_top_places.dart';
-import 'package:kolhapur_tourism/ui/ui_google_map.dart';
 import 'package:kolhapur_tourism/ui/waysToTravel/card_WaysToTravel.dart';
 import 'package:kolhapur_tourism/util/analytics_GA4.dart';
 import 'package:kolhapur_tourism/util/app_util.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:rotated_corner_decoration/rotated_corner_decoration.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 import '../../model/model_appointment_list.dart';
 import '../../util/CustomDialog.dart';
 import '../../util/app_util_config.dart';
@@ -57,7 +42,6 @@ import '../../util/loader.dart';
 import '../../util/network_util.dart';
 import '../../util/size_config.dart';
 import '../../util/user_preferences.dart';
-import '../FAQ/ui_FAQ_Screen.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:kolhapur_tourism/model/model_near_me_locations.dart';
 import 'package:location/location.dart';
@@ -172,893 +156,1467 @@ class DashboardState extends State<Dashboard> {
       onWillPop: () async {
         return shouldPop;
       },
-      child: Scaffold(
-      
-        backgroundColor: AppColors.btnTextColor,
-        resizeToAvoidBottomInset: false,
+      child:  SafeArea(
+        top: false,
+        bottom: true,
+        child: Scaffold(
         
-        appBar: AppBar(
-           automaticallyImplyLeading: false, 
-          actions: <Widget>[
-            Padding(
-                padding: const EdgeInsets.only(left: 15.0),
-                child: Center(
-                  child: Image.asset(
-                    AppAssetsConstants.KTLogo,
-                    height: 19,
-                    fit: BoxFit.cover,
-                  ),
-                )),
-            const Expanded(child: Text('')),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                children: [
-                  InkWell(
-                    onTap: () {
-                      FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                          'dashboardSn_sos_icon_click',
-                          'DashboardScreen',
-                          'DashboardScreen sos icon Click');
-                      FirebaseAnalyticsGA4().setCurrentScreen(
-                          "EmergencyServicesScreen", "DashboardScreen");
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const EmergencyServices()),
-                      );
-                    },
-                    child: Container(
-                      width: 35.0,
-                      height: 35.0,
-                      decoration: BoxDecoration(
-                          color: AppColors.pink_circle, shape: BoxShape.circle),
-                      child: Center(
-                        child: Text(
-                          'SOS',
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.btnTextColor),
+          backgroundColor: AppColors.btnTextColor,
+          resizeToAvoidBottomInset: false,
+          
+          appBar: AppBar(
+             automaticallyImplyLeading: false, 
+            actions: <Widget>[
+              Padding(
+                  padding: const EdgeInsets.only(left: 15.0),
+                  child: Center(
+                    child: Image.asset(
+                      AppAssetsConstants.KTLogo,
+                      height: 19,
+                      fit: BoxFit.cover,
+                    ),
+                  )),
+              const Expanded(child: Text('')),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                            'dashboardSn_sos_icon_click',
+                            'DashboardScreen',
+                            'DashboardScreen sos icon Click');
+                        FirebaseAnalyticsGA4().setCurrentScreen(
+                            "EmergencyServicesScreen", "DashboardScreen");
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const EmergencyServices()),
+                        );
+                      },
+                      child: Container(
+                        width: 35.0,
+                        height: 35.0,
+                        decoration: BoxDecoration(
+                            color: AppColors.pink_circle, shape: BoxShape.circle),
+                        child: Center(
+                          child: Text(
+                            'SOS',
+                            style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.btnTextColor),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(
-                    width: 5,
-                  ),
-                  _isLogin
-                      ? Padding(
-                          padding: const EdgeInsets.only(left: 5.0),
-                          child: Container(
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    _isLogin
+                        ? Padding(
+                            padding: const EdgeInsets.only(left: 5.0),
+                            child: Container(
+                                width: 35.0,
+                                height: 35.0,
+                                decoration: const BoxDecoration(
+                                    // color: AppColors.blue_circle,
+                                    shape: BoxShape.circle),
+                                child:
+                                    InkWell(
+                                        onTap: () {
+                                          showMenu(
+                                              context: context,
+                                              position:
+                                                  const RelativeRect.fromLTRB(
+                                                      100, 90, 0, 40),
+                                              items: [
+                                                PopupMenuItem<String>(
+                                                  value: 'share',
+                                                  child: TextButton(
+                                                    onPressed: () {
+                                                        Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                          builder: (BuildContext
+                                                                  context) =>
+                                                              const EditProfile(),
+                                                        ),
+                                                      );
+                                                      FirebaseAnalyticsGA4()
+                                                          .sendAnalyticsEvent(
+                                                              'dashboardSn_profile_icon_click',
+                                                              'DashboardScreen',
+                                                              'DashboardScreen profile setting icon Click');
+                                                      FirebaseAnalyticsGA4()
+                                                          .setCurrentScreen(
+                                                              "EditProfileScreen",
+                                                              "DashboardScreen");
+                                                    
+                                                    },
+                                                    child: Row(
+                                                      children: [
+                                                        Image.asset(
+                                                          AppAssetsConstants
+                                                              .profile_dash,
+                                                          height: 35,
+                                                          width: 35,
+                                                          fit: BoxFit.fill,
+                                                        ),
+                                                        const SizedBox(
+                                                          width: 5,
+                                                        ),
+                                                        Text(
+                                                          'Profile Setting',
+                                                          style: TextStyle(
+                                                              fontSize: 15,
+                                                              color: AppColors
+                                                                  .textColor,
+                                                              fontFamily:
+                                                                  'segoe-ui',
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                                PopupMenuItem<String>(
+                                                  child: TextButton(
+                                                    child: Row(
+                                                      children: [
+                                                        Image.asset(
+                                                            AppAssetsConstants
+                                                                .help_dash,
+                                                            height: 35,
+                                                            width: 35),
+                                                        const SizedBox(
+                                                          width: 5,
+                                                        ),
+                                                        Text(
+                                                          'Help & Support',
+                                                          style: TextStyle(
+                                                              fontSize: 15,
+                                                              color: AppColors
+                                                                  .textColor,
+                                                              fontFamily:
+                                                                  'segoe-ui',
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    onPressed: () {
+                                                      FirebaseAnalyticsGA4()
+                                                          .sendAnalyticsEvent(
+                                                              'dashboardSn_helpsupport_icon_click',
+                                                              'DashboardScreen',
+                                                              'DashboardScreen help support icon Click');
+                                                      Navigator.push(
+                                                        context,
+                                                        MaterialPageRoute(
+                                                            builder: (context) =>
+                                                                const HelpAndSupport()),
+                                                      );
+                                                    },
+                                                  ),
+                                                ),
+                                                PopupMenuItem<String>(
+                                                  child: TextButton(
+                                                    child: Row(
+                                                      children: [
+                                                        Image.asset(
+                                                            AppAssetsConstants
+                                                                .logout,
+                                                            height: 35,
+                                                            width: 35),
+                                                        const SizedBox(
+                                                          width: 5,
+                                                        ),
+                                                        Text(
+                                                          'Logout',
+                                                          style: TextStyle(
+                                                              fontSize: 15,
+                                                              color: AppColors
+                                                                  .textColor,
+                                                              fontFamily:
+                                                                  'segoe-ui',
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    onPressed: () {
+                                                      FirebaseAnalyticsGA4()
+                                                          .sendAnalyticsEvent(
+                                                              'dashboardSn_logout_icon_click',
+                                                              'DashboardScreen',
+                                                              'DashboardScreen logout icon Click');
+        
+                                                      showAlert();
+                                                    },
+                                                  ),
+                                                ),
+                                              ]);
+                                        },
+                                        child: _isLogin
+                                            ? _userModel.data.profile_pic !=
+                                                        null ||
+                                                    _userModel.data.profile_pic
+                                                        .isNotEmpty
+                                                ? CachedNetworkImage(
+                                                    height: 50,
+                                                    width: 50,
+                                                    imageUrl: _userModel
+                                                        .data.profile_pic,
+                                                    imageBuilder: (context,
+                                                            imageProvider) =>
+                                                        Stack(
+                                                      children: [
+                                                        CircleAvatar(
+                                                          radius: 18,
+                                                          backgroundImage:
+                                                              imageProvider,
+                                                        )
+                                                      ],
+                                                    ),
+                                                    placeholder: (context, url) =>
+                                                        const CircleAvatar(
+                                                            backgroundColor:
+                                                                Colors.white,
+                                                            radius: 18,
+                                                            child: Center(
+                                                                child:
+                                                                    CircularProgressIndicator())),
+                                                    errorWidget: (context, url,
+                                                            error) =>
+                                                        CircleAvatar(
+                                                            backgroundColor:
+                                                                Colors.white,
+                                                            radius: 18,
+                                                            child: Image.asset(
+                                                                AppAssetsConstants
+                                                                    .profileImg)),
+                                                  )
+                                                : Image.asset(
+                                                    AppAssetsConstants.profileImg)
+                                            : Text(
+                                                '',
+                                                style: TextStyle(
+                                                    fontSize: 12,
+                                                    fontWeight: FontWeight.w900,
+                                                    color:
+                                                        AppColors.btnTextColor),
+                                              ))
+        
+                                ),
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.only(left: 5.0),
+                            child: Container(
                               width: 35.0,
                               height: 35.0,
-                              decoration: const BoxDecoration(
-                                  // color: AppColors.blue_circle,
+                              decoration: BoxDecoration(
+                                  color: AppColors.blue_circle,
                                   shape: BoxShape.circle),
-                              child:
-                                  InkWell(
-                                      onTap: () {
-                                        showMenu(
-                                            context: context,
-                                            position:
-                                                const RelativeRect.fromLTRB(
-                                                    100, 90, 0, 40),
-                                            items: [
-                                              PopupMenuItem<String>(
-                                                value: 'share',
-                                                child: TextButton(
-                                                  onPressed: () {
-                                                      Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                        builder: (BuildContext
-                                                                context) =>
-                                                            const EditProfile(),
-                                                      ),
-                                                    );
-                                                    FirebaseAnalyticsGA4()
-                                                        .sendAnalyticsEvent(
-                                                            'dashboardSn_profile_icon_click',
-                                                            'DashboardScreen',
-                                                            'DashboardScreen profile setting icon Click');
-                                                    FirebaseAnalyticsGA4()
-                                                        .setCurrentScreen(
-                                                            "EditProfileScreen",
-                                                            "DashboardScreen");
-                                                  
-                                                  },
-                                                  child: Row(
-                                                    children: [
-                                                      Image.asset(
-                                                        AppAssetsConstants
-                                                            .profile_dash,
-                                                        height: 35,
-                                                        width: 35,
-                                                        fit: BoxFit.fill,
-                                                      ),
-                                                      const SizedBox(
-                                                        width: 5,
-                                                      ),
-                                                      Text(
-                                                        'Profile Setting',
-                                                        style: TextStyle(
-                                                            fontSize: 15,
-                                                            color: AppColors
-                                                                .textColor,
-                                                            fontFamily:
-                                                                'segoe-ui',
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w500),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                              PopupMenuItem<String>(
-                                                child: TextButton(
-                                                  child: Row(
-                                                    children: [
-                                                      Image.asset(
-                                                          AppAssetsConstants
-                                                              .help_dash,
-                                                          height: 35,
-                                                          width: 35),
-                                                      const SizedBox(
-                                                        width: 5,
-                                                      ),
-                                                      Text(
-                                                        'Help & Support',
-                                                        style: TextStyle(
-                                                            fontSize: 15,
-                                                            color: AppColors
-                                                                .textColor,
-                                                            fontFamily:
-                                                                'segoe-ui',
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w500),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  onPressed: () {
-                                                    FirebaseAnalyticsGA4()
-                                                        .sendAnalyticsEvent(
-                                                            'dashboardSn_helpsupport_icon_click',
-                                                            'DashboardScreen',
-                                                            'DashboardScreen help support icon Click');
-                                                    Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              const HelpAndSupport()),
-                                                    );
-                                                  },
-                                                ),
-                                              ),
-                                              PopupMenuItem<String>(
-                                                child: TextButton(
-                                                  child: Row(
-                                                    children: [
-                                                      Image.asset(
-                                                          AppAssetsConstants
-                                                              .logout,
-                                                          height: 35,
-                                                          width: 35),
-                                                      const SizedBox(
-                                                        width: 5,
-                                                      ),
-                                                      Text(
-                                                        'Logout',
-                                                        style: TextStyle(
-                                                            fontSize: 15,
-                                                            color: AppColors
-                                                                .textColor,
-                                                            fontFamily:
-                                                                'segoe-ui',
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w500),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  onPressed: () {
-                                                    FirebaseAnalyticsGA4()
-                                                        .sendAnalyticsEvent(
-                                                            'dashboardSn_logout_icon_click',
-                                                            'DashboardScreen',
-                                                            'DashboardScreen logout icon Click');
-
-                                                    showAlert();
-                                                  },
-                                                ),
-                                              ),
-                                            ]);
-                                      },
-                                      child: _isLogin
-                                          ? _userModel.data.profile_pic !=
-                                                      null ||
-                                                  _userModel.data.profile_pic
-                                                      .isNotEmpty
-                                              ? CachedNetworkImage(
-                                                  height: 50,
-                                                  width: 50,
-                                                  imageUrl: _userModel
-                                                      .data.profile_pic,
-                                                  imageBuilder: (context,
-                                                          imageProvider) =>
-                                                      Stack(
-                                                    children: [
-                                                      CircleAvatar(
-                                                        radius: 18,
-                                                        backgroundImage:
-                                                            imageProvider,
-                                                      )
-                                                    ],
-                                                  ),
-                                                  placeholder: (context, url) =>
-                                                      const CircleAvatar(
-                                                          backgroundColor:
-                                                              Colors.white,
-                                                          radius: 18,
-                                                          child: Center(
-                                                              child:
-                                                                  CircularProgressIndicator())),
-                                                  errorWidget: (context, url,
-                                                          error) =>
-                                                      CircleAvatar(
-                                                          backgroundColor:
-                                                              Colors.white,
-                                                          radius: 18,
-                                                          child: Image.asset(
-                                                              AppAssetsConstants
-                                                                  .profileImg)),
-                                                )
-                                              : Image.asset(
-                                                  AppAssetsConstants.profileImg)
-                                          : Text(
-                                              '',
-                                              style: TextStyle(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w900,
-                                                  color:
-                                                      AppColors.btnTextColor),
-                                            ))
-
-                              ),
-                        )
-                      : Padding(
-                          padding: const EdgeInsets.only(left: 5.0),
-                          child: Container(
-                            width: 35.0,
-                            height: 35.0,
-                            decoration: BoxDecoration(
-                                color: AppColors.blue_circle,
-                                shape: BoxShape.circle),
-                            child: Center(
-                              child: TextButton(
-                                  onPressed: () {
-                                    showMenu(
-                                        context: context,
-                                        position: const RelativeRect.fromLTRB(
-                                            100, 90, 0, 40),
-                                        items: [
-                                          PopupMenuItem<String>(
-                                            child: Row(
-                                              children: [
-                                                Image.asset(
-                                                    AppAssetsConstants
-                                                        .help_dash,
-                                                    height: 35,
-                                                    width: 35),
-                                                const SizedBox(
-                                                  width: 5,
-                                                ),
-                                                TextButton(
-                                                  child: Text(
-                                                    'Help & Support',
-                                                    style: TextStyle(
-                                                        fontSize: 15,
-                                                        color:
-                                                            AppColors.textColor,
-                                                        fontFamily: 'segoe-ui',
-                                                        fontWeight:
-                                                            FontWeight.w500),
-                                                  ),
-                                                  onPressed: () {
-                                                    FirebaseAnalyticsGA4()
-                                                        .setCurrentScreen(
-                                                            "HelpAndSupportScreen",
-                                                            "DashboardScreen");
-                                                    Navigator.push(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              const HelpAndSupport()),
-                                                    );
-                                                  },
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          PopupMenuItem<String>(
-                                            child: TextButton(
+                              child: Center(
+                                child: TextButton(
+                                    onPressed: () {
+                                      showMenu(
+                                          context: context,
+                                          position: const RelativeRect.fromLTRB(
+                                              100, 90, 0, 40),
+                                          items: [
+                                            PopupMenuItem<String>(
                                               child: Row(
                                                 children: [
                                                   Image.asset(
-                                                      AppAssetsConstants.logout,
+                                                      AppAssetsConstants
+                                                          .help_dash,
                                                       height: 35,
                                                       width: 35),
                                                   const SizedBox(
                                                     width: 5,
                                                   ),
-                                                  Text(
-                                                    'Login',
-                                                    style: TextStyle(
-                                                        fontSize: 15,
-                                                        color:
-                                                            AppColors.textColor,
-                                                        fontFamily: 'segoe-ui',
-                                                        fontWeight:
-                                                            FontWeight.w500),
-                                                  ),
-                                                ],
-                                              ),
-                                              onPressed: () {
-                                                FirebaseAnalyticsGA4()
-                                                    .setCurrentScreen(
-                                                        "LoginScreen",
-                                                        "DashboardScreen");
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          const LoginScreen()),
-                                                );
-                                              },
-                                            ),
-                                          ),
-                                        ]);
-                                  },
-                                  child: Container(
-                                    child: const Icon(
-                                        Icons.account_circle_rounded),
-                                  )),
-                            ),
-                          ),
-                        )
-                ],
-              ),
-            ),
-          ],
-          bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(4.0),
-              child: Container(
-                color: AppColors.btnPinkColor,
-                height: 4.0,
-              )),
-          backgroundColor: AppColors.appBarColor,
-        ),
-        body: SingleChildScrollView(
-          child: Container(
-            decoration: const BoxDecoration(),
-            child: Column(children: <Widget>[
-              Row(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
-                    child: Text(
-                      'Latest News and Updates',
-                      style: TextStyle(
-                          color: AppColors.btnPinkColor,
-                          fontFamily: 'segoe',
-                          fontWeight: FontWeight.w800,
-                          fontSize: 16),
-                    ),
-                  ),
-                  const Expanded(child: Text('')),
-                  TextButton(
-                    onPressed: () {
-                      FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                          'dashboardSn_viewall_btn_click',
-                          'DashboardScreen',
-                          'DashboardScreen View all Button Click');
-                      FirebaseAnalyticsGA4().setCurrentScreen(
-                          "NewsEventsScreen", "DashboardScreen");
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (BuildContext context) =>
-                              const NewsEventsScreen(),
-                        ),
-                      );
-                    },
-                    child: Text(
-                      'View All',
-                      style: TextStyle(
-                          color: AppColors.btnPinkColor,
-                          fontFamily: 'segoe',
-                          fontWeight: FontWeight.w800,
-                          fontSize: 10),
-                    ),
-                  ),
-                  // Icon(Icons.arrow_forward, size: 15,
-                  //   color: AppColors.btnPinkColor,),
-                ],
-              ),
-              Column(
-                children: [
-                  _appointmentlistdata.isNotEmpty
-                      ? cs.CarouselSlider.builder(
-                          itemCount: _appointmentlistdata.length,
-                          options: cs.CarouselOptions(
-                              autoPlay: false,
-                              enlargeCenterPage: true,
-                              // aspectRatio: 16/9,
-                              viewportFraction: 1),
-                          itemBuilder: (context, index, realIdx) {
-                            currentIndex = index;
-                            return Stack(
-                              children: [
-                                Container(
-                                  //height: 200,
-                                  margin: const EdgeInsets.only(
-                                      left: 10, right: 10, bottom: 0, top: 2),
-                                  decoration: BoxDecoration(
-                                      image: DecorationImage(
-                                    image: NetworkImage(
-                                        _appointmentlistdata[index].path +
-                                            "/" +
-                                            _appointmentlistdata[index].photo),
-                                    fit: BoxFit.cover,
-                                  )),
-                                ),
-                                Positioned(
-                                  left: 0,
-                                  right: 0,
-                                  bottom: 0,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: AppColors.btnPinkColor
-                                          .withOpacity(0.7),
-                                      // borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12),bottomRight: Radius.circular(12))
-                                    ),
-                                    margin: const EdgeInsets.only(
-                                        left: 10, right: 10, bottom: 0, top: 2),
-                                    child: Column(children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            left: 10.0, top: 5),
-                                        child: Row(
-                                          children: [
-                                            SizedBox(
-                                              width: 300,
-                                              child: Text(
-                                                  _appointmentlistdata
-                                                          .isNotEmpty
-                                                      ? _appointmentlistdata[
-                                                              currentIndex]
-                                                          .text
-                                                      : "",
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  maxLines: 1,
-                                                  textAlign: TextAlign.start,
-                                                  style: const TextStyle(
-                                                      color: Colors.white,
-                                                      fontFamily: 'segoe-ui',
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontSize: 12)),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                            left: 8, right: 8, bottom: 5),
-                                        child: Row(
-                                          children: [
-                                            Expanded(
-                                              child: Text(
-                                                  _appointmentlistdata
-                                                          .isNotEmpty
-                                                      ? _appointmentlistdata[
-                                                              currentIndex]
-                                                          .description
-                                                      : 'Maharashtra Legislative Assembly Live broadcast (Budget Session, March 22, Mumbai)',
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  maxLines: 2,
-                                                  textAlign: TextAlign.start,
-                                                  style: const TextStyle(
-                                                      color: Colors.white,
-                                                      fontFamily: 'segoe-ui',
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      fontSize: 11)),
-                                            ),
-                                            SizedBox(
-                                              height: 30,
-                                              child: TextButton(
-                                                style: TextButton.styleFrom(
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                        horizontal: 5),
-                                                    shape: RoundedRectangleBorder(
-                                                        side: BorderSide(
-                                                            color: AppColors
-                                                                .btnTextColor),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(
-                                                                    20.0))),
-                                                onPressed: () {
-                                                  // MaterialPageRoute(
-                                                  //     builder: (context) =>
-                                                  //         NewsDetails(
-                                                  //           title : _appointmentlistdata[index].text,
-                                                  //           descritption : _appointmentlistdata[index].description,
-                                                  //           konwmore: _appointmentlistdata[index].knowmore,
-                                                  //           images : _appointmentlistdata[index].path+"/"+_appointmentlistdata[index].photo,
-                                                  //
-                                                  //         ));
-                                                },
-                                                child: TextButton.icon(
-                                                    label: Text(
-                                                      'Read More',
+                                                  TextButton(
+                                                    child: Text(
+                                                      'Help & Support',
                                                       style: TextStyle(
-                                                          fontSize: 10,
-                                                          color: AppColors
-                                                              .btnTextColor),
-                                                    ),
-                                                    icon: Icon(
-                                                      Icons.arrow_forward_sharp,
-                                                      color: AppColors
-                                                          .btnTextColor,
-                                                      size: 10,
+                                                          fontSize: 15,
+                                                          color:
+                                                              AppColors.textColor,
+                                                          fontFamily: 'segoe-ui',
+                                                          fontWeight:
+                                                              FontWeight.w500),
                                                     ),
                                                     onPressed: () {
-                                                      // MaterialPageRoute(
-                                                      //     builder: (context) =>
-                                                      //         NewsDetails(
-                                                      //           title : _appointmentlistdata[index].text,
-                                                      //           descritption : _appointmentlistdata[index].description,
-                                                      //           konwmore: _appointmentlistdata[index].knowmore,
-                                                      //           images : _appointmentlistdata[index].path+"/"+_appointmentlistdata[index].photo,
-                                                      //         ));
-                                                      FirebaseAnalyticsGA4()
-                                                          .sendAnalyticsEvent(
-                                                              'dashboardSn_readmore_btn_click',
-                                                              'DashboardScreen',
-                                                              'DashboardScreen Read More ButtonClick');
                                                       FirebaseAnalyticsGA4()
                                                           .setCurrentScreen(
-                                                              "NewsDetailsScreen",
+                                                              "HelpAndSupportScreen",
                                                               "DashboardScreen");
                                                       Navigator.push(
                                                         context,
                                                         MaterialPageRoute(
-                                                          builder: (BuildContext
-                                                                  context) =>
-                                                              NewsDetails(
-                                                            title:
-                                                                _appointmentlistdata[
-                                                                        index]
-                                                                    .text,
-                                                            konwmore:
-                                                                _appointmentlistdata[
-                                                                        index]
-                                                                    .knowmore,
-                                                            descritption:
-                                                                _appointmentlistdata[
-                                                                        index]
-                                                                    .description,
-                                                            images: _appointmentlistdata[
-                                                                        index]
-                                                                    .path +
-                                                                "/" +
-                                                                _appointmentlistdata[
-                                                                        index]
-                                                                    .photo,
-                                                          ),
-                                                        ),
+                                                            builder: (context) =>
+                                                                const HelpAndSupport()),
                                                       );
-                                                    }),
+                                                    },
+                                                  ),
+                                                ],
                                               ),
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                    ]),
-                                  ),
-                                )
-                              ],
-                            );
-                          },
-                        )
-                      : Container(),
-                ],
+                                            PopupMenuItem<String>(
+                                              child: TextButton(
+                                                child: Row(
+                                                  children: [
+                                                    Image.asset(
+                                                        AppAssetsConstants.logout,
+                                                        height: 35,
+                                                        width: 35),
+                                                    const SizedBox(
+                                                      width: 5,
+                                                    ),
+                                                    Text(
+                                                      'Login',
+                                                      style: TextStyle(
+                                                          fontSize: 15,
+                                                          color:
+                                                              AppColors.textColor,
+                                                          fontFamily: 'segoe-ui',
+                                                          fontWeight:
+                                                              FontWeight.w500),
+                                                    ),
+                                                  ],
+                                                ),
+                                                onPressed: () {
+                                                  FirebaseAnalyticsGA4()
+                                                      .setCurrentScreen(
+                                                          "LoginScreen",
+                                                          "DashboardScreen");
+                                                  Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            const LoginScreen()),
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                          ]);
+                                    },
+                                    child: Container(
+                                      child: const Icon(
+                                          Icons.account_circle_rounded),
+                                    )),
+                              ),
+                            ),
+                          )
+                  ],
+                ),
               ),
-              InkWell(
-                onTap: () {
-                  FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                      'event_btn_click',
-                      'DashboardScreen',
-                      'DashboardScreen custom event button Click');
-                  FirebaseAnalyticsGA4()
-                      .setCurrentScreen("events", "DashboardScreen");
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (BuildContext context) => EventScreen(
-                        currentEventListList: _currentEventListList,
+            ],
+            bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(4.0),
+                child: Container(
+                  color: AppColors.btnPinkColor,
+                  height: 4.0,
+                )),
+            backgroundColor: AppColors.appBarColor,
+          ),
+          body: SingleChildScrollView(
+            child: Container(
+              decoration: const BoxDecoration(),
+              child: Column(children: <Widget>[
+                Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
+                      child: Text(
+                        'Latest News and Updates',
+                        style: TextStyle(
+                            color: AppColors.btnPinkColor,
+                            fontFamily: 'segoe',
+                            fontWeight: FontWeight.w800,
+                            fontSize: 16),
                       ),
                     ),
-                  );
-                },
-                child: Container(
-                  height: 50,
-                  margin: const EdgeInsets.only(
-                      left: 30, right: 30, bottom: 10, top: 10),
-                  decoration: const BoxDecoration(
-                    color: Colors.amber,
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(25.0),
-                    ),
-                  ),
-                  child: const Padding(
-                    padding: EdgeInsets.fromLTRB(5, 0, 5, 5),
-                    child: Center(
+                    const Expanded(child: Text('')),
+                    TextButton(
+                      onPressed: () {
+                        FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                            'dashboardSn_viewall_btn_click',
+                            'DashboardScreen',
+                            'DashboardScreen View all Button Click');
+                        FirebaseAnalyticsGA4().setCurrentScreen(
+                            "NewsEventsScreen", "DashboardScreen");
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (BuildContext context) =>
+                                const NewsEventsScreen(),
+                          ),
+                        );
+                      },
                       child: Text(
-                        'Important ongoing events',
-                        style: TextStyle(fontSize: 17, color: appWhiteColor),
+                        'View All',
+                        style: TextStyle(
+                            color: AppColors.btnPinkColor,
+                            fontFamily: 'segoe',
+                            fontWeight: FontWeight.w800,
+                            fontSize: 10),
+                      ),
+                    ),
+                    // Icon(Icons.arrow_forward, size: 15,
+                    //   color: AppColors.btnPinkColor,),
+                  ],
+                ),
+                Column(
+                  children: [
+                    _appointmentlistdata.isNotEmpty
+                        ? cs.CarouselSlider.builder(
+                            itemCount: _appointmentlistdata.length,
+                            options: cs.CarouselOptions(
+                                autoPlay: false,
+                                enlargeCenterPage: true,
+                                // aspectRatio: 16/9,
+                                viewportFraction: 1),
+                            itemBuilder: (context, index, realIdx) {
+                              currentIndex = index;
+                              return Stack(
+                                children: [
+                                  Container(
+                                    //height: 200,
+                                    margin: const EdgeInsets.only(
+                                        left: 10, right: 10, bottom: 0, top: 2),
+                                    decoration: BoxDecoration(
+                                        image: DecorationImage(
+                                      image: NetworkImage(
+                                          _appointmentlistdata[index].path +
+                                              "/" +
+                                              _appointmentlistdata[index].photo),
+                                      fit: BoxFit.cover,
+                                    )),
+                                  ),
+                                  Positioned(
+                                    left: 0,
+                                    right: 0,
+                                    bottom: 0,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: AppColors.btnPinkColor
+                                            .withOpacity(0.7),
+                                        // borderRadius: BorderRadius.only(bottomLeft: Radius.circular(12),bottomRight: Radius.circular(12))
+                                      ),
+                                      margin: const EdgeInsets.only(
+                                          left: 10, right: 10, bottom: 0, top: 2),
+                                      child: Column(children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              left: 10.0, top: 5),
+                                          child: Row(
+                                            children: [
+                                              SizedBox(
+                                                width: 300,
+                                                child: Text(
+                                                    _appointmentlistdata
+                                                            .isNotEmpty
+                                                        ? _appointmentlistdata[
+                                                                currentIndex]
+                                                            .text
+                                                        : "",
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    maxLines: 1,
+                                                    textAlign: TextAlign.start,
+                                                    style: const TextStyle(
+                                                        color: Colors.white,
+                                                        fontFamily: 'segoe-ui',
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        fontSize: 12)),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              left: 8, right: 8, bottom: 5),
+                                          child: Row(
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                    _appointmentlistdata
+                                                            .isNotEmpty
+                                                        ? _appointmentlistdata[
+                                                                currentIndex]
+                                                            .description
+                                                        : 'Maharashtra Legislative Assembly Live broadcast (Budget Session, March 22, Mumbai)',
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    maxLines: 2,
+                                                    textAlign: TextAlign.start,
+                                                    style: const TextStyle(
+                                                        color: Colors.white,
+                                                        fontFamily: 'segoe-ui',
+                                                        fontWeight:
+                                                            FontWeight.w400,
+                                                        fontSize: 11)),
+                                              ),
+                                              SizedBox(
+                                                height: 30,
+                                                child: TextButton(
+                                                  style: TextButton.styleFrom(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 5),
+                                                      shape: RoundedRectangleBorder(
+                                                          side: BorderSide(
+                                                              color: AppColors
+                                                                  .btnTextColor),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                                      20.0))),
+                                                  onPressed: () {
+                                                    // MaterialPageRoute(
+                                                    //     builder: (context) =>
+                                                    //         NewsDetails(
+                                                    //           title : _appointmentlistdata[index].text,
+                                                    //           descritption : _appointmentlistdata[index].description,
+                                                    //           konwmore: _appointmentlistdata[index].knowmore,
+                                                    //           images : _appointmentlistdata[index].path+"/"+_appointmentlistdata[index].photo,
+                                                    //
+                                                    //         ));
+                                                  },
+                                                  child: TextButton.icon(
+                                                      label: Text(
+                                                        'Read More',
+                                                        style: TextStyle(
+                                                            fontSize: 10,
+                                                            color: AppColors
+                                                                .btnTextColor),
+                                                      ),
+                                                      icon: Icon(
+                                                        Icons.arrow_forward_sharp,
+                                                        color: AppColors
+                                                            .btnTextColor,
+                                                        size: 10,
+                                                      ),
+                                                      onPressed: () {
+                                                        // MaterialPageRoute(
+                                                        //     builder: (context) =>
+                                                        //         NewsDetails(
+                                                        //           title : _appointmentlistdata[index].text,
+                                                        //           descritption : _appointmentlistdata[index].description,
+                                                        //           konwmore: _appointmentlistdata[index].knowmore,
+                                                        //           images : _appointmentlistdata[index].path+"/"+_appointmentlistdata[index].photo,
+                                                        //         ));
+                                                        FirebaseAnalyticsGA4()
+                                                            .sendAnalyticsEvent(
+                                                                'dashboardSn_readmore_btn_click',
+                                                                'DashboardScreen',
+                                                                'DashboardScreen Read More ButtonClick');
+                                                        FirebaseAnalyticsGA4()
+                                                            .setCurrentScreen(
+                                                                "NewsDetailsScreen",
+                                                                "DashboardScreen");
+                                                        Navigator.push(
+                                                          context,
+                                                          MaterialPageRoute(
+                                                            builder: (BuildContext
+                                                                    context) =>
+                                                                NewsDetails(
+                                                              title:
+                                                                  _appointmentlistdata[
+                                                                          index]
+                                                                      .text,
+                                                              konwmore:
+                                                                  _appointmentlistdata[
+                                                                          index]
+                                                                      .knowmore,
+                                                              descritption:
+                                                                  _appointmentlistdata[
+                                                                          index]
+                                                                      .description,
+                                                              images: _appointmentlistdata[
+                                                                          index]
+                                                                      .path +
+                                                                  "/" +
+                                                                  _appointmentlistdata[
+                                                                          index]
+                                                                      .photo,
+                                                            ),
+                                                          ),
+                                                        );
+                                                      }),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ]),
+                                    ),
+                                  )
+                                ],
+                              );
+                            },
+                          )
+                        : Container(),
+                  ],
+                ),
+                InkWell(
+                  onTap: () {
+                    FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                        'event_btn_click',
+                        'DashboardScreen',
+                        'DashboardScreen custom event button Click');
+                    FirebaseAnalyticsGA4()
+                        .setCurrentScreen("events", "DashboardScreen");
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (BuildContext context) => EventScreen(
+                          currentEventListList: _currentEventListList,
+                        ),
+                      ),
+                    );
+                  },
+                  child: Container(
+                    height: 50,
+                    margin: const EdgeInsets.only(
+                        left: 30, right: 30, bottom: 10, top: 10),
+                    decoration: const BoxDecoration(
+                      color: Colors.amber,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(25.0),
+                      ),
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.fromLTRB(5, 0, 5, 5),
+                      child: Center(
+                        child: Text(
+                          'Important ongoing events',
+                          style: TextStyle(fontSize: 17, color: appWhiteColor),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              SizedBox(
-                height: SizeConfig.heightMultiplier * 29,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(5, 5, 5, 0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                          flex: 1,
-                          child: Column(
-                            children: [
-                              // Container(
-                              //   height: SizeConfig.heightMultiplier * 14.1,
-                              //   child: new Card(
-                              //     color: Color(0xFF41C626),
-                              //     shape: RoundedRectangleBorder(
-                              //       borderRadius:
-                              //       BorderRadius.all(Radius.circular(5)),
-                              //       side:
-                              //       BorderSide(color: Color(0xFF41C626)),
-                              //     ),
-                              //     child: Container(
-                              //       child: InkWell(
-                              //         onTap: () {
-                              //           Navigator.push(
-                              //             context,
-                              //             MaterialPageRoute(
-                              //                 builder: (context) =>
-                              //                     BookAGuideScreen()),
-                              //           );
-                              //         },
-                              //         child: Center(
-                              //           child: Column(
-                              //             mainAxisAlignment:
-                              //             MainAxisAlignment.center,
-                              //             children: [
-                              //               Image.asset(
-                              //                 AppAssetsConstants
-                              //                     .travel_guide_dashboard,
-                              //                 height: 40,
-                              //                 width: 40,
-                              //               ),
-                              //               Padding(
-                              //                 padding: const EdgeInsets.only(
-                              //                     left: 2,
-                              //                     right: 2,
-                              //                     bottom: 2,
-                              //                     top: 10),
-                              //                 child: Center(
-                              //                   child: Text(
-                              //                     "Book A Guide",
-                              //                     textAlign:
-                              //                     TextAlign.justify,
-                              //                     style: TextStyle(
-                              //                         fontSize: 10,
-                              //                         fontFamily: 'segoe-ui',
-                              //                         fontWeight:
-                              //                         FontWeight.w400,
-                              //                         color: AppColors
-                              //                             .btnTextColor),
-                              //                   ),
-                              //                 ),
-                              //               )
-                              //             ],
-                              //           ),
-                              //         ),
-                              //       ),
-                              //     ),
-                              //   ),
-                              // ),
-                              SizedBox(
-                                height: SizeConfig.heightMultiplier * 28,
-                                // height: 245,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: 2, right: 2, bottom: 0, top: 0),
-                                  child: Card(
-                                    color: const Color(0xFF8FA214),
-                                    shape: const RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.all(Radius.circular(5)),
-                                      side:
-                                          BorderSide(color: Color(0xFF8FA214)),
-                                    ),
-                                    child: Container(
-                                      child: InkWell(
-                                        onTap: () async {
-                                          FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                              'dashboardSn_plan_tour_icon_click',
-                                              'DashboardScreen',
-                                              'DashboardScreen plan your tour icon Click');
-                                          FirebaseAnalyticsGA4()
-                                              .setCurrentScreen(
-                                                  "PlanTripScreen",
-                                                  "DashboardScreen");
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    const PlanTrip()),
-                                          );
-                                        },
-                                        child: Center(
-                                          child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Image.asset(
-                                                AppAssetsConstants
-                                                    .plan_trip_dashboardmGIF,
-                                                height: 130,
-                                                width: 150,
-                                              ),
-                                              Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 2,
-                                                    right: 2,
-                                                    bottom: 2,
-                                                    top: 0),
-                                                child: Center(
-                                                  child: Text(
-                                                    "Plan Your Tour",
-                                                    textAlign:
-                                                        TextAlign.justify,
-                                                    style: TextStyle(
-                                                        fontSize: 10,
-                                                        fontFamily: 'segoe-ui',
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        color: AppColors
-                                                            .btnTextColor),
-                                                  ),
+                SizedBox(
+                  height: SizeConfig.heightMultiplier * 29,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(5, 5, 5, 0),
+                    child: Row(
+                      children: [
+                        Expanded(
+                            flex: 1,
+                            child: Column(
+                              children: [
+                                // Container(
+                                //   height: SizeConfig.heightMultiplier * 14.1,
+                                //   child: new Card(
+                                //     color: Color(0xFF41C626),
+                                //     shape: RoundedRectangleBorder(
+                                //       borderRadius:
+                                //       BorderRadius.all(Radius.circular(5)),
+                                //       side:
+                                //       BorderSide(color: Color(0xFF41C626)),
+                                //     ),
+                                //     child: Container(
+                                //       child: InkWell(
+                                //         onTap: () {
+                                //           Navigator.push(
+                                //             context,
+                                //             MaterialPageRoute(
+                                //                 builder: (context) =>
+                                //                     BookAGuideScreen()),
+                                //           );
+                                //         },
+                                //         child: Center(
+                                //           child: Column(
+                                //             mainAxisAlignment:
+                                //             MainAxisAlignment.center,
+                                //             children: [
+                                //               Image.asset(
+                                //                 AppAssetsConstants
+                                //                     .travel_guide_dashboard,
+                                //                 height: 40,
+                                //                 width: 40,
+                                //               ),
+                                //               Padding(
+                                //                 padding: const EdgeInsets.only(
+                                //                     left: 2,
+                                //                     right: 2,
+                                //                     bottom: 2,
+                                //                     top: 10),
+                                //                 child: Center(
+                                //                   child: Text(
+                                //                     "Book A Guide",
+                                //                     textAlign:
+                                //                     TextAlign.justify,
+                                //                     style: TextStyle(
+                                //                         fontSize: 10,
+                                //                         fontFamily: 'segoe-ui',
+                                //                         fontWeight:
+                                //                         FontWeight.w400,
+                                //                         color: AppColors
+                                //                             .btnTextColor),
+                                //                   ),
+                                //                 ),
+                                //               )
+                                //             ],
+                                //           ),
+                                //         ),
+                                //       ),
+                                //     ),
+                                //   ),
+                                // ),
+                                SizedBox(
+                                  height: SizeConfig.heightMultiplier * 28,
+                                  // height: 245,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 2, right: 2, bottom: 0, top: 0),
+                                    child: Card(
+                                      color: const Color(0xFF8FA214),
+                                      shape: const RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.all(Radius.circular(5)),
+                                        side:
+                                            BorderSide(color: Color(0xFF8FA214)),
+                                      ),
+                                      child: Container(
+                                        child: InkWell(
+                                          onTap: () async {
+                                            FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                                'dashboardSn_plan_tour_icon_click',
+                                                'DashboardScreen',
+                                                'DashboardScreen plan your tour icon Click');
+                                            FirebaseAnalyticsGA4()
+                                                .setCurrentScreen(
+                                                    "PlanTripScreen",
+                                                    "DashboardScreen");
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      const PlanTrip()),
+                                            );
+                                          },
+                                          child: Center(
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Image.asset(
+                                                  AppAssetsConstants
+                                                      .plan_trip_dashboardmGIF,
+                                                  height: 130,
+                                                  width: 150,
                                                 ),
-                                              )
-                                            ],
+                                                Padding(
+                                                  padding: const EdgeInsets.only(
+                                                      left: 2,
+                                                      right: 2,
+                                                      bottom: 2,
+                                                      top: 0),
+                                                  child: Center(
+                                                    child: Text(
+                                                      "Plan Your Tour",
+                                                      textAlign:
+                                                          TextAlign.justify,
+                                                      style: TextStyle(
+                                                          fontSize: 10,
+                                                          fontFamily: 'segoe-ui',
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: AppColors
+                                                              .btnTextColor),
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-
-                              // Container(
-                              //   height: SizeConfig.heightMultiplier * 14.1,
-                              //   child: Card(
-                              //     color: Color(0xFF41C626),
-                              //     shape: const RoundedRectangleBorder(
-                              //       borderRadius:
-                              //           BorderRadius.all(Radius.circular(5)),
-                              //       side: BorderSide(color: Color(0xFF41C626)),
-                              //     ),
-                              //     child: Container(
-                              //       child: InkWell(
-                              //         onTap: () {
-                              //           FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                              //               'dashboardSn_language_translator_icon',
-                              //               'DashboardScreen',
-                              //               'DashboardScreen language translator icon Click');
-                              //           _launchURL_Language_Translator();
-                              //           // Navigator.push(
-                              //           //   context,
-                              //           //   MaterialPageRoute(
-                              //           //       builder: (context) =>
-                              //           //           LanguageTranslator(
-                              //           //               title: '', url: '')),
-                              //           // );
-                              //         },
-                              //         child: Center(
-                              //           child: Column(
-                              //             mainAxisAlignment:
-                              //                 MainAxisAlignment.center,
-                              //             children: [
-                              //               Image.asset(
-                              //                 AppAssetsConstants.lang_dashboard,
-                              //                 height: 40,
-                              //                 width: 40,
-                              //               ),
-                              //               Padding(
-                              //                 padding: const EdgeInsets.only(
-                              //                     left: 2,
-                              //                     right: 2,
-                              //                     bottom: 2,
-                              //                     top: 10),
-                              //                 child: Center(
-                              //                   child: Text(
-                              //                     "Language Translator",
-                              //                     textAlign: TextAlign.justify,
-                              //                     style: TextStyle(
-                              //                         fontSize: 10,
-                              //                         fontFamily: 'segoe-ui',
-                              //                         fontWeight:
-                              //                             FontWeight.w400,
-                              //                         color: AppColors
-                              //                             .btnTextColor),
-                              //                   ),
-                              //                 ),
-                              //               )
-                              //             ],
-                              //           ),
-                              //         ),
-                              //       ),
-                              //     ),
-                              //   ),
-                              // ),
-                            ],
-                          )),
-                      Expanded(
+        
+                                // Container(
+                                //   height: SizeConfig.heightMultiplier * 14.1,
+                                //   child: Card(
+                                //     color: Color(0xFF41C626),
+                                //     shape: const RoundedRectangleBorder(
+                                //       borderRadius:
+                                //           BorderRadius.all(Radius.circular(5)),
+                                //       side: BorderSide(color: Color(0xFF41C626)),
+                                //     ),
+                                //     child: Container(
+                                //       child: InkWell(
+                                //         onTap: () {
+                                //           FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                //               'dashboardSn_language_translator_icon',
+                                //               'DashboardScreen',
+                                //               'DashboardScreen language translator icon Click');
+                                //           _launchURL_Language_Translator();
+                                //           // Navigator.push(
+                                //           //   context,
+                                //           //   MaterialPageRoute(
+                                //           //       builder: (context) =>
+                                //           //           LanguageTranslator(
+                                //           //               title: '', url: '')),
+                                //           // );
+                                //         },
+                                //         child: Center(
+                                //           child: Column(
+                                //             mainAxisAlignment:
+                                //                 MainAxisAlignment.center,
+                                //             children: [
+                                //               Image.asset(
+                                //                 AppAssetsConstants.lang_dashboard,
+                                //                 height: 40,
+                                //                 width: 40,
+                                //               ),
+                                //               Padding(
+                                //                 padding: const EdgeInsets.only(
+                                //                     left: 2,
+                                //                     right: 2,
+                                //                     bottom: 2,
+                                //                     top: 10),
+                                //                 child: Center(
+                                //                   child: Text(
+                                //                     "Language Translator",
+                                //                     textAlign: TextAlign.justify,
+                                //                     style: TextStyle(
+                                //                         fontSize: 10,
+                                //                         fontFamily: 'segoe-ui',
+                                //                         fontWeight:
+                                //                             FontWeight.w400,
+                                //                         color: AppColors
+                                //                             .btnTextColor),
+                                //                   ),
+                                //                 ),
+                                //               )
+                                //             ],
+                                //           ),
+                                //         ),
+                                //       ),
+                                //     ),
+                                //   ),
+                                // ),
+                              ],
+                            )),
+                        Expanded(
+                            flex: 1,
+                            child: Column(
+                              children: [
+                                SizedBox(
+                                  height: SizeConfig.heightMultiplier * 14.1,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 2, right: 2, bottom: 2, top: 2),
+                                    child: Card(
+                                      color: const Color(0xFFA831CD),
+                                      shape: const RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.all(Radius.circular(5)),
+                                        side:
+                                            BorderSide(color: Color(0xFFA831CD)),
+                                      ),
+                                      child: Container(
+                                        child: InkWell(
+                                          onTap: () {
+                                            FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                                'dashboardSn_top10_icon_click',
+                                                'DashboardScreen',
+                                                'DashboardScreen Top 10 List icon Click');
+                                            FirebaseAnalyticsGA4()
+                                                .setCurrentScreen(
+                                                    "TopPlacesScreen",
+                                                    "DashboardScreen");
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      const TopPlaces()),
+                                            );
+                                          },
+                                          child: Center(
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Image.asset(
+                                                  AppAssetsConstants.travel_guide,
+                                                  height: 40,
+                                                  width: 40,
+                                                ),
+                                                Padding(
+                                                  padding: const EdgeInsets.only(
+                                                      left: 2,
+                                                      right: 2,
+                                                      bottom: 2,
+                                                      top: 10),
+                                                  child: Center(
+                                                    child: Text(
+                                                      "Top 10 Lists",
+                                                      textAlign:
+                                                          TextAlign.justify,
+                                                      style: TextStyle(
+                                                          fontSize: 10,
+                                                          fontFamily: 'segoe-ui',
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: AppColors
+                                                              .btnTextColor),
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                // Container(
+                                //   height: SizeConfig.heightMultiplier * 14.1,
+                                //   child: Padding(
+                                //     padding: const EdgeInsets.only(
+                                //         left: 2, right: 2, bottom: 2, top: 2),
+                                //     child: Card(
+                                //       color: Color(0xFFD53A73),
+                                //       shape: const RoundedRectangleBorder(
+                                //         borderRadius:
+                                //             BorderRadius.all(Radius.circular(5)),
+                                //         side:
+                                //             BorderSide(color: Color(0xFFD53A73)),
+                                //       ),
+                                //       child: Container(
+                                //         child: InkWell(
+                                //           onTap: () {
+                                //             FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                //                 'dashboardSn_travel_essentials_icon',
+                                //                 'DashboardScreen',
+                                //                 'DashboardScreen travel essentials icon Click');
+                                //             FirebaseAnalyticsGA4()
+                                //                 .setCurrentScreen("FAQScreen",
+                                //                     "DashboardScreen");
+                                //             Navigator.push(
+                                //               context,
+                                //               MaterialPageRoute(
+                                //                   builder: (context) =>
+                                //                       FAQScreen()),
+                                //             );
+                                //           },
+                                //           child: Center(
+                                //             child: Column(
+                                //               mainAxisAlignment:
+                                //                   MainAxisAlignment.center,
+                                //               children: [
+                                //                 Image.asset(
+                                //                   AppAssetsConstants
+                                //                       .travel_essential,
+                                //                   height: 40,
+                                //                   width: 40,
+                                //                 ),
+                                //                 Padding(
+                                //                   padding: const EdgeInsets.only(
+                                //                       left: 2,
+                                //                       right: 2,
+                                //                       bottom: 2,
+                                //                       top: 8),
+                                //                   child: Center(
+                                //                     child: Text(
+                                //                       "Travel Essentials",
+                                //                       textAlign:
+                                //                           TextAlign.justify,
+                                //                       style: TextStyle(
+                                //                           fontSize: 10,
+                                //                           fontFamily: 'segoe-ui',
+                                //                           fontWeight:
+                                //                               FontWeight.w400,
+                                //                           color: AppColors
+                                //                               .btnTextColor),
+                                //                     ),
+                                //                   ),
+                                //                 )
+                                //               ],
+                                //             ),
+                                //           ),
+                                //         ),
+                                //       ),
+                                //     ),
+                                //   ),
+                                // ),
+                                SizedBox(
+                                  height: SizeConfig.heightMultiplier * 14.1,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 2, right: 2, bottom: 2, top: 2),
+                                    child: Card(
+                                      color: const Color(0xFFC5821E),
+                                      shape: const RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.all(Radius.circular(5)),
+                                        side:
+                                            BorderSide(color: Color(0xFFC5821E)),
+                                      ),
+                                      child: Container(
+                                        child: InkWell(
+                                          onTap: () {
+                                            FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                                'dashboardSn_nearme_icon_click',
+                                                'DashboardScreen',
+                                                'DashboardScreen Near Me icon Click');
+        
+                                            nearMeLocationsAPIClicked();
+                                          },
+                                          child: Center(
+                                            child: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Image.asset(
+                                                  AppAssetsConstants.near_me_dash,
+                                                  height: 60,
+                                                  width: 60,
+                                                  fit: BoxFit.fill,
+                                                ),
+                                                Padding(
+                                                  padding: const EdgeInsets.only(
+                                                      left: 2,
+                                                      right: 2,
+                                                      bottom: 2,
+                                                      top: 15),
+                                                  child: Center(
+                                                    child: Text(
+                                                      "Near Me (Map Trail)",
+                                                      textAlign:
+                                                          TextAlign.justify,
+                                                      style: TextStyle(
+                                                          fontSize: 10,
+                                                          fontFamily: 'segoe-ui',
+                                                          fontWeight:
+                                                              FontWeight.w400,
+                                                          color: AppColors
+                                                              .btnTextColor),
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ))
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: SizeConfig.heightMultiplier * 29,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(5, 5, 5, 0),
+                    child: Row(
+                      children: [
+                        Expanded(
                           flex: 1,
-                          child: Column(
+                          child: Container(
+                            height: 240,
+                            padding: const EdgeInsets.only(bottom: 5, right: 2),
+                            child: Card(
+                                color: Colors.white,
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(5)),
+                                  side: BorderSide(color: Color(0xFFC5821E)),
+                                ),
+                                child: InkWell(
+                                    onTap: () {
+                                      FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                          'dashboardSn_image_click',
+                                          'DashboardScreen',
+                                          'DashboardScreen ${_currentEventListList[0].image} link Click');
+                                      pdfViewerKey.currentState
+                                          ?.openBookmarkView();
+                                      // print(_currentEventListList[0].pdf);
+                                      _launchURL_Event(
+                                          _currentEventListList[0].pdf);
+        
+                                      // Navigator.push(
+                                      //   context,
+                                      //   MaterialPageRoute<dynamic>(
+                                      //     builder: (_) => SfPdfViewer.network(
+                                      //       _currentEventListList != null &&
+                                      //           _currentEventListList.length > 0
+                                      //           ? _currentEventListList[0].pdf
+                                      //           : 'https://democheck.in/kolhapur_tourism/uploads/image_slider/krutadnyata_parv_event_schedule_18_4_2022.pdf',
+                                      //       key: _pdfViewerKey,
+                                      //     ),
+                                      //   ),
+                                      // );
+                                    },
+                                    // child: Image.network(
+                                    //   _currentEventListList != null &&
+                                    //           _currentEventListList.length > 0
+                                    //       ? 'https://democheck.in/kolhapur_tourism/uploads/image_slider/krutadnyataParv.jpeg'
+                                    //       // ? _currentEventListList[0].image
+                                    //       : "https://www.google.com/search?q=krutadnyata+event+kolhapur+2022+images+jpeg&rlz=1C5CHFA_enIN1000IN1000&sxsrf=ALiCzsYAxkbPMnHHRHzjOODTQubfxI1ygQ:1651657848688&source=lnms&tbm=isch&sa=X&ved=2ahUKEwi-7PH6yMX3AhVOCN4KHWCkCFcQ_AUoAXoECAEQAw&biw=1677&bih=869&dpr=1#imgrc=By77VCEMsf5tiM",
+                                    //   fit: BoxFit.cover,
+                                    // ),
+                                    child: CachedNetworkImage(
+                                      imageUrl: _currentEventListList.isNotEmpty
+                                          ? _currentEventListList[0].image
+                                          : 'https://credaikolhapur.org/citydata/eventBanner/18/1.jpeg',
+                                      fit: BoxFit.cover,
+                                      placeholder: (context, url) => const Center(
+                                          child: CircularProgressIndicator()),
+                                      errorWidget: (context, url, error) =>
+                                          Container(
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(15),
+                                          image: const DecorationImage(
+                                              image: AssetImage(
+                                                  'https://credaikolhapur.org/citydata/eventBanner/18/1.jpeg'),
+                                              fit: BoxFit.cover),
+                                        ),
+                                      ),
+                                    ))),
+                          ),
+                        ),
+                        // Expanded(
+                        //   flex: 1,
+                        //   child: Padding(
+                        //     padding: const EdgeInsets.only(
+                        //         left: 2, right: 2, bottom: 2, top: 2),
+                        //     child: Card(
+                        //       color: Color(0xFFC5821E),
+                        //       shape: RoundedRectangleBorder(
+                        //         borderRadius:
+                        //             const BorderRadius.all(Radius.circular(5)),
+                        //         side: BorderSide(color: Color(0xFFC5821E)),
+                        //       ),
+                        //       child: Container(
+                        //         child: InkWell(
+                        //           onTap: () {
+                        //             FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                        //                 'dashboardSn_nearme_icon_click',
+                        //                 'DashboardScreen',
+                        //                 'DashboardScreen Near Me icon Click');
+                        //             // getDirection('https://maps.google.com/maps?daddr=${16.704987},${74.243256}');
+                        //             // getDirection(
+                        //             //     'https://maps.google.com/maps?daddr=${16.704987},${74.243256}');
+                        //             // if (Platform.isIOS) {
+                        //             // _callIOSMap();
+                        //             // Navigator.push(
+                        //             //   context,
+                        //             //   MaterialPageRoute(
+                        //             //       builder: (context) => CommingSoon()),
+                        //             // );
+                        //             // Navigator.push(
+                        //             //   context,
+                        //             //   MaterialPageRoute(
+                        //             //       builder: (context) => CommingSoon(
+                        //             //           dataArray: _nearMeLocationsList)),
+                        //             // );
+                        //             // _getLocation();
+                        //             nearMeLocationsAPIClicked();
+                        //             // } else if (Platform.isAndroid) {
+                        //             //   FirebaseAnalyticsGA4().setCurrentScreen(
+                        //             //       "GMapScreen", "DashboardScreen");
+                        //             //   Navigator.push(
+                        //             //     context,
+                        //             //     MaterialPageRoute(
+                        //             //         builder: (context) => GMapScreen()),
+                        //             //   );
+                        //             // }
+                        //           },
+                        //           child: Center(
+                        //             child: Column(
+                        //               mainAxisAlignment: MainAxisAlignment.center,
+                        //               children: [
+                        //                 Image.asset(
+                        //                   AppAssetsConstants.near_me_dash,
+                        //                   height: 60,
+                        //                   width: 60,
+                        //                   fit: BoxFit.fill,
+                        //                 ),
+                        //                 Padding(
+                        //                   padding: const EdgeInsets.only(
+                        //                       left: 2,
+                        //                       right: 2,
+                        //                       bottom: 2,
+                        //                       top: 15),
+                        //                   child: Center(
+                        //                     child: Text(
+                        //                       "Near Me (Map Trail)",
+                        //                       textAlign: TextAlign.justify,
+                        //                       style: TextStyle(
+                        //                           fontSize: 10,
+                        //                           fontFamily: 'segoe-ui',
+                        //                           fontWeight: FontWeight.w400,
+                        //                           color: AppColors.btnTextColor),
+                        //                     ),
+                        //                   ),
+                        //                 )
+                        //               ],
+                        //             ),
+                        //           ),
+                        //         ),
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ),
+                        Expanded(
+                          flex: 1,
+                          child: Container(
+                            height: 240,
+                            padding: const EdgeInsets.only(bottom: 5, right: 2),
+                            child: Card(
+                                color: Colors.white,
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(5)),
+                                  side: BorderSide(color: Color(0xFFC5821E)),
+                                ),
+                                child: InkWell(
+                                    onTap: () async {
+                                      FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                          'dashboardSn_image_click',
+                                          'DashboardScreen',
+                                          'DashboardScreen ${_currentEventListList[0].image} link Click');
+                                      // final file = File(
+                                      //     'assets/pdf/Padbhramanti Marg L.Scape.pdf');
+                                      print("G1");
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (BuildContext context) =>
+                                              const PDFShowScreen(),
+                                        ),
+                                      );
+                                    },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: Colors.amber,
+                                        borderRadius: BorderRadius.circular(5),
+                                        image: DecorationImage(
+                                            image: AssetImage(
+                                                AppAssetsConstants.track),
+                                            fit: BoxFit.cover),
+                                      ),
+                                      // child: Center(
+                                      //   child: CrdPlanTrip(
+                                      //     logo: AppAssetsConstants.trackingIocn,
+                                      //     title: 'Trekking routes',
+                                      //     color: '0xFFFFA41D',
+                                      //     screenName: 'home',
+                                      //   ),
+                                      // ),
+                                    ))),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: SizeConfig.heightMultiplier * 14.1,
+                  // width: SizeConfig.widthMultiplier*80,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 1,
+                          child: Row(
                             children: [
                               SizedBox(
-                                height: SizeConfig.heightMultiplier * 14.1,
+                                height: SizeConfig.heightMultiplier * 14,
+                                width: SizeConfig.widthMultiplier * 48,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 2, right: 2, bottom: 2, top: 2),
+                                  child: Center(
+                                    child: CrdPlanTrip(
+                                      logo: AppAssetsConstants.wether,
+                                      title: 'Weather & Climate',
+                                      color: '0xFF41C626',
+                                      screenName: 'home',
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                height: SizeConfig.heightMultiplier * 14,
+                                width: SizeConfig.widthMultiplier * 48,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 2, right: 2, bottom: 2, top: 2),
+                                  child: Center(
+                                      child: CrdPlanTrip(
+                                    logo: AppAssetsConstants.travel_agent,
+                                    title: 'Travel Agents',
+                                    color: '0xFF5381EE',
+                                    screenName: 'home',
+                                  )),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: SizeConfig.heightMultiplier * 14.1,
+                  // width: SizeConfig.widthMultiplier*80,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 1,
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                height: SizeConfig.heightMultiplier * 14,
+                                width: SizeConfig.widthMultiplier * 48,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 2, right: 2, bottom: 2, top: 2),
+                                  child: Center(
+                                    child: CrdPlanTrip(
+                                      logo: AppAssetsConstants.waytotravel,
+                                      title: 'Ways To Travel',
+                                      color: '0xFFA831CD',
+                                      screenName: 'home',
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                height: SizeConfig.heightMultiplier * 14,
+                                width: SizeConfig.widthMultiplier * 48,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 2, right: 2, bottom: 2, top: 2),
+                                  child: Center(
+                                    child: CrdPlanTrip(
+                                      logo: AppAssetsConstants.support,
+                                      title: 'Help & Support',
+                                      color: '0xFFD53A73',
+                                      screenName: 'home',
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: SizeConfig.heightMultiplier * 14.1,
+                  // width: SizeConfig.widthMultiplier*80,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 1,
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                height: SizeConfig.heightMultiplier * 14,
+                                width: SizeConfig.widthMultiplier * 48,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 2, right: 2, bottom: 2, top: 2),
+                                  child: Center(
+                                    child: CrdPlanTrip(
+                                      logo: AppAssetsConstants.stay,
+                                      title: 'Stay at Kolhapur',
+                                      color: '0xFFFFA41D',
+                                      screenName: 'home',
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                height: SizeConfig.heightMultiplier * 14,
+                                width: SizeConfig.widthMultiplier * 48,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 2, right: 2, bottom: 2, top: 2),
+                                  child: Center(
+                                    child: CrdPlanTrip(
+                                      logo: AppAssetsConstants.instagram,
+                                      title: 'Instagram',
+                                      color: '0xFFF15657',
+                                      screenName: 'home',
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: SizeConfig.heightMultiplier * 14.1,
+                  // width: SizeConfig.widthMultiplier*80,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(5, 0, 5, 5),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 1,
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                height: SizeConfig.heightMultiplier * 14,
+                                width: SizeConfig.widthMultiplier * 48,
                                 child: Padding(
                                   padding: const EdgeInsets.only(
                                       left: 2, right: 2, bottom: 2, top: 2),
                                   child: Card(
-                                    color: const Color(0xFFA831CD),
+                                    color: const Color.fromARGB(255, 22, 89, 230),
                                     shape: const RoundedRectangleBorder(
                                       borderRadius:
                                           BorderRadius.all(Radius.circular(5)),
-                                      side:
-                                          BorderSide(color: Color(0xFFA831CD)),
+                                      side: BorderSide(
+                                        color: Color.fromARGB(255, 22, 89, 230),
+                                      ),
                                     ),
                                     child: Container(
                                       child: InkWell(
                                         onTap: () {
                                           FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                              'dashboardSn_top10_icon_click',
+                                              'dashboardSn_facebook_icon_click',
                                               'DashboardScreen',
-                                              'DashboardScreen Top 10 List icon Click');
-                                          FirebaseAnalyticsGA4()
-                                              .setCurrentScreen(
-                                                  "TopPlacesScreen",
-                                                  "DashboardScreen");
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    const TopPlaces()),
-                                          );
+                                              'DashboardScreen facebook icon Click');
+                                          pdfViewerKey.currentState
+                                              ?.openBookmarkView();
+                                          _launchURL_Facebook();
                                         },
                                         child: Center(
                                           child: Column(
@@ -1066,7 +1624,7 @@ class DashboardState extends State<Dashboard> {
                                                 MainAxisAlignment.center,
                                             children: [
                                               Image.asset(
-                                                AppAssetsConstants.travel_guide,
+                                                AppAssetsConstants.Facebook,
                                                 height: 40,
                                                 width: 40,
                                               ),
@@ -1078,9 +1636,8 @@ class DashboardState extends State<Dashboard> {
                                                     top: 10),
                                                 child: Center(
                                                   child: Text(
-                                                    "Top 10 Lists",
-                                                    textAlign:
-                                                        TextAlign.justify,
+                                                    "Facebook",
+                                                    textAlign: TextAlign.justify,
                                                     style: TextStyle(
                                                         fontSize: 10,
                                                         fontFamily: 'segoe-ui',
@@ -1099,98 +1656,30 @@ class DashboardState extends State<Dashboard> {
                                   ),
                                 ),
                               ),
-                              // Container(
-                              //   height: SizeConfig.heightMultiplier * 14.1,
-                              //   child: Padding(
-                              //     padding: const EdgeInsets.only(
-                              //         left: 2, right: 2, bottom: 2, top: 2),
-                              //     child: Card(
-                              //       color: Color(0xFFD53A73),
-                              //       shape: const RoundedRectangleBorder(
-                              //         borderRadius:
-                              //             BorderRadius.all(Radius.circular(5)),
-                              //         side:
-                              //             BorderSide(color: Color(0xFFD53A73)),
-                              //       ),
-                              //       child: Container(
-                              //         child: InkWell(
-                              //           onTap: () {
-                              //             FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                              //                 'dashboardSn_travel_essentials_icon',
-                              //                 'DashboardScreen',
-                              //                 'DashboardScreen travel essentials icon Click');
-                              //             FirebaseAnalyticsGA4()
-                              //                 .setCurrentScreen("FAQScreen",
-                              //                     "DashboardScreen");
-                              //             Navigator.push(
-                              //               context,
-                              //               MaterialPageRoute(
-                              //                   builder: (context) =>
-                              //                       FAQScreen()),
-                              //             );
-                              //           },
-                              //           child: Center(
-                              //             child: Column(
-                              //               mainAxisAlignment:
-                              //                   MainAxisAlignment.center,
-                              //               children: [
-                              //                 Image.asset(
-                              //                   AppAssetsConstants
-                              //                       .travel_essential,
-                              //                   height: 40,
-                              //                   width: 40,
-                              //                 ),
-                              //                 Padding(
-                              //                   padding: const EdgeInsets.only(
-                              //                       left: 2,
-                              //                       right: 2,
-                              //                       bottom: 2,
-                              //                       top: 8),
-                              //                   child: Center(
-                              //                     child: Text(
-                              //                       "Travel Essentials",
-                              //                       textAlign:
-                              //                           TextAlign.justify,
-                              //                       style: TextStyle(
-                              //                           fontSize: 10,
-                              //                           fontFamily: 'segoe-ui',
-                              //                           fontWeight:
-                              //                               FontWeight.w400,
-                              //                           color: AppColors
-                              //                               .btnTextColor),
-                              //                     ),
-                              //                   ),
-                              //                 )
-                              //               ],
-                              //             ),
-                              //           ),
-                              //         ),
-                              //       ),
-                              //     ),
-                              //   ),
-                              // ),
                               SizedBox(
-                                height: SizeConfig.heightMultiplier * 14.1,
+                                height: SizeConfig.heightMultiplier * 14,
+                                width: SizeConfig.widthMultiplier * 48,
                                 child: Padding(
                                   padding: const EdgeInsets.only(
-                                      left: 2, right: 2, bottom: 2, top: 2),
+                                      left: 5, right: 2, bottom: 2, top: 2),
                                   child: Card(
-                                    color: const Color(0xFFC5821E),
+                                    color:
+                                        const Color.fromARGB(255, 64, 147, 228),
                                     shape: const RoundedRectangleBorder(
                                       borderRadius:
                                           BorderRadius.all(Radius.circular(5)),
-                                      side:
-                                          BorderSide(color: Color(0xFFC5821E)),
+                                      side: BorderSide(color: Color(0xFF5381EE)),
                                     ),
                                     child: Container(
                                       child: InkWell(
                                         onTap: () {
                                           FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                              'dashboardSn_nearme_icon_click',
+                                              'dashboardSn_twitter_icon_click',
                                               'DashboardScreen',
-                                              'DashboardScreen Near Me icon Click');
-
-                                          nearMeLocationsAPIClicked();
+                                              'DashboardScreen twitter icon Click');
+                                          pdfViewerKey.currentState
+                                              ?.openBookmarkView();
+                                          _launchURL_Twitter();
                                         },
                                         child: Center(
                                           child: Column(
@@ -1198,22 +1687,20 @@ class DashboardState extends State<Dashboard> {
                                                 MainAxisAlignment.center,
                                             children: [
                                               Image.asset(
-                                                AppAssetsConstants.near_me_dash,
-                                                height: 60,
-                                                width: 60,
-                                                fit: BoxFit.fill,
+                                                AppAssetsConstants.Twitter,
+                                                height: 40,
+                                                width: 40,
                                               ),
                                               Padding(
                                                 padding: const EdgeInsets.only(
                                                     left: 2,
                                                     right: 2,
                                                     bottom: 2,
-                                                    top: 15),
+                                                    top: 10),
                                                 child: Center(
                                                   child: Text(
-                                                    "Near Me (Map Trail)",
-                                                    textAlign:
-                                                        TextAlign.justify,
+                                                    "Twitter",
+                                                    textAlign: TextAlign.justify,
                                                     style: TextStyle(
                                                         fontSize: 10,
                                                         fontFamily: 'segoe-ui',
@@ -1233,600 +1720,107 @@ class DashboardState extends State<Dashboard> {
                                 ),
                               ),
                             ],
-                          ))
-                    ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(
-                height: SizeConfig.heightMultiplier * 29,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(5, 5, 5, 0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: Container(
-                          height: 240,
-                          padding: const EdgeInsets.only(bottom: 5, right: 2),
-                          child: Card(
-                              color: Colors.white,
-                              shape: const RoundedRectangleBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(5)),
-                                side: BorderSide(color: Color(0xFFC5821E)),
-                              ),
-                              child: InkWell(
-                                  onTap: () {
-                                    FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                        'dashboardSn_image_click',
-                                        'DashboardScreen',
-                                        'DashboardScreen ${_currentEventListList[0].image} link Click');
-                                    pdfViewerKey.currentState
-                                        ?.openBookmarkView();
-                                    // print(_currentEventListList[0].pdf);
-                                    _launchURL_Event(
-                                        _currentEventListList[0].pdf);
-
-                                    // Navigator.push(
-                                    //   context,
-                                    //   MaterialPageRoute<dynamic>(
-                                    //     builder: (_) => SfPdfViewer.network(
-                                    //       _currentEventListList != null &&
-                                    //           _currentEventListList.length > 0
-                                    //           ? _currentEventListList[0].pdf
-                                    //           : 'https://democheck.in/kolhapur_tourism/uploads/image_slider/krutadnyata_parv_event_schedule_18_4_2022.pdf',
-                                    //       key: _pdfViewerKey,
-                                    //     ),
-                                    //   ),
-                                    // );
-                                  },
-                                  // child: Image.network(
-                                  //   _currentEventListList != null &&
-                                  //           _currentEventListList.length > 0
-                                  //       ? 'https://democheck.in/kolhapur_tourism/uploads/image_slider/krutadnyataParv.jpeg'
-                                  //       // ? _currentEventListList[0].image
-                                  //       : "https://www.google.com/search?q=krutadnyata+event+kolhapur+2022+images+jpeg&rlz=1C5CHFA_enIN1000IN1000&sxsrf=ALiCzsYAxkbPMnHHRHzjOODTQubfxI1ygQ:1651657848688&source=lnms&tbm=isch&sa=X&ved=2ahUKEwi-7PH6yMX3AhVOCN4KHWCkCFcQ_AUoAXoECAEQAw&biw=1677&bih=869&dpr=1#imgrc=By77VCEMsf5tiM",
-                                  //   fit: BoxFit.cover,
-                                  // ),
-                                  child: CachedNetworkImage(
-                                    imageUrl: _currentEventListList.isNotEmpty
-                                        ? _currentEventListList[0].image
-                                        : 'https://credaikolhapur.org/citydata/eventBanner/18/1.jpeg',
-                                    fit: BoxFit.cover,
-                                    placeholder: (context, url) => const Center(
-                                        child: CircularProgressIndicator()),
-                                    errorWidget: (context, url, error) =>
-                                        Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(15),
-                                        image: const DecorationImage(
-                                            image: AssetImage(
-                                                'https://credaikolhapur.org/citydata/eventBanner/18/1.jpeg'),
-                                            fit: BoxFit.cover),
-                                      ),
-                                    ),
-                                  ))),
-                        ),
-                      ),
-                      // Expanded(
-                      //   flex: 1,
-                      //   child: Padding(
-                      //     padding: const EdgeInsets.only(
-                      //         left: 2, right: 2, bottom: 2, top: 2),
-                      //     child: Card(
-                      //       color: Color(0xFFC5821E),
-                      //       shape: RoundedRectangleBorder(
-                      //         borderRadius:
-                      //             const BorderRadius.all(Radius.circular(5)),
-                      //         side: BorderSide(color: Color(0xFFC5821E)),
-                      //       ),
-                      //       child: Container(
-                      //         child: InkWell(
-                      //           onTap: () {
-                      //             FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                      //                 'dashboardSn_nearme_icon_click',
-                      //                 'DashboardScreen',
-                      //                 'DashboardScreen Near Me icon Click');
-                      //             // getDirection('https://maps.google.com/maps?daddr=${16.704987},${74.243256}');
-                      //             // getDirection(
-                      //             //     'https://maps.google.com/maps?daddr=${16.704987},${74.243256}');
-                      //             // if (Platform.isIOS) {
-                      //             // _callIOSMap();
-                      //             // Navigator.push(
-                      //             //   context,
-                      //             //   MaterialPageRoute(
-                      //             //       builder: (context) => CommingSoon()),
-                      //             // );
-                      //             // Navigator.push(
-                      //             //   context,
-                      //             //   MaterialPageRoute(
-                      //             //       builder: (context) => CommingSoon(
-                      //             //           dataArray: _nearMeLocationsList)),
-                      //             // );
-                      //             // _getLocation();
-                      //             nearMeLocationsAPIClicked();
-                      //             // } else if (Platform.isAndroid) {
-                      //             //   FirebaseAnalyticsGA4().setCurrentScreen(
-                      //             //       "GMapScreen", "DashboardScreen");
-                      //             //   Navigator.push(
-                      //             //     context,
-                      //             //     MaterialPageRoute(
-                      //             //         builder: (context) => GMapScreen()),
-                      //             //   );
-                      //             // }
-                      //           },
-                      //           child: Center(
-                      //             child: Column(
-                      //               mainAxisAlignment: MainAxisAlignment.center,
-                      //               children: [
-                      //                 Image.asset(
-                      //                   AppAssetsConstants.near_me_dash,
-                      //                   height: 60,
-                      //                   width: 60,
-                      //                   fit: BoxFit.fill,
-                      //                 ),
-                      //                 Padding(
-                      //                   padding: const EdgeInsets.only(
-                      //                       left: 2,
-                      //                       right: 2,
-                      //                       bottom: 2,
-                      //                       top: 15),
-                      //                   child: Center(
-                      //                     child: Text(
-                      //                       "Near Me (Map Trail)",
-                      //                       textAlign: TextAlign.justify,
-                      //                       style: TextStyle(
-                      //                           fontSize: 10,
-                      //                           fontFamily: 'segoe-ui',
-                      //                           fontWeight: FontWeight.w400,
-                      //                           color: AppColors.btnTextColor),
-                      //                     ),
-                      //                   ),
-                      //                 )
-                      //               ],
-                      //             ),
-                      //           ),
-                      //         ),
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-                      Expanded(
-                        flex: 1,
-                        child: Container(
-                          height: 240,
-                          padding: const EdgeInsets.only(bottom: 5, right: 2),
-                          child: Card(
-                              color: Colors.white,
-                              shape: const RoundedRectangleBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(5)),
-                                side: BorderSide(color: Color(0xFFC5821E)),
-                              ),
-                              child: InkWell(
-                                  onTap: () async {
-                                    FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                        'dashboardSn_image_click',
-                                        'DashboardScreen',
-                                        'DashboardScreen ${_currentEventListList[0].image} link Click');
-                                    // final file = File(
-                                    //     'assets/pdf/Padbhramanti Marg L.Scape.pdf');
-                                    print("G1");
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (BuildContext context) =>
-                                            const PDFShowScreen(),
-                                      ),
-                                    );
-                                  },
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: Colors.amber,
-                                      borderRadius: BorderRadius.circular(5),
-                                      image: DecorationImage(
-                                          image: AssetImage(
-                                              AppAssetsConstants.track),
-                                          fit: BoxFit.cover),
-                                    ),
-                                    // child: Center(
-                                    //   child: CrdPlanTrip(
-                                    //     logo: AppAssetsConstants.trackingIocn,
-                                    //     title: 'Trekking routes',
-                                    //     color: '0xFFFFA41D',
-                                    //     screenName: 'home',
-                                    //   ),
-                                    // ),
-                                  ))),
-                        ),
-                      ),
-                    ],
-                  ),
+                Container(
+                  color: AppColors.btnPinkColor,
+                  height: 4.0,
                 ),
-              ),
-              SizedBox(
-                height: SizeConfig.heightMultiplier * 14.1,
-                // width: SizeConfig.widthMultiplier*80,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              height: SizeConfig.heightMultiplier * 14,
-                              width: SizeConfig.widthMultiplier * 48,
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 2, right: 2, bottom: 2, top: 2),
-                                child: Center(
-                                  child: CrdPlanTrip(
-                                    logo: AppAssetsConstants.wether,
-                                    title: 'Weather & Climate',
-                                    color: '0xFF41C626',
-                                    screenName: 'home',
-                                  ),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: SizeConfig.heightMultiplier * 14,
-                              width: SizeConfig.widthMultiplier * 48,
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 2, right: 2, bottom: 2, top: 2),
-                                child: Center(
-                                    child: CrdPlanTrip(
-                                  logo: AppAssetsConstants.travel_agent,
-                                  title: 'Travel Agents',
-                                  color: '0xFF5381EE',
-                                  screenName: 'home',
-                                )),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: SizeConfig.heightMultiplier * 14.1,
-                // width: SizeConfig.widthMultiplier*80,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              height: SizeConfig.heightMultiplier * 14,
-                              width: SizeConfig.widthMultiplier * 48,
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 2, right: 2, bottom: 2, top: 2),
-                                child: Center(
-                                  child: CrdPlanTrip(
-                                    logo: AppAssetsConstants.waytotravel,
-                                    title: 'Ways To Travel',
-                                    color: '0xFFA831CD',
-                                    screenName: 'home',
-                                  ),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: SizeConfig.heightMultiplier * 14,
-                              width: SizeConfig.widthMultiplier * 48,
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 2, right: 2, bottom: 2, top: 2),
-                                child: Center(
-                                  child: CrdPlanTrip(
-                                    logo: AppAssetsConstants.support,
-                                    title: 'Help & Support',
-                                    color: '0xFFD53A73',
-                                    screenName: 'home',
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: SizeConfig.heightMultiplier * 14.1,
-                // width: SizeConfig.widthMultiplier*80,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              height: SizeConfig.heightMultiplier * 14,
-                              width: SizeConfig.widthMultiplier * 48,
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 2, right: 2, bottom: 2, top: 2),
-                                child: Center(
-                                  child: CrdPlanTrip(
-                                    logo: AppAssetsConstants.stay,
-                                    title: 'Stay at Kolhapur',
-                                    color: '0xFFFFA41D',
-                                    screenName: 'home',
-                                  ),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: SizeConfig.heightMultiplier * 14,
-                              width: SizeConfig.widthMultiplier * 48,
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 2, right: 2, bottom: 2, top: 2),
-                                child: Center(
-                                  child: CrdPlanTrip(
-                                    logo: AppAssetsConstants.instagram,
-                                    title: 'Instagram',
-                                    color: '0xFFF15657',
-                                    screenName: 'home',
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: SizeConfig.heightMultiplier * 14.1,
-                // width: SizeConfig.widthMultiplier*80,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(5, 0, 5, 5),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              height: SizeConfig.heightMultiplier * 14,
-                              width: SizeConfig.widthMultiplier * 48,
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 2, right: 2, bottom: 2, top: 2),
-                                child: Card(
-                                  color: const Color.fromARGB(255, 22, 89, 230),
-                                  shape: const RoundedRectangleBorder(
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(5)),
-                                    side: BorderSide(
-                                      color: Color.fromARGB(255, 22, 89, 230),
-                                    ),
-                                  ),
-                                  child: Container(
-                                    child: InkWell(
-                                      onTap: () {
-                                        FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                            'dashboardSn_facebook_icon_click',
-                                            'DashboardScreen',
-                                            'DashboardScreen facebook icon Click');
-                                        pdfViewerKey.currentState
-                                            ?.openBookmarkView();
-                                        _launchURL_Facebook();
-                                      },
-                                      child: Center(
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Image.asset(
-                                              AppAssetsConstants.Facebook,
-                                              height: 40,
-                                              width: 40,
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 2,
-                                                  right: 2,
-                                                  bottom: 2,
-                                                  top: 10),
-                                              child: Center(
-                                                child: Text(
-                                                  "Facebook",
-                                                  textAlign: TextAlign.justify,
-                                                  style: TextStyle(
-                                                      fontSize: 10,
-                                                      fontFamily: 'segoe-ui',
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      color: AppColors
-                                                          .btnTextColor),
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: SizeConfig.heightMultiplier * 14,
-                              width: SizeConfig.widthMultiplier * 48,
-                              child: Padding(
-                                padding: const EdgeInsets.only(
-                                    left: 5, right: 2, bottom: 2, top: 2),
-                                child: Card(
-                                  color:
-                                      const Color.fromARGB(255, 64, 147, 228),
-                                  shape: const RoundedRectangleBorder(
-                                    borderRadius:
-                                        BorderRadius.all(Radius.circular(5)),
-                                    side: BorderSide(color: Color(0xFF5381EE)),
-                                  ),
-                                  child: Container(
-                                    child: InkWell(
-                                      onTap: () {
-                                        FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                            'dashboardSn_twitter_icon_click',
-                                            'DashboardScreen',
-                                            'DashboardScreen twitter icon Click');
-                                        pdfViewerKey.currentState
-                                            ?.openBookmarkView();
-                                        _launchURL_Twitter();
-                                      },
-                                      child: Center(
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Image.asset(
-                                              AppAssetsConstants.Twitter,
-                                              height: 40,
-                                              width: 40,
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 2,
-                                                  right: 2,
-                                                  bottom: 2,
-                                                  top: 10),
-                                              child: Center(
-                                                child: Text(
-                                                  "Twitter",
-                                                  textAlign: TextAlign.justify,
-                                                  style: TextStyle(
-                                                      fontSize: 10,
-                                                      fontFamily: 'segoe-ui',
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      color: AppColors
-                                                          .btnTextColor),
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Container(
-                color: AppColors.btnPinkColor,
-                height: 4.0,
-              ),
-            ]),
+              ]),
+            ),
           ),
-        ),
-        bottomNavigationBar: Container(
-          padding: Platform.isAndroid ? const EdgeInsets.only(bottom: 50) :const EdgeInsets.only(bottom: 10),
-          decoration: const BoxDecoration(
-            color: Color(0xFFFFFFFF),
-            borderRadius: BorderRadius.zero,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              InkWell(
-                onTap: (() {
-                  FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                      'bottom_bar_first_item_click',
-                      'DashboardScreen',
-                      'DashboardScreen bottom bar ways to discover kolhapur icon Click');
-                  FirebaseAnalyticsGA4()
-                      .setCurrentScreen("DaysPlanNewScreen", "DashboardScreen");
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (BuildContext context) => const DaysPlanNew(),
-                    ),
-                  );
-                }),
-                child: SizedBox(
-                  height: SizeConfig.heightMultiplier * 5,
-                  width: SizeConfig.widthMultiplier * 35,
-                  child: Image.asset(AppAssetsConstants.bottom_nav_bar),
+          bottomNavigationBar: Container(
+            padding: Platform.isAndroid ? EdgeInsets.only(
+                      bottom: MediaQuery.of(context).viewInsets.bottom > 0
+                          ? MediaQuery.of(context).viewInsets.bottom
+                          : MediaQuery.of(context).padding.bottom > 0
+                              ? MediaQuery.of(context).padding.bottom
+                              : 10,
+                    ) :const EdgeInsets.only(bottom: 5),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFFFFFF),
+              borderRadius: BorderRadius.zero,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                InkWell(
+                  onTap: (() {
+                    FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                        'bottom_bar_first_item_click',
+                        'DashboardScreen',
+                        'DashboardScreen bottom bar ways to discover kolhapur icon Click');
+                    FirebaseAnalyticsGA4()
+                        .setCurrentScreen("DaysPlanNewScreen", "DashboardScreen");
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (BuildContext context) => const DaysPlanNew(),
+                      ),
+                    );
+                  }),
+                  child: SizedBox(
+                    height: SizeConfig.heightMultiplier * 5,
+                    width: SizeConfig.widthMultiplier * 35,
+                    child: Image.asset(AppAssetsConstants.bottom_nav_bar),
+                  ),
                 ),
-              ),
-              const SizedBox(
-                width: 34.6,
-              ),
-              InkWell(
-                onTap: () {
-                  FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                      'bottom_bar_home_item_click',
-                      'DashboardScreen',
-                      'DashboardScreen bottom bar home icon Click');
-                  FirebaseAnalyticsGA4()
-                      .setCurrentScreen("DashboardScreen", "DashboardScreen");
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (BuildContext context) => const Dashboard(),
-                    ),
-                  );
-                },
-                child: SizedBox(
-                  height: SizeConfig.heightMultiplier * 5,
-                  width: SizeConfig.widthMultiplier * 7,
-                  child: Image.asset(AppAssetsConstants.home_icon),
+                const SizedBox(
+                  width: 34.6,
                 ),
-              ),
-              const SizedBox(
-                width: 32,
-              ),
-              InkWell(
-                onTap: () {
-                  FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                      'bottom_bar_logo_icon_click',
-                      'DashboardScreen',
-                      'DashboardScreen bottom bar destination kolhapur icon Click');
-                  FirebaseAnalyticsGA4().setCurrentScreen(
-                      "KolhapurDarshanScreen", "DashboardScreen");
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (BuildContext context) =>
-                          const KolhapurDarshan(),
-                    ),
-                  );
-                },
-                child: SizedBox(
-                  height: SizeConfig.heightMultiplier * 5,
-                  width: SizeConfig.widthMultiplier * 35,
-                  child: Image.asset(AppAssetsConstants.KTLogo),
+                InkWell(
+                  onTap: () {
+                    FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                        'bottom_bar_home_item_click',
+                        'DashboardScreen',
+                        'DashboardScreen bottom bar home icon Click');
+                    FirebaseAnalyticsGA4()
+                        .setCurrentScreen("DashboardScreen", "DashboardScreen");
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (BuildContext context) => const Dashboard(),
+                      ),
+                    );
+                  },
+                  child: SizedBox(
+                    height: SizeConfig.heightMultiplier * 5,
+                    width: SizeConfig.widthMultiplier * 7,
+                    child: Image.asset(AppAssetsConstants.home_icon),
+                  ),
                 ),
-              )
-            ],
+                const SizedBox(
+                  width: 32,
+                ),
+                InkWell(
+                  onTap: () {
+                    FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                        'bottom_bar_logo_icon_click',
+                        'DashboardScreen',
+                        'DashboardScreen bottom bar destination kolhapur icon Click');
+                    FirebaseAnalyticsGA4().setCurrentScreen(
+                        "KolhapurDarshanScreen", "DashboardScreen");
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (BuildContext context) =>
+                            const KolhapurDarshan(),
+                      ),
+                    );
+                  },
+                  child: SizedBox(
+                    height: SizeConfig.heightMultiplier * 5,
+                    width: SizeConfig.widthMultiplier * 35,
+                    child: Image.asset(AppAssetsConstants.KTLogo),
+                  ),
+                )
+              ],
+            ),
           ),
         ),
       ),

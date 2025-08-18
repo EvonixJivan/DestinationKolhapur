@@ -72,456 +72,460 @@ class _MakeMyPlanState extends State<MakeMyPlan> {
         Navigator.pop(context);
         return true;
       },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            'Customize My Plan',
-            textAlign: TextAlign.left,
-            style: TextStyle(
-                color: AppColors.title_Challenge_for_kids,
-                fontFamily: 'segoe-ui',
-                fontWeight: FontWeight.w600,
-                fontSize: 18,
-                letterSpacing: 0.9),
+      child:  SafeArea(
+        top: false,
+        bottom: true,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(
+              'Customize My Plan',
+              textAlign: TextAlign.left,
+              style: TextStyle(
+                  color: AppColors.title_Challenge_for_kids,
+                  fontFamily: 'segoe-ui',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18,
+                  letterSpacing: 0.9),
+            ),
+            leading: IconButton(
+                icon: Icon(FontAwesomeIcons.chevronLeft,
+                    color: AppColors.hometextColor, size: 18),
+                onPressed: () {
+                  CrdSubCategory.selectedSubCatList.clear();
+                  Navigator.of(context).pop();
+                }),
+            centerTitle: true,
+            bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(4.0),
+                child: Container(
+                  color: AppColors.btnPinkColor,
+                  height: 4.0,
+                )),
+            backgroundColor: AppColors.btnTextColor,
           ),
-          leading: IconButton(
-              icon: Icon(FontAwesomeIcons.chevronLeft,
-                  color: AppColors.hometextColor, size: 18),
-              onPressed: () {
-                CrdSubCategory.selectedSubCatList.clear();
-                Navigator.of(context).pop();
-              }),
-          centerTitle: true,
-          bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(4.0),
+          body: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 100),
               child: Container(
-                color: AppColors.btnPinkColor,
-                height: 4.0,
-              )),
-          backgroundColor: AppColors.btnTextColor,
-        ),
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 0, 14, 100),
-            child: Container(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.btnPinkColor,
-                              alignment: Alignment.center),
-                          child: const Text(
-                            'Step 1',
-                            style: TextStyle(
-                              letterSpacing: 0.8,
-                              fontFamily: 'segoe-ui',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                              color: Color(0xFFFFFFFF),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.greyAccountTextColor,
-                              alignment: Alignment.center),
-                          child: const Text(
-                            'Step 2',
-                            style: TextStyle(
-                              letterSpacing: 0.8,
-                              fontFamily: 'segoe-ui',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                              color: Color(0xFFFFFFFF),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Align(
-                        alignment: Alignment.bottomCenter,
-                        child: ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.greyAccountTextColor,
-                              alignment: Alignment.center),
-                          child: const Text(
-                            'Step 3',
-                            style: TextStyle(
-                              letterSpacing: 0.8,
-                              fontFamily: 'segoe-ui',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                              color: Color(0xFFFFFFFF),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  Text(
-                    'Plan your own trip',
-                    style: TextStyle(
-                        fontFamily: 'segoe-ui',
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0.32,
-                        color: AppColors.textColor),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(
-                    height: 17,
-                  ),
-                  Text(
-                    'Select Category',
-                    style: TextStyle(
-                        fontFamily: 'segoe-ui',
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.greyAccountTextColor1),
-                    textAlign: TextAlign.left,
-                  ),
-                  const SizedBox(
-                    height: 17,
-                  ),
-                  Wrap(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-                        child: GridView.builder(
-                          shrinkWrap: true,
-                          scrollDirection: Axis.vertical,
-                          physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisSpacing: 1,
-                            crossAxisSpacing: 1,
-                            childAspectRatio: 7 / 2,
-                          ),
-                          itemCount: categoryList.length,
-                          itemBuilder: (context, index) {
-                            // print(categoryList[index].path +
-                            //     categoryList[index].logo);
-                            String name = categoryList[index].title;
-                            //  checked = index == checkedIndex;
-                            // return Card(
-                            //   shape: RoundedRectangleBorder(
-                            //     borderRadius: BorderRadius.circular(90),),
-                            //   color: checked ? AppColors.btnPinkColor : Colors.grey.shade200,
-                            //   child: FilterChip(
-                            //     checkmarkColor: Colors.white,
-                            //     label: Text(
-                            //       categoryList[index].title,
-                            //       textAlign: TextAlign.right,
-                            //     ),
-                            //     labelStyle: TextStyle(
-                            //         fontFamily: 'segoe-ui',
-                            //         fontSize: 12,
-                            //         fontWeight: FontWeight.w400,
-                            //         color: checked ? AppColors.btnTextColor : AppColors.textColor),
-                            //     selected: checked,
-                            //     onSelected: (bool value) {
-                            //     //  checkedIndex = index;
-                            //       print("class list array---> " +categoryList[index].title);
-                            //       setState(() {
-                            //       });
-                            //     },
-                            //     selectedColor: AppColors.btnPinkColor,
-                            //   ),
-                            // );
-//obly cart
-                            return Card(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(100),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.btnPinkColor,
+                                alignment: Alignment.center),
+                            child: const Text(
+                              'Step 1',
+                              style: TextStyle(
+                                letterSpacing: 0.8,
+                                fontFamily: 'segoe-ui',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                color: Color(0xFFFFFFFF),
                               ),
-                              color: selectedCatList
-                                      .contains(categoryList[index].id)
-                                  ? AppColors.btnPinkColor
-                                  : AppColors.greyTextColorTab,
-                              child: InkWell(
-                                child: Center(
-                                  child: Text(
-                                    categoryList[index].title,
-                                    style: const TextStyle(
-                                      fontFamily: 'segoe-ui',
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w400,
-                                      color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.greyAccountTextColor,
+                                alignment: Alignment.center),
+                            child: const Text(
+                              'Step 2',
+                              style: TextStyle(
+                                letterSpacing: 0.8,
+                                fontFamily: 'segoe-ui',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                color: Color(0xFFFFFFFF),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.greyAccountTextColor,
+                                alignment: Alignment.center),
+                            child: const Text(
+                              'Step 3',
+                              style: TextStyle(
+                                letterSpacing: 0.8,
+                                fontFamily: 'segoe-ui',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 16,
+                                color: Color(0xFFFFFFFF),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+        
+                    Text(
+                      'Plan your own trip',
+                      style: TextStyle(
+                          fontFamily: 'segoe-ui',
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.32,
+                          color: AppColors.textColor),
+                      textAlign: TextAlign.left,
+                    ),
+                    const SizedBox(
+                      height: 17,
+                    ),
+                    Text(
+                      'Select Category',
+                      style: TextStyle(
+                          fontFamily: 'segoe-ui',
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.greyAccountTextColor1),
+                      textAlign: TextAlign.left,
+                    ),
+                    const SizedBox(
+                      height: 17,
+                    ),
+                    Wrap(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                          child: GridView.builder(
+                            shrinkWrap: true,
+                            scrollDirection: Axis.vertical,
+                            physics: const NeverScrollableScrollPhysics(),
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisSpacing: 1,
+                              crossAxisSpacing: 1,
+                              childAspectRatio: 7 / 2,
+                            ),
+                            itemCount: categoryList.length,
+                            itemBuilder: (context, index) {
+                              // print(categoryList[index].path +
+                              //     categoryList[index].logo);
+                              String name = categoryList[index].title;
+                              //  checked = index == checkedIndex;
+                              // return Card(
+                              //   shape: RoundedRectangleBorder(
+                              //     borderRadius: BorderRadius.circular(90),),
+                              //   color: checked ? AppColors.btnPinkColor : Colors.grey.shade200,
+                              //   child: FilterChip(
+                              //     checkmarkColor: Colors.white,
+                              //     label: Text(
+                              //       categoryList[index].title,
+                              //       textAlign: TextAlign.right,
+                              //     ),
+                              //     labelStyle: TextStyle(
+                              //         fontFamily: 'segoe-ui',
+                              //         fontSize: 12,
+                              //         fontWeight: FontWeight.w400,
+                              //         color: checked ? AppColors.btnTextColor : AppColors.textColor),
+                              //     selected: checked,
+                              //     onSelected: (bool value) {
+                              //     //  checkedIndex = index;
+                              //       print("class list array---> " +categoryList[index].title);
+                              //       setState(() {
+                              //       });
+                              //     },
+                              //     selectedColor: AppColors.btnPinkColor,
+                              //   ),
+                              // );
+        //obly cart
+                              return Card(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(100),
+                                ),
+                                color: selectedCatList
+                                        .contains(categoryList[index].id)
+                                    ? AppColors.btnPinkColor
+                                    : AppColors.greyTextColorTab,
+                                child: InkWell(
+                                  child: Center(
+                                    child: Text(
+                                      categoryList[index].title,
+                                      style: const TextStyle(
+                                        fontFamily: 'segoe-ui',
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                        color: Colors.white,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                onTap: () {
-                                  //  selectedCardValue = categoryList[index].id;
-                                  print("class list array---> " +
-                                      categoryList[index].title);
-                                  setState(() {
-                                    checkedIndex = index;
-                                    category_id = categoryList[index].id;
-                                    FirebaseAnalyticsGA4().setCurrentScreen(
-                                        "LocationTrailsWebView",
-                                        "DaysPlanNewScreen");
-                                    FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                        'daysPlanNewSn_cell_click',
-                                        'DaysPlanNewScreen',
-                                        'DaysPlanNewScreen ${categoryList[index].title} cell click');
-                                    if (selectedCatList
-                                        .contains(categoryList[index].id)) {
-                                      if (selectedCatList.length > 1) {
-                                        selectedCatList
-                                            .remove(categoryList[index].id);
-                                        changeColor(AppColors.btnPinkColor);
-                                        getSubCategoryList(selectedCatList);
+                                  onTap: () {
+                                    //  selectedCardValue = categoryList[index].id;
+                                    print("class list array---> " +
+                                        categoryList[index].title);
+                                    setState(() {
+                                      checkedIndex = index;
+                                      category_id = categoryList[index].id;
+                                      FirebaseAnalyticsGA4().setCurrentScreen(
+                                          "LocationTrailsWebView",
+                                          "DaysPlanNewScreen");
+                                      FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                          'daysPlanNewSn_cell_click',
+                                          'DaysPlanNewScreen',
+                                          'DaysPlanNewScreen ${categoryList[index].title} cell click');
+                                      if (selectedCatList
+                                          .contains(categoryList[index].id)) {
+                                        if (selectedCatList.length > 1) {
+                                          selectedCatList
+                                              .remove(categoryList[index].id);
+                                          changeColor(AppColors.btnPinkColor);
+                                          getSubCategoryList(selectedCatList);
+                                        } else {
+                                          showToast(
+                                              'You have to select atleat one Category');
+                                        }
                                       } else {
-                                        showToast(
-                                            'You have to select atleat one Category');
+                                        //  if(selectedCatList.length<max_count_api) {
+                                        selectedCatList
+                                            .add(categoryList[index].id);
+                                        changeColor(AppColors.greyTextColorTab);
+                                        getSubCategoryList(selectedCatList);
+                                        // }else{
+                                        //   showToast('You can select max 5 categories');
+                                        //
+                                        // }
                                       }
-                                    } else {
-                                      //  if(selectedCatList.length<max_count_api) {
-                                      selectedCatList
-                                          .add(categoryList[index].id);
-                                      changeColor(AppColors.greyTextColorTab);
-                                      getSubCategoryList(selectedCatList);
-                                      // }else{
-                                      //   showToast('You can select max 5 categories');
-                                      //
-                                      // }
-                                    }
-                                  });
-                                },
-                              ),
-                            );
-                          },
+                                    });
+                                  },
+                                ),
+                              );
+                            },
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  // const SizedBox(
-                  //   height: 23,
-                  // ),
-                  // const Divider(
-                  //   color: Color(0xFF707070),
-                  //   height: 1.0,
-                  //   thickness: 0.2,
-                  // ),
-                  // const SizedBox(
-                  //   height: 10,
-                  // ),
-                  // isLoading
-                  //     ? const Center(
-                  //         child: CircularProgressIndicator(),
-                  //       )
-                  //     : Padding(
-                  //         padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-                  //         child: subCateData != null && subCateData!.isNotEmpty
-                  //             ? ListView.builder(
-                  //                 itemCount: subCateData!.length,
-                  //                 shrinkWrap: true,
-                  //                 physics: const NeverScrollableScrollPhysics(),
-                  //                 itemBuilder:
-                  //                     (BuildContext context, int index) {
-                  //                   return CrdSubCategory(
-                  //                     mai_cat: subCateData,
-                  //                     id: subCateData![index].id,
-                  //                     sub_cat: subCateData![index].sub_cat,
-                  //                     cat_name: subCateData![index].title,
-                  //                     cat_logo: subCateData![index].logo,
-                  //                     cat_logo_path: subCateData![index].path,
-                  //                     sub_cat_title: subCateData![index].title,
-                  //                   );
-                  //                 },
-                  //               )
-                  //             : const Center(
-                  //                 child: Text("No Data Available"),
-                  //               ),
-                  //       ),
-                ],
+                      ],
+                    ),
+                    // const SizedBox(
+                    //   height: 23,
+                    // ),
+                    // const Divider(
+                    //   color: Color(0xFF707070),
+                    //   height: 1.0,
+                    //   thickness: 0.2,
+                    // ),
+                    // const SizedBox(
+                    //   height: 10,
+                    // ),
+                    // isLoading
+                    //     ? const Center(
+                    //         child: CircularProgressIndicator(),
+                    //       )
+                    //     : Padding(
+                    //         padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                    //         child: subCateData != null && subCateData!.isNotEmpty
+                    //             ? ListView.builder(
+                    //                 itemCount: subCateData!.length,
+                    //                 shrinkWrap: true,
+                    //                 physics: const NeverScrollableScrollPhysics(),
+                    //                 itemBuilder:
+                    //                     (BuildContext context, int index) {
+                    //                   return CrdSubCategory(
+                    //                     mai_cat: subCateData,
+                    //                     id: subCateData![index].id,
+                    //                     sub_cat: subCateData![index].sub_cat,
+                    //                     cat_name: subCateData![index].title,
+                    //                     cat_logo: subCateData![index].logo,
+                    //                     cat_logo_path: subCateData![index].path,
+                    //                     sub_cat_title: subCateData![index].title,
+                    //                   );
+                    //                 },
+                    //               )
+                    //             : const Center(
+                    //                 child: Text("No Data Available"),
+                    //               ),
+                    //       ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-        bottomNavigationBar: SizedBox(
-          height: 80,
-          child: Column(
-            children: [
-              Container(
-                margin: const EdgeInsets.only(bottom: 8),
-                color: AppColors.btnPinkColor,
-                height: 2.0,
-              ),
-              // Container(
-              //   margin: EdgeInsets.only(left: 15, right: 10),
-              //   child: Row(
-              //     crossAxisAlignment: CrossAxisAlignment.center,
-              //     mainAxisAlignment: MainAxisAlignment.center,
-              //     children: [
-              //       Flexible(
-              //         child: TextButton(
-              //             style: ButtonStyle(
-              //                 padding: MaterialStateProperty.all<EdgeInsets>(
-              //                     EdgeInsets.all(15)),
-              //                 foregroundColor: MaterialStateProperty.all<Color>(
-              //                     AppColors.btnPinkColor),
-              //                 shape:
-              //                     MaterialStateProperty.all<RoundedRectangleBorder>(
-              //                         RoundedRectangleBorder(
-              //                             borderRadius:
-              //                                 BorderRadius.circular(18.0),
-              //                             side: BorderSide(
-              //                                 color: AppColors.btnPinkColor)))),
-              //             onPressed: () {
-              //               _handlePressedButton(1);
-              //             },
-              //             child: Text(
-              //                 txtStartLocation != ''
-              //                     ? txtStartLocation
-              //                     : "Start Location",
-              //                 maxLines: 2,
-              //                 style: const TextStyle(fontSize: 14))),
-              //       ),
-              //       const SizedBox(
-              //         width: 10,
-              //       ),
-              //       Flexible(
-              //         child: TextButton(
-              //             style: ButtonStyle(
-              //                 padding: MaterialStateProperty.all<EdgeInsets>(
-              //                     EdgeInsets.all(15)),
-              //                 foregroundColor: MaterialStateProperty.all<Color>(
-              //                     AppColors.btnPinkColor),
-              //                 shape:
-              //                     MaterialStateProperty.all<RoundedRectangleBorder>(
-              //                         RoundedRectangleBorder(
-              //                             borderRadius:
-              //                                 BorderRadius.circular(18.0),
-              //                             side: BorderSide(
-              //                                 color: AppColors.btnPinkColor)))),
-              //             onPressed: () {
-              //               _handlePressedButton(2);
-              //             },
-              //             child: Text(
-              //                 txtEndLocation != ''
-              //                     ? txtEndLocation
-              //                     : "End Location",
-              //                 maxLines: 2,
-              //                 style: TextStyle(fontSize: 14))),
-              //       ),
-              //     ],
-              //   ),
-              // ),
-              // const SizedBox(
-              //   height: 5,
-              // ),
-              // Row(
-              //   crossAxisAlignment: CrossAxisAlignment.center,
-              //   mainAxisAlignment: MainAxisAlignment.center,
-              //   children: [
-              //     Align(
-              //       alignment: Alignment.bottomCenter,
-              //       child: ElevatedButton(
-              //         onPressed: () {
-              //           if (CrdSubCategory.selectedSubCatList.length > 0 &&
-              //               txtStartLocation != '' &&
-              //               txtEndLocation != '') {
-              //             FirebaseAnalyticsGA4().setCurrentScreen(
-              //                 "CustomizedPlanlistScreen",
-              //                 "CustomizedPlanlistScreen");
-              //             FirebaseAnalyticsGA4().sendAnalyticsEvent(
-              //                 'daysPlanNewSn_makemyplan_btn_click',
-              //                 'DaysPlanNewScreen',
-              //                 'DaysPlanNewScreen make my plan button click');
-              //             Navigator.push(
-              //               context,
-              //               MaterialPageRoute(
-              //                   builder: (context) => CustomizedPlanlist(
-              //                         startLat: startLat,
-              //                         startLng: startLng,
-              //                         endLat: endLat,
-              //                         endLng: endLng,
-              //                       )),
-              //             );
-              //           } else if (txtStartLocation == '') {
-              //             showToast('Please select start location');
-              //           } else if (txtEndLocation == '') {
-              //             showToast('Please select end location');
-              //           } else {
-              //             showToast('Please select atleast 1 place');
-              //           }
-              //         },
-              //         style: ElevatedButton.styleFrom(
-              //             primary: AppColors.btnPinkColor,
-              //             alignment: Alignment.center),
-              //         child: const Text(
-              //           'MAKE MY PLAN',
-              //           style: TextStyle(
-              //             letterSpacing: 0.8,
-              //             fontFamily: 'segoe-ui',
-              //             fontWeight: FontWeight.w600,
-              //             fontSize: 16,
-              //             color: Color(0xFFFFFFFF),
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //   ],
-              // ),
-
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        // if (CrdSubCategory.selectedSubCatList.length > 0) {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => MakeMyPlanNext(
-                                    subCateData: subCateData,
-                                  )),
-                        );
-                        // } else {
-                        //   showToast('Please select atleast 1 place');
-                        // }
-                      },
-                      style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.btnPinkColor,
-                          alignment: Alignment.center),
-                      child: const Text(
-                        'NEXT',
-                        style: TextStyle(
-                          letterSpacing: 0.8,
-                          fontFamily: 'segoe-ui',
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                          color: Color(0xFFFFFFFF),
+          bottomNavigationBar: SizedBox(
+            height: 80,
+            child: Column(
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  color: AppColors.btnPinkColor,
+                  height: 2.0,
+                ),
+                // Container(
+                //   margin: EdgeInsets.only(left: 15, right: 10),
+                //   child: Row(
+                //     crossAxisAlignment: CrossAxisAlignment.center,
+                //     mainAxisAlignment: MainAxisAlignment.center,
+                //     children: [
+                //       Flexible(
+                //         child: TextButton(
+                //             style: ButtonStyle(
+                //                 padding: MaterialStateProperty.all<EdgeInsets>(
+                //                     EdgeInsets.all(15)),
+                //                 foregroundColor: MaterialStateProperty.all<Color>(
+                //                     AppColors.btnPinkColor),
+                //                 shape:
+                //                     MaterialStateProperty.all<RoundedRectangleBorder>(
+                //                         RoundedRectangleBorder(
+                //                             borderRadius:
+                //                                 BorderRadius.circular(18.0),
+                //                             side: BorderSide(
+                //                                 color: AppColors.btnPinkColor)))),
+                //             onPressed: () {
+                //               _handlePressedButton(1);
+                //             },
+                //             child: Text(
+                //                 txtStartLocation != ''
+                //                     ? txtStartLocation
+                //                     : "Start Location",
+                //                 maxLines: 2,
+                //                 style: const TextStyle(fontSize: 14))),
+                //       ),
+                //       const SizedBox(
+                //         width: 10,
+                //       ),
+                //       Flexible(
+                //         child: TextButton(
+                //             style: ButtonStyle(
+                //                 padding: MaterialStateProperty.all<EdgeInsets>(
+                //                     EdgeInsets.all(15)),
+                //                 foregroundColor: MaterialStateProperty.all<Color>(
+                //                     AppColors.btnPinkColor),
+                //                 shape:
+                //                     MaterialStateProperty.all<RoundedRectangleBorder>(
+                //                         RoundedRectangleBorder(
+                //                             borderRadius:
+                //                                 BorderRadius.circular(18.0),
+                //                             side: BorderSide(
+                //                                 color: AppColors.btnPinkColor)))),
+                //             onPressed: () {
+                //               _handlePressedButton(2);
+                //             },
+                //             child: Text(
+                //                 txtEndLocation != ''
+                //                     ? txtEndLocation
+                //                     : "End Location",
+                //                 maxLines: 2,
+                //                 style: TextStyle(fontSize: 14))),
+                //       ),
+                //     ],
+                //   ),
+                // ),
+                // const SizedBox(
+                //   height: 5,
+                // ),
+                // Row(
+                //   crossAxisAlignment: CrossAxisAlignment.center,
+                //   mainAxisAlignment: MainAxisAlignment.center,
+                //   children: [
+                //     Align(
+                //       alignment: Alignment.bottomCenter,
+                //       child: ElevatedButton(
+                //         onPressed: () {
+                //           if (CrdSubCategory.selectedSubCatList.length > 0 &&
+                //               txtStartLocation != '' &&
+                //               txtEndLocation != '') {
+                //             FirebaseAnalyticsGA4().setCurrentScreen(
+                //                 "CustomizedPlanlistScreen",
+                //                 "CustomizedPlanlistScreen");
+                //             FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                //                 'daysPlanNewSn_makemyplan_btn_click',
+                //                 'DaysPlanNewScreen',
+                //                 'DaysPlanNewScreen make my plan button click');
+                //             Navigator.push(
+                //               context,
+                //               MaterialPageRoute(
+                //                   builder: (context) => CustomizedPlanlist(
+                //                         startLat: startLat,
+                //                         startLng: startLng,
+                //                         endLat: endLat,
+                //                         endLng: endLng,
+                //                       )),
+                //             );
+                //           } else if (txtStartLocation == '') {
+                //             showToast('Please select start location');
+                //           } else if (txtEndLocation == '') {
+                //             showToast('Please select end location');
+                //           } else {
+                //             showToast('Please select atleast 1 place');
+                //           }
+                //         },
+                //         style: ElevatedButton.styleFrom(
+                //             primary: AppColors.btnPinkColor,
+                //             alignment: Alignment.center),
+                //         child: const Text(
+                //           'MAKE MY PLAN',
+                //           style: TextStyle(
+                //             letterSpacing: 0.8,
+                //             fontFamily: 'segoe-ui',
+                //             fontWeight: FontWeight.w600,
+                //             fontSize: 16,
+                //             color: Color(0xFFFFFFFF),
+                //           ),
+                //         ),
+                //       ),
+                //     ),
+                //   ],
+                // ),
+        
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: ElevatedButton(
+                        onPressed: () {
+                          // if (CrdSubCategory.selectedSubCatList.length > 0) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => MakeMyPlanNext(
+                                      subCateData: subCateData,
+                                    )),
+                          );
+                          // } else {
+                          //   showToast('Please select atleast 1 place');
+                          // }
+                        },
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.btnPinkColor,
+                            alignment: Alignment.center),
+                        child: const Text(
+                          'NEXT',
+                          style: TextStyle(
+                            letterSpacing: 0.8,
+                            fontFamily: 'segoe-ui',
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                            color: Color(0xFFFFFFFF),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

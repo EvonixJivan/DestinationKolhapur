@@ -29,59 +29,63 @@ class _TravelAgentScreenState extends State<TravelAgentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Travel Agent',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: AppColors.textColor,
-              fontFamily: 'segoe-ui',
-              fontWeight: FontWeight.w600,
-              fontSize: 18),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Travel Agent',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: AppColors.textColor,
+                fontFamily: 'segoe-ui',
+                fontWeight: FontWeight.w600,
+                fontSize: 18),
+          ),
+          leading: IconButton(
+            icon: Icon(FontAwesomeIcons.chevronLeft,
+                color: AppColors.hometextColor, size: 18),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          centerTitle: true,
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.btnTextColor,
         ),
-        leading: IconButton(
-          icon: Icon(FontAwesomeIcons.chevronLeft,
-              color: AppColors.hometextColor, size: 18),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
-            child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.btnTextColor,
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-              child: GridView.builder(
-                shrinkWrap: true,
-                physics: const ClampingScrollPhysics(),
-                scrollDirection: Axis.vertical,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 1,
-                  childAspectRatio: MediaQuery.of(context).size.width /
-                      (MediaQuery.of(context).size.height / 6.5),
-                  crossAxisSpacing: 5,
-                  mainAxisSpacing: 5,
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  physics: const ClampingScrollPhysics(),
+                  scrollDirection: Axis.vertical,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 1,
+                    childAspectRatio: MediaQuery.of(context).size.width /
+                        (MediaQuery.of(context).size.height / 6.5),
+                    crossAxisSpacing: 5,
+                    mainAxisSpacing: 5,
+                  ),
+                  itemCount: agentList.length,
+                  itemBuilder: (context, index) {
+                    return CardTravelAgent(
+                      Name: agentList[index].name,
+                      CName: agentList[index].company_name,
+                      image: agentList[index].path + '/' + agentList[index].photo,
+                      contact: agentList[index].contact_no,
+                    );
+                  },
                 ),
-                itemCount: agentList.length,
-                itemBuilder: (context, index) {
-                  return CardTravelAgent(
-                    Name: agentList[index].name,
-                    CName: agentList[index].company_name,
-                    image: agentList[index].path + '/' + agentList[index].photo,
-                    contact: agentList[index].contact_no,
-                  );
-                },
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

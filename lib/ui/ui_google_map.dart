@@ -144,61 +144,64 @@ class GMapScreenState extends State<GMapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    debugShowCheckedModeBanner:
-    false;
-    return Scaffold(
-      appBar: AppBar(
-          title: Text(
-            'Near Me',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                color: AppColors.textColor,
-                fontFamily: 'segoe-ui',
-                fontWeight: FontWeight.w400,
-                fontSize: 18),
+    
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+            title: Text(
+              'Near Me',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: AppColors.textColor,
+                  fontFamily: 'segoe-ui',
+                  fontWeight: FontWeight.w400,
+                  fontSize: 18),
+            ),
+            leading: IconButton(
+              icon: const Icon(FontAwesomeIcons.chevronLeft,
+                  color: Colors.black,
+                  // Colors.black
+                  size: 18),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            centerTitle: true,
+            backgroundColor: AppColors.btnTextColor,
+            bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(4.0),
+                child: Container(
+                  color: AppColors.btnTextColor,
+                  height: 4.0,
+                ))),
+        body: SizedBox(
+          height: MediaQuery.of(context).size.height,
+          width: MediaQuery.of(context).size.width,
+          child: GoogleMap(
+            myLocationEnabled: true,
+            myLocationButtonEnabled: false,
+            zoomControlsEnabled: false,
+            initialCameraPosition: CameraPosition(
+              target: LatLng(lat, lng),
+              zoom: 12.0,
+            ),
+            onMapCreated: (GoogleMapController controller) {
+              _controller = controller;
+            },
+            // markers: _markers,
+            markers: Set.from(markers),
           ),
-          leading: IconButton(
-            icon: const Icon(FontAwesomeIcons.chevronLeft,
-                color: Colors.black,
-                // Colors.black
-                size: 18),
-            onPressed: () => Navigator.of(context).pop(),
+        ),
+        floatingActionButton: FloatingActionButton(
+          child: const Icon(
+            Icons.location_searching,
+            color: Colors.blue,
           ),
-          centerTitle: true,
-          backgroundColor: AppColors.btnTextColor,
-          bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(4.0),
-              child: Container(
-                color: AppColors.btnTextColor,
-                height: 4.0,
-              ))),
-      body: SizedBox(
-        height: MediaQuery.of(context).size.height,
-        width: MediaQuery.of(context).size.width,
-        child: GoogleMap(
-          myLocationEnabled: true,
-          myLocationButtonEnabled: false,
-          zoomControlsEnabled: false,
-          initialCameraPosition: CameraPosition(
-            target: LatLng(lat, lng),
-            zoom: 12.0,
-          ),
-          onMapCreated: (GoogleMapController controller) {
-            _controller = controller;
+          onPressed: () {
+            getLocation();
+            // _getLocation();
           },
-          // markers: _markers,
-          markers: Set.from(markers),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        child: const Icon(
-          Icons.location_searching,
-          color: Colors.blue,
-        ),
-        onPressed: () {
-          getLocation();
-          // _getLocation();
-        },
       ),
     );
   }

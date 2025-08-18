@@ -27,93 +27,97 @@ class _TopPlacesState extends State<TopPlaces> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-          title: Text(
-            'Tourist Locations',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                color: AppColors.textColor,
-                fontFamily: 'segoe-ui',
-                fontWeight: FontWeight.w400,
-                fontSize: 18),
-          ),
-          leading: IconButton(
-            icon: const Icon(FontAwesomeIcons.chevronLeft,
-                color: Colors.black,
-                // Colors.black
-                size: 18),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-          centerTitle: true,
-          backgroundColor: AppColors.btnTextColor,
-          bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(4.0),
-              child: Container(
-                color: AppColors.btnTextColor,
-                height: 4.0,
-              ))),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Stack(alignment: Alignment.bottomCenter, children: <Widget>[
-              Image.asset(
-                AppAssetsConstants.top_places,
-                fit: BoxFit.cover,
-                height: 200,
-              ),
-              Container(
-                color: Colors.black.withOpacity(0.6),
-                alignment: Alignment.bottomLeft,
-                child: Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: RichText(
-                    text: const TextSpan(
-                      children: <TextSpan>[
-                        TextSpan(
-                            text: 'Tourist Locations',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w400,
-                                fontSize: 18)),
-                      ],
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+            title: Text(
+              'Tourist Locations',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: AppColors.textColor,
+                  fontFamily: 'segoe-ui',
+                  fontWeight: FontWeight.w400,
+                  fontSize: 18),
+            ),
+            leading: IconButton(
+              icon: const Icon(FontAwesomeIcons.chevronLeft,
+                  color: Colors.black,
+                  // Colors.black
+                  size: 18),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            centerTitle: true,
+            backgroundColor: AppColors.btnTextColor,
+            bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(4.0),
+                child: Container(
+                  color: AppColors.btnTextColor,
+                  height: 4.0,
+                ))),
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              Stack(alignment: Alignment.bottomCenter, children: <Widget>[
+                Image.asset(
+                  AppAssetsConstants.top_places,
+                  fit: BoxFit.cover,
+                  height: 200,
+                ),
+                Container(
+                  color: Colors.black.withOpacity(0.6),
+                  alignment: Alignment.bottomLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: RichText(
+                      text: const TextSpan(
+                        children: <TextSpan>[
+                          TextSpan(
+                              text: 'Tourist Locations',
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 18)),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ]),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-              child: GridView.builder(
-                shrinkWrap: true,
-                physics: const ClampingScrollPhysics(),
-                scrollDirection: Axis.vertical,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: MediaQuery.of(context).size.width /
-                      (MediaQuery.of(context).size.height / 2.4),
-                  crossAxisSpacing: 5,
-                  mainAxisSpacing: 5,
+              ]),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  physics: const ClampingScrollPhysics(),
+                  scrollDirection: Axis.vertical,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    childAspectRatio: MediaQuery.of(context).size.width /
+                        (MediaQuery.of(context).size.height / 2.4),
+                    crossAxisSpacing: 5,
+                    mainAxisSpacing: 5,
+                  ),
+                  itemCount: classList.length,
+                  itemBuilder: (context, index) {
+                    // print(classList[index].path + classList[index].logo);
+                    String name = classList[index].title;
+                    // if (name.contains("Industrial")) {
+                    //   name = 'Kolhapur Museum';
+                    // } else {
+                    //   name = classList[index].title;
+                    // }
+                    return CrdTopPlaces(
+                        logo: classList[index].path + '/' + classList[index].logo,
+                        title: name,
+                        color: classList[index].color_code,
+                        id: classList[index].id);
+                  },
                 ),
-                itemCount: classList.length,
-                itemBuilder: (context, index) {
-                  // print(classList[index].path + classList[index].logo);
-                  String name = classList[index].title;
-                  // if (name.contains("Industrial")) {
-                  //   name = 'Kolhapur Museum';
-                  // } else {
-                  //   name = classList[index].title;
-                  // }
-                  return CrdTopPlaces(
-                      logo: classList[index].path + '/' + classList[index].logo,
-                      title: name,
-                      color: classList[index].color_code,
-                      id: classList[index].id);
-                },
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -33,78 +33,82 @@ class _QuickChallengeState extends State<QuickChallenge> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'QUICK CHALLENGE',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: AppColors.textColor,
-              fontFamily: 'segoe-ui',
-              fontWeight: FontWeight.w600,
-              fontSize: 18),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'QUICK CHALLENGE',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: AppColors.textColor,
+                fontFamily: 'segoe-ui',
+                fontWeight: FontWeight.w600,
+                fontSize: 18),
+          ),
+          leading: IconButton(
+            icon: Icon(FontAwesomeIcons.chevronLeft,
+                color: AppColors.hometextColor, size: 18),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          centerTitle: true,
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.btnTextColor,
         ),
-        leading: IconButton(
-          icon: Icon(FontAwesomeIcons.chevronLeft,
-              color: AppColors.hometextColor, size: 18),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
-            child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.btnTextColor,
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(19, 34, 19, 0),
-          child: Column(
-            children: [
-              // ListView(
-              //   shrinkWrap: true,
-              //     primary: false,
-              //   children: [
-              //     CardQuickChallenge(
-              //         title: 'Challenge 1',
-              //         content:
-              //             'Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.',
-              //         button: 'I found more than 5'),
-              //     CardQuickChallenge(
-              //         title: 'Challenge 1',
-              //         content:
-              //             'Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.',
-              //         button: 'I found more than 5'),
-              //     CardQuickChallenge(
-              //         title: 'Challenge 1',
-              //         content:
-              //             'Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.',
-              //         button: 'I found more than 5'),
-              //     CardQuickChallenge(
-              //         title: 'Challenge 1',
-              //         content:
-              //             'Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.',
-              //         button: 'I found more than 5'),
-              //   ],
-              // )
-              QuickChallengeList.isNotEmpty
-                  ? ListView(
-                      primary: false,
-                      shrinkWrap: true,
-                      padding: EdgeInsets.zero,
-                      scrollDirection: Axis.vertical,
-                      children: QuickChallengeList.map((model) {
-                        return CardQuickChallenge(
-                          title: model.title ?? "Challenge 1",
-                          content: model.question ??
-                              "Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.",
-                          button: model.answer ?? "I found more than 5",
-                        );
-                      }).toList())
-                  : showNoDataText(),
-            ],
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(19, 34, 19, 0),
+            child: Column(
+              children: [
+                // ListView(
+                //   shrinkWrap: true,
+                //     primary: false,
+                //   children: [
+                //     CardQuickChallenge(
+                //         title: 'Challenge 1',
+                //         content:
+                //             'Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.',
+                //         button: 'I found more than 5'),
+                //     CardQuickChallenge(
+                //         title: 'Challenge 1',
+                //         content:
+                //             'Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.',
+                //         button: 'I found more than 5'),
+                //     CardQuickChallenge(
+                //         title: 'Challenge 1',
+                //         content:
+                //             'Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.',
+                //         button: 'I found more than 5'),
+                //     CardQuickChallenge(
+                //         title: 'Challenge 1',
+                //         content:
+                //             'Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.',
+                //         button: 'I found more than 5'),
+                //   ],
+                // )
+                QuickChallengeList.isNotEmpty
+                    ? ListView(
+                        primary: false,
+                        shrinkWrap: true,
+                        padding: EdgeInsets.zero,
+                        scrollDirection: Axis.vertical,
+                        children: QuickChallengeList.map((model) {
+                          return CardQuickChallenge(
+                            title: model.title ?? "Challenge 1",
+                            content: model.question ??
+                                "Along the High street many buildings have a date stone showing the Construction Date. See how many you can find.",
+                            button: model.answer ?? "I found more than 5",
+                          );
+                        }).toList())
+                    : showNoDataText(),
+              ],
+            ),
           ),
         ),
       ),

@@ -43,176 +43,180 @@ class _OtpState extends State<Otp> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      backgroundColor: const Color(0xffffffff),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 32),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              children: [
-                const SizedBox(
-                  height: 18,
-                ),
-                Container(
-                  width: 200,
-                  height: 200,
-                  decoration: const BoxDecoration(
-                    color: Colors.transparent,
-                    shape: BoxShape.circle,
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        backgroundColor: const Color(0xffffffff),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 32),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  const SizedBox(
+                    height: 18,
                   ),
-                  child: Image.asset(
-                    'assets/images/kaqsha_logo_new.png',
+                  Container(
+                    width: 200,
+                    height: 200,
+                    decoration: const BoxDecoration(
+                      color: Colors.transparent,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Image.asset(
+                      'assets/images/kaqsha_logo_new.png',
+                    ),
                   ),
-                ),
-                const SizedBox(
-                  height: 24,
-                ),
-                const Text(
-                  'Verification',
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontFamily: 'Ralways',
-                    fontWeight: FontWeight.w600,
+                  const SizedBox(
+                    height: 24,
                   ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                const Text(
-                  "Enter your OTP ",
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontFamily: 'Ralways',
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black38,
+                  const Text(
+                    'Verification',
+                    style: TextStyle(
+                      fontSize: 30,
+                      fontFamily: 'Ralways',
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(
-                  height: 28,
-                ),
-                Container(
-                  padding: const EdgeInsets.all(28),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
+                  const SizedBox(
+                    height: 10,
                   ),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _textFieldOTP(first: true, last: false),
-                          // _textFieldOTP(first: false, last: false),
-                          // _textFieldOTP(first: false, last: false),
-                          // _textFieldOTP(first: false, last: true),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 22,
-                      ),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            if (_formKey.currentState!.validate()) {
-                              if (txtotp1.text.isEmpty &&
-                                  txtotp2.text.isEmpty &&
-                                  txtotp3.text.isEmpty &&
-                                  txtotp4.text.isEmpty) {
-                                showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        content: Text(AppConstants.validOTP),
-                                        actions: <Widget>[
-                                          TextButton(
-                                            onPressed: () {
-                                              Navigator.pop(context);
-                                            },
-                                            child: const Padding(
-                                              padding:
-                                                  EdgeInsets.fromLTRB(
-                                                      8, 20, 8, 8),
-                                              child: Center(child: Text("OK")),
-                                            ),
-                                          ),
-
-                                          // FlatButton(
-                                          //   child: Padding(
-                                          //     padding: const EdgeInsets.fromLTRB(8, 20, 8, 8),
-                                          //     child: Center(child: Text("OK")),
-                                          //   ),
-                                          //   onPressed: () {
-                                          //     Navigator.pop(context);
-                                          //   },
-                                          // )
-                                        ],
-                                      );
-                                    });
-                              } else {
-                                otpApiCallClicked();
-                              }
-                            }
-                          },
-                          style: ButtonStyle(
-                            foregroundColor:
-                                WidgetStateProperty.all<Color>(Colors.white),
-                            backgroundColor: WidgetStateProperty.all<Color>(
-                                AppColors.btnPinkColor),
-                            shape: WidgetStateProperty.all<
-                                RoundedRectangleBorder>(
-                              RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10.0),
-                              ),
-                            ),
-                          ),
-                          child: const Padding(
-                            padding: EdgeInsets.all(14.0),
-                            child: Text(
-                              'Verify',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontFamily: 'Ralways',
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
+                  const Text(
+                    "Enter your OTP ",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontFamily: 'Ralways',
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black38,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(
+                    height: 28,
+                  ),
+                  Container(
+                    padding: const EdgeInsets.all(28),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _textFieldOTP(first: true, last: false),
+                            // _textFieldOTP(first: false, last: false),
+                            // _textFieldOTP(first: false, last: false),
+                            // _textFieldOTP(first: false, last: true),
+                          ],
                         ),
-                      )
-                    ],
+                        const SizedBox(
+                          height: 22,
+                        ),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              if (_formKey.currentState!.validate()) {
+                                if (txtotp1.text.isEmpty &&
+                                    txtotp2.text.isEmpty &&
+                                    txtotp3.text.isEmpty &&
+                                    txtotp4.text.isEmpty) {
+                                  showDialog(
+                                      context: context,
+                                      builder: (BuildContext context) {
+                                        return AlertDialog(
+                                          content: Text(AppConstants.validOTP),
+                                          actions: <Widget>[
+                                            TextButton(
+                                              onPressed: () {
+                                                Navigator.pop(context);
+                                              },
+                                              child: const Padding(
+                                                padding:
+                                                    EdgeInsets.fromLTRB(
+                                                        8, 20, 8, 8),
+                                                child: Center(child: Text("OK")),
+                                              ),
+                                            ),
+      
+                                            // FlatButton(
+                                            //   child: Padding(
+                                            //     padding: const EdgeInsets.fromLTRB(8, 20, 8, 8),
+                                            //     child: Center(child: Text("OK")),
+                                            //   ),
+                                            //   onPressed: () {
+                                            //     Navigator.pop(context);
+                                            //   },
+                                            // )
+                                          ],
+                                        );
+                                      });
+                                } else {
+                                  otpApiCallClicked();
+                                }
+                              }
+                            },
+                            style: ButtonStyle(
+                              foregroundColor:
+                                  WidgetStateProperty.all<Color>(Colors.white),
+                              backgroundColor: WidgetStateProperty.all<Color>(
+                                  AppColors.btnPinkColor),
+                              shape: WidgetStateProperty.all<
+                                  RoundedRectangleBorder>(
+                                RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                              ),
+                            ),
+                            child: const Padding(
+                              padding: EdgeInsets.all(14.0),
+                              child: Text(
+                                'Verify',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontFamily: 'Ralways',
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(
-                  height: 18,
-                ),
-                const Text(
-                  "Didn't you receive any code?",
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontFamily: 'Ralways',
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black38,
+                  const SizedBox(
+                    height: 18,
                   ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(
-                  height: 18,
-                ),
-                Text(
-                  "Resend New Code",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontFamily: 'Relways',
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.btnPinkColor,
+                  const Text(
+                    "Didn't you receive any code?",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontFamily: 'Ralways',
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black38,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
+                  const SizedBox(
+                    height: 18,
+                  ),
+                  Text(
+                    "Resend New Code",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontFamily: 'Relways',
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.btnPinkColor,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

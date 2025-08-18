@@ -33,109 +33,113 @@ class _GourmetFoodState extends State<GourmetFood> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Gourmet Food',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: AppColors.textColor,
-              fontFamily: 'segoe-ui',
-              fontWeight: FontWeight.w600,
-              fontSize: 18),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Gourmet Food',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: AppColors.textColor,
+                fontFamily: 'segoe-ui',
+                fontWeight: FontWeight.w600,
+                fontSize: 18),
+          ),
+          leading: IconButton(
+            icon: Icon(FontAwesomeIcons.chevronLeft,
+                color: AppColors.hometextColor, size: 18),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          centerTitle: true,
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.btnTextColor,
         ),
-        leading: IconButton(
-          icon: Icon(FontAwesomeIcons.chevronLeft,
-              color: AppColors.hometextColor, size: 18),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
-            child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.btnTextColor,
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
-          child: Column(
-            children: [
-              Stack(alignment: Alignment.bottomCenter, children: <Widget>[
-                Image.asset(
-                  AppAssetsConstants.Gourmet_Food1,
-                  fit: BoxFit.cover,
-                  height: 200,
-                ),
-                Container(
-                  color: Colors.black.withOpacity(0.6),
-                  alignment: Alignment.bottomLeft,
-                  child: Padding(
-                    padding: const EdgeInsets.all(15.0),
-                    child: RichText(
-                      text: const TextSpan(
-                        children: <TextSpan>[
-                          TextSpan(
-                              text: 'Gourmet Food',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontFamily: 'segoe-ui',
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 20)),
-                        ],
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
+            child: Column(
+              children: [
+                Stack(alignment: Alignment.bottomCenter, children: <Widget>[
+                  Image.asset(
+                    AppAssetsConstants.Gourmet_Food1,
+                    fit: BoxFit.cover,
+                    height: 200,
+                  ),
+                  Container(
+                    color: Colors.black.withOpacity(0.6),
+                    alignment: Alignment.bottomLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: RichText(
+                        text: const TextSpan(
+                          children: <TextSpan>[
+                            TextSpan(
+                                text: 'Gourmet Food',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontFamily: 'segoe-ui',
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 20)),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+                ]),
+                const SizedBox(
+                  height: 25,
                 ),
-              ]),
-              const SizedBox(
-                height: 25,
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 0, 0, 0),
-                child: Row(
-                  children: [
-                    Text(
-                      'List of Home Chefs',
-                      style: TextStyle(
-                        color: AppColors.txtSubTextColor,
-                        fontFamily: 'segoe-ui',
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 0, 0, 0),
+                  child: Row(
+                    children: [
+                      Text(
+                        'List of Home Chefs',
+                        style: TextStyle(
+                          color: AppColors.txtSubTextColor,
+                          fontFamily: 'segoe-ui',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(0, 15, 15, 0),
-                      child: _homeChefList.isNotEmpty
-                          ? ListView(
-                              primary: false,
-                              shrinkWrap: true,
-                              padding: EdgeInsets.zero,
-                              scrollDirection: Axis.vertical,
-                              children: _homeChefList.map((model) {
-                                return CardGourmetFood(
-                                  name: model.name ?? "Kranti Namdev Patil",
-                                  address: model.address ?? 'Address: Main road Radhanagari Near Bus Stand Opp Vrushali Hotel, Kolhapur - 432343',
-                                  image: AppAssetsConstants.pepoleIcon,
-                                  phoneNo: model.contact_no ?? 'Phone Number: +91 8308368614',
-                                  items: model.items_list ?? 'List of Items: Moong Papad, Mango Pickle, Home-made Masala and much more..',
-                                );
-                              }).toList())
-                          : showNoDataText(),
-                    ),
-                  ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(0, 15, 15, 0),
+                        child: _homeChefList.isNotEmpty
+                            ? ListView(
+                                primary: false,
+                                shrinkWrap: true,
+                                padding: EdgeInsets.zero,
+                                scrollDirection: Axis.vertical,
+                                children: _homeChefList.map((model) {
+                                  return CardGourmetFood(
+                                    name: model.name ?? "Kranti Namdev Patil",
+                                    address: model.address ?? 'Address: Main road Radhanagari Near Bus Stand Opp Vrushali Hotel, Kolhapur - 432343',
+                                    image: AppAssetsConstants.pepoleIcon,
+                                    phoneNo: model.contact_no ?? 'Phone Number: +91 8308368614',
+                                    items: model.items_list ?? 'List of Items: Moong Papad, Mango Pickle, Home-made Masala and much more..',
+                                  );
+                                }).toList())
+                            : showNoDataText(),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

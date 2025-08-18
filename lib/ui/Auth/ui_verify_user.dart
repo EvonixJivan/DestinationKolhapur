@@ -42,340 +42,344 @@ class _VerifyUserState extends State<VerifyUser> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              const SizedBox(
-                height: 50,
-              ),
-              Center(
-                child: Image.asset(
-                  AppAssetsConstants.KTLogo,
-                  width: SizeConfig.widthMultiplier * 48,
-                  height: (SizeConfig.heightMultiplier * 7),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        body: SingleChildScrollView(
+          child: Form(
+            key: _formKey,
+            child: Column(
+              children: [
+                const SizedBox(
+                  height: 50,
                 ),
-              ),
-              Divider(
-                thickness: 5,
-                color: AppColors.btnPinkColor,
-              ),
-              const SizedBox(
-                height: 40,
-              ),
-              TextButton(
-                onPressed: () {
-                  FirebaseAnalyticsGA4()
-                      .setCurrentScreen("LoginScreen", "VerifyUserScreen");
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const LoginScreen()),
-                  );
-                },
-                child: Text(
-                  'Verify User',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: AppColors.textColor,
-                      fontFamily: 'segoe-ui',
-                      fontWeight: FontWeight.w600,
-                      fontSize: 22),
-                ),
-              ),
-              Image.asset(
-                AppAssetsConstants.user,
-                width: SizeConfig.widthMultiplier * 100,
-                height: (SizeConfig.heightMultiplier * 20),
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-              Padding(
-                padding: const EdgeInsets.only(
-                    left: 50, right: 50, top: 0, bottom: 0),
-                child: Text(
-                  'Enter the verification code we just send you on your email address.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: AppColors.textColor,
-                      fontFamily: 'segoe-ui',
-                      fontWeight: FontWeight.w600,
-                      fontSize: 20),
-                ),
-              ),
-              const SizedBox(
-                height: 35,
-              ),
-              Padding(
-                padding: const EdgeInsets.only(right: 50, left: 50),
-                child: Row(
-                  children: [
-                    Expanded(
-                      flex: 1,
-                      child: AspectRatio(
-                        aspectRatio: 1.0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: TextFormField(
-                            controller: txtotp1,
-                            autofocus: true,
-                            onChanged: (value) {
-                              if (value.length == 1) {
-                                FocusScope.of(context).nextFocus();
-                              }
-                              if (value.isEmpty) {
-                                FocusScope.of(context).previousFocus();
-                              }
-                            },
-                            showCursor: false,
-                            readOnly: false,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.bold),
-                            keyboardType: TextInputType.number,
-                            maxLength: 1,
-                            decoration: InputDecoration(
-                              counter: const Offstage(),
-                              enabledBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      width: 2,
-                                      color: AppColors.greyAccountTextColor),
-                                  borderRadius: BorderRadius.circular(12)),
-                              focusedBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      width: 2, color: AppColors.check_purpul),
-                                  borderRadius: BorderRadius.circular(12)),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: AspectRatio(
-                        aspectRatio: 1.0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: TextFormField(
-                            controller: txtotp2,
-                            autofocus: true,
-                            onChanged: (value) {
-                              if (value.length == 1) {
-                                FocusScope.of(context).nextFocus();
-                              }
-                              if (value.isEmpty) {
-                                FocusScope.of(context).previousFocus();
-                              }
-                            },
-                            showCursor: false,
-                            readOnly: false,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.bold),
-                            keyboardType: TextInputType.number,
-                            maxLength: 1,
-                            decoration: InputDecoration(
-                              counter: const Offstage(),
-                              enabledBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      width: 2,
-                                      color: AppColors.greyAccountTextColor),
-                                  borderRadius: BorderRadius.circular(12)),
-                              focusedBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      width: 2, color: AppColors.check_purpul),
-                                  borderRadius: BorderRadius.circular(12)),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: AspectRatio(
-                        aspectRatio: 1.0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: TextFormField(
-                            controller: txtotp3,
-                            autofocus: true,
-                            onChanged: (value) {
-                              if (value.length == 1) {
-                                FocusScope.of(context).nextFocus();
-                              }
-                              if (value.isEmpty) {
-                                FocusScope.of(context).previousFocus();
-                              }
-                            },
-                            showCursor: false,
-                            readOnly: false,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.bold),
-                            keyboardType: TextInputType.number,
-                            maxLength: 1,
-                            decoration: InputDecoration(
-                              counter: const Offstage(),
-                              enabledBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      width: 2,
-                                      color: AppColors.greyAccountTextColor),
-                                  borderRadius: BorderRadius.circular(12)),
-                              focusedBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      width: 2, color: AppColors.check_purpul),
-                                  borderRadius: BorderRadius.circular(12)),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: AspectRatio(
-                        aspectRatio: 1.0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: TextFormField(
-                            controller: txtotp4,
-                            autofocus: true,
-                            onChanged: (value) {
-                              if (value.length == 1) {
-                                FocusScope.of(context).nextFocus();
-                              }
-                              if (value.isEmpty) {
-                                FocusScope.of(context).previousFocus();
-                              }
-                            },
-                            showCursor: false,
-                            readOnly: false,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.bold),
-                            keyboardType: TextInputType.number,
-                            maxLength: 1,
-                            decoration: InputDecoration(
-                              counter: const Offstage(),
-                              enabledBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      width: 2,
-                                      color: AppColors.greyAccountTextColor),
-                                  borderRadius: BorderRadius.circular(12)),
-                              focusedBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      width: 2, color: AppColors.check_purpul),
-                                  borderRadius: BorderRadius.circular(12)),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              // Padding(
-              //         padding: const EdgeInsets.only(
-              //             top: 0, right: 50, left: 50, bottom: 0),
-              //         child: OTPTextField(
-              //             controller: otpController,
-              //             length: 4,
-              //             width: MediaQuery.of(context).size.width,
-              //             textFieldAlignment: MainAxisAlignment.spaceAround,
-              //             fieldWidth: 50,
-              //             fieldStyle: FieldStyle.underline,
-              //             outlineBorderRadius: 15,
-              //             style: TextStyle(
-              //                 color: AppColors.TextBlue,
-              //                 fontFamily: 'segoe-ui',
-              //                 fontWeight: FontWeight.w800,
-              //                 fontSize: 20),
-              //             onChanged: (pin) {
-              //               print("Changed: " + pin);
-              //             },
-              //             onCompleted: (pin) {
-              //               print("Completed: " + pin);
-              //             }),
-              //       ),
-              const SizedBox(
-                height: 0,
-              ),
-              Padding(
-                padding: const EdgeInsets.only(
-                    top: 0, right: 50, left: 50, bottom: 0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    TextButton(
-                      child: Text(
-                        'Resend Code',
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                            decoration: TextDecoration.underline,
-                            color: AppColors.TextBlue,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14),
-                      ),
-                      onPressed: () {
-                        resendoTP();
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-              Container(
-                height: 45,
-                decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(20.0),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        spreadRadius: 4,
-                        blurRadius: 10,
-                        offset: const Offset(0, 2),
-                      )
-                    ]),
-                child: TextButton(
-                  style: TextButton.styleFrom(
-                      backgroundColor: AppColors.btnPinkColor,
-                      padding: const EdgeInsets.symmetric(horizontal: 70),
-                      shape: RoundedRectangleBorder(
-                          side: BorderSide(color: AppColors.btnPinkColor),
-                          borderRadius: BorderRadius.circular(5.0))),
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      if (txtotp1.text.isEmpty) {
-                        showToast('Please enter valid OTP');
-                      } else if (txtotp2.text.isEmpty)
-                        showToast('Please enter valid OTP');
-                      else if (txtotp3.text.isEmpty)
-                        showToast('Please enter valid OTP');
-                      else if (txtotp4.text.isEmpty)
-                        showToast('Please enter valid OTP');
-                      else {
-                        btnForgotPassword();
-                      }
-                      return;
-                    }
-                  },
-                  child: Text(
-                    'VERIFY USER',
-                    style: TextStyle(
-                        fontFamily: 'segoe-ui',
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.btnTextColor),
+                Center(
+                  child: Image.asset(
+                    AppAssetsConstants.KTLogo,
+                    width: SizeConfig.widthMultiplier * 48,
+                    height: (SizeConfig.heightMultiplier * 7),
                   ),
                 ),
-              ),
-            ],
+                Divider(
+                  thickness: 5,
+                  color: AppColors.btnPinkColor,
+                ),
+                const SizedBox(
+                  height: 40,
+                ),
+                TextButton(
+                  onPressed: () {
+                    FirebaseAnalyticsGA4()
+                        .setCurrentScreen("LoginScreen", "VerifyUserScreen");
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const LoginScreen()),
+                    );
+                  },
+                  child: Text(
+                    'Verify User',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: AppColors.textColor,
+                        fontFamily: 'segoe-ui',
+                        fontWeight: FontWeight.w600,
+                        fontSize: 22),
+                  ),
+                ),
+                Image.asset(
+                  AppAssetsConstants.user,
+                  width: SizeConfig.widthMultiplier * 100,
+                  height: (SizeConfig.heightMultiplier * 20),
+                ),
+                const SizedBox(
+                  height: 30,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                      left: 50, right: 50, top: 0, bottom: 0),
+                  child: Text(
+                    'Enter the verification code we just send you on your email address.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        color: AppColors.textColor,
+                        fontFamily: 'segoe-ui',
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20),
+                  ),
+                ),
+                const SizedBox(
+                  height: 35,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 50, left: 50),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: AspectRatio(
+                          aspectRatio: 1.0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: TextFormField(
+                              controller: txtotp1,
+                              autofocus: true,
+                              onChanged: (value) {
+                                if (value.length == 1) {
+                                  FocusScope.of(context).nextFocus();
+                                }
+                                if (value.isEmpty) {
+                                  FocusScope.of(context).previousFocus();
+                                }
+                              },
+                              showCursor: false,
+                              readOnly: false,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontSize: 20, fontWeight: FontWeight.bold),
+                              keyboardType: TextInputType.number,
+                              maxLength: 1,
+                              decoration: InputDecoration(
+                                counter: const Offstage(),
+                                enabledBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        width: 2,
+                                        color: AppColors.greyAccountTextColor),
+                                    borderRadius: BorderRadius.circular(12)),
+                                focusedBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        width: 2, color: AppColors.check_purpul),
+                                    borderRadius: BorderRadius.circular(12)),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: AspectRatio(
+                          aspectRatio: 1.0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: TextFormField(
+                              controller: txtotp2,
+                              autofocus: true,
+                              onChanged: (value) {
+                                if (value.length == 1) {
+                                  FocusScope.of(context).nextFocus();
+                                }
+                                if (value.isEmpty) {
+                                  FocusScope.of(context).previousFocus();
+                                }
+                              },
+                              showCursor: false,
+                              readOnly: false,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontSize: 20, fontWeight: FontWeight.bold),
+                              keyboardType: TextInputType.number,
+                              maxLength: 1,
+                              decoration: InputDecoration(
+                                counter: const Offstage(),
+                                enabledBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        width: 2,
+                                        color: AppColors.greyAccountTextColor),
+                                    borderRadius: BorderRadius.circular(12)),
+                                focusedBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        width: 2, color: AppColors.check_purpul),
+                                    borderRadius: BorderRadius.circular(12)),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: AspectRatio(
+                          aspectRatio: 1.0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: TextFormField(
+                              controller: txtotp3,
+                              autofocus: true,
+                              onChanged: (value) {
+                                if (value.length == 1) {
+                                  FocusScope.of(context).nextFocus();
+                                }
+                                if (value.isEmpty) {
+                                  FocusScope.of(context).previousFocus();
+                                }
+                              },
+                              showCursor: false,
+                              readOnly: false,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontSize: 20, fontWeight: FontWeight.bold),
+                              keyboardType: TextInputType.number,
+                              maxLength: 1,
+                              decoration: InputDecoration(
+                                counter: const Offstage(),
+                                enabledBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        width: 2,
+                                        color: AppColors.greyAccountTextColor),
+                                    borderRadius: BorderRadius.circular(12)),
+                                focusedBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        width: 2, color: AppColors.check_purpul),
+                                    borderRadius: BorderRadius.circular(12)),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: AspectRatio(
+                          aspectRatio: 1.0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: TextFormField(
+                              controller: txtotp4,
+                              autofocus: true,
+                              onChanged: (value) {
+                                if (value.length == 1) {
+                                  FocusScope.of(context).nextFocus();
+                                }
+                                if (value.isEmpty) {
+                                  FocusScope.of(context).previousFocus();
+                                }
+                              },
+                              showCursor: false,
+                              readOnly: false,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                  fontSize: 20, fontWeight: FontWeight.bold),
+                              keyboardType: TextInputType.number,
+                              maxLength: 1,
+                              decoration: InputDecoration(
+                                counter: const Offstage(),
+                                enabledBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        width: 2,
+                                        color: AppColors.greyAccountTextColor),
+                                    borderRadius: BorderRadius.circular(12)),
+                                focusedBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        width: 2, color: AppColors.check_purpul),
+                                    borderRadius: BorderRadius.circular(12)),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // Padding(
+                //         padding: const EdgeInsets.only(
+                //             top: 0, right: 50, left: 50, bottom: 0),
+                //         child: OTPTextField(
+                //             controller: otpController,
+                //             length: 4,
+                //             width: MediaQuery.of(context).size.width,
+                //             textFieldAlignment: MainAxisAlignment.spaceAround,
+                //             fieldWidth: 50,
+                //             fieldStyle: FieldStyle.underline,
+                //             outlineBorderRadius: 15,
+                //             style: TextStyle(
+                //                 color: AppColors.TextBlue,
+                //                 fontFamily: 'segoe-ui',
+                //                 fontWeight: FontWeight.w800,
+                //                 fontSize: 20),
+                //             onChanged: (pin) {
+                //               print("Changed: " + pin);
+                //             },
+                //             onCompleted: (pin) {
+                //               print("Completed: " + pin);
+                //             }),
+                //       ),
+                const SizedBox(
+                  height: 0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: 0, right: 50, left: 50, bottom: 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButton(
+                        child: Text(
+                          'Resend Code',
+                          textAlign: TextAlign.right,
+                          style: TextStyle(
+                              decoration: TextDecoration.underline,
+                              color: AppColors.TextBlue,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14),
+                        ),
+                        onPressed: () {
+                          resendoTP();
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 30,
+                ),
+                Container(
+                  height: 45,
+                  decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(20.0),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.2),
+                          spreadRadius: 4,
+                          blurRadius: 10,
+                          offset: const Offset(0, 2),
+                        )
+                      ]),
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                        backgroundColor: AppColors.btnPinkColor,
+                        padding: const EdgeInsets.symmetric(horizontal: 70),
+                        shape: RoundedRectangleBorder(
+                            side: BorderSide(color: AppColors.btnPinkColor),
+                            borderRadius: BorderRadius.circular(5.0))),
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        if (txtotp1.text.isEmpty) {
+                          showToast('Please enter valid OTP');
+                        } else if (txtotp2.text.isEmpty)
+                          showToast('Please enter valid OTP');
+                        else if (txtotp3.text.isEmpty)
+                          showToast('Please enter valid OTP');
+                        else if (txtotp4.text.isEmpty)
+                          showToast('Please enter valid OTP');
+                        else {
+                          btnForgotPassword();
+                        }
+                        return;
+                      }
+                    },
+                    child: Text(
+                      'VERIFY USER',
+                      style: TextStyle(
+                          fontFamily: 'segoe-ui',
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.btnTextColor),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

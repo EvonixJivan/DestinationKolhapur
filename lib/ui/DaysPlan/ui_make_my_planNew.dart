@@ -56,516 +56,437 @@ class _MakeMyPlanState extends State<MakeMyPlan> {
   }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Make My Plan',
-          textAlign: TextAlign.left,
-          style: TextStyle(
-              color: AppColors.title_Challenge_for_kids,
-              fontFamily: 'segoe-ui',
-              fontWeight: FontWeight.w600,
-              fontSize: 18,
-              letterSpacing: 0.9),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Make My Plan',
+            textAlign: TextAlign.left,
+            style: TextStyle(
+                color: AppColors.title_Challenge_for_kids,
+                fontFamily: 'segoe-ui',
+                fontWeight: FontWeight.w600,
+                fontSize: 18,
+                letterSpacing: 0.9),
+          ),
+          leading: IconButton(
+            icon: Icon(FontAwesomeIcons.chevronLeft,
+                color: AppColors.hometextColor, size: 18),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          centerTitle: true,
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.btnTextColor,
         ),
-        leading: IconButton(
-          icon: Icon(FontAwesomeIcons.chevronLeft,
-              color: AppColors.hometextColor, size: 18),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 100),
             child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.btnTextColor,
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 100),
-          child: Container(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Plan your own trip',
-                  style: TextStyle(
-                      fontFamily: 'segoe-ui',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.32,
-                      color: AppColors.textColor),
-                  textAlign: TextAlign.left,
-                ),
-                const SizedBox(
-                  height: 17,
-                ),
-                Text(
-                  'Select Category',
-                  style: TextStyle(
-                      fontFamily: 'segoe-ui',
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.greyAccountTextColor1),
-                  textAlign: TextAlign.left,
-                ),
-                const SizedBox(
-                  height: 17,
-                ),
-                Wrap(
-                  children: [
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Dams/Water Bodies Destination',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_dam
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_dam,
-                      onSelected: (bool value) {
-                        selected_dam = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Educational Tourism',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_edu
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_edu,
-                      onSelected: (bool value) {
-                        selected_edu = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Handicraft Places',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_hand
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_hand,
-                      onSelected: (bool value) {
-                        selected_hand = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Agro/Rural Tourism',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_agro
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_agro,
-                      onSelected: (bool value) {
-                        selected_agro = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Adventure Sports',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_advsport
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_advsport,
-                      onSelected: (bool value) {
-                        selected_advsport = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Museums',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_muse
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_muse,
-                      onSelected: (bool value) {
-                        selected_muse = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Industrial Locations',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_indloc
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_indloc,
-                      onSelected: (bool value) {
-                        selected_indloc = value;
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Shopping Destination',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_shopdes
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_shopdes,
-                      onSelected: (bool value) {
-                        selected_shopdes = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Bio Diversity/ National Park/ Forest',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_bio
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_bio,
-                      onSelected: (bool value) {
-                        selected_bio = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Parks And Gardens',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_park
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_park,
-                      onSelected: (bool value) {
-                        selected_park = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Religious Tourism',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_rel
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_rel,
-                      onSelected: (bool value) {
-                        selected_rel = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Heritage/History',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_heri
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_heri,
-                      onSelected: (bool value) {
-                        selected_heri = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Food Experience',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_food
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_food,
-                      onSelected: (bool value) {
-                        selected_food = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    FilterChip(
-                      checkmarkColor: Colors.white,
-                      label: const Text(
-                        'Cultural Program',
-                        textAlign: TextAlign.left,
-                      ),
-                      labelStyle: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: selected_cul
-                              ? AppColors.btnTextColor
-                              : AppColors.textColor),
-                      selected: selected_cul,
-                      onSelected: (bool value) {
-                        selected_cul = value;
-
-                        setState(() {});
-                      },
-                      selectedColor: AppColors.btnPinkColor,
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 23,
-                ),
-                const Divider(
-                  color: Color(0xFF707070),
-                  height: 1.0,
-                  thickness: 0.2,
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  children: [
-                    Image.asset(AppAssetsConstants.dams,
-                        height: 18, width: 19, color: Colors.black),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    Text(
-                      'Dam/Water Bodies Destination',
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.greyAccountTextColor1),
-                      textAlign: TextAlign.left,
-                    )
-                  ],
-                ),
-                const SizedBox(
-                  width: 18,
-                ),
-                CheckboxListTile(
-                  title: Text("Radhanagari Dam",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: radhanagari_dam,
-                  selected: false,
-                  autofocus: false,
-                  tristate: false,
-                  activeColor: const Color(0xFFFFFFFF),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFB83058)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Plan your own trip',
+                    style: TextStyle(
+                        fontFamily: 'segoe-ui',
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.32,
+                        color: AppColors.textColor),
+                    textAlign: TextAlign.left,
                   ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      radhanagari_dam = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Tilari Dam – Chandgad",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: tilari_dam,
-
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                  const SizedBox(
+                    height: 17,
                   ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      tilari_dam = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Patgaon Dam – Bhudargad",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: patgaon_dam,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                  Text(
+                    'Select Category',
+                    style: TextStyle(
+                        fontFamily: 'segoe-ui',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.greyAccountTextColor1),
+                    textAlign: TextAlign.left,
                   ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      patgaon_dam = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                    title: Text("Kalammawadi Dam",
+                  const SizedBox(
+                    height: 17,
+                  ),
+                  Wrap(
+                    children: [
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Dams/Water Bodies Destination',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_dam
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_dam,
+                        onSelected: (bool value) {
+                          selected_dam = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Educational Tourism',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_edu
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_edu,
+                        onSelected: (bool value) {
+                          selected_edu = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Handicraft Places',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_hand
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_hand,
+                        onSelected: (bool value) {
+                          selected_hand = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Agro/Rural Tourism',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_agro
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_agro,
+                        onSelected: (bool value) {
+                          selected_agro = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Adventure Sports',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_advsport
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_advsport,
+                        onSelected: (bool value) {
+                          selected_advsport = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Museums',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_muse
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_muse,
+                        onSelected: (bool value) {
+                          selected_muse = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Industrial Locations',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_indloc
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_indloc,
+                        onSelected: (bool value) {
+                          selected_indloc = value;
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Shopping Destination',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_shopdes
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_shopdes,
+                        onSelected: (bool value) {
+                          selected_shopdes = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Bio Diversity/ National Park/ Forest',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_bio
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_bio,
+                        onSelected: (bool value) {
+                          selected_bio = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Parks And Gardens',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_park
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_park,
+                        onSelected: (bool value) {
+                          selected_park = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Religious Tourism',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_rel
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_rel,
+                        onSelected: (bool value) {
+                          selected_rel = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Heritage/History',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_heri
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_heri,
+                        onSelected: (bool value) {
+                          selected_heri = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Food Experience',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_food
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_food,
+                        onSelected: (bool value) {
+                          selected_food = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      FilterChip(
+                        checkmarkColor: Colors.white,
+                        label: const Text(
+                          'Cultural Program',
+                          textAlign: TextAlign.left,
+                        ),
+                        labelStyle: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            color: selected_cul
+                                ? AppColors.btnTextColor
+                                : AppColors.textColor),
+                        selected: selected_cul,
+                        onSelected: (bool value) {
+                          selected_cul = value;
+      
+                          setState(() {});
+                        },
+                        selectedColor: AppColors.btnPinkColor,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 23,
+                  ),
+                  const Divider(
+                    color: Color(0xFF707070),
+                    height: 1.0,
+                    thickness: 0.2,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Image.asset(AppAssetsConstants.dams,
+                          height: 18, width: 19, color: Colors.black),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Text(
+                        'Dam/Water Bodies Destination',
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.greyAccountTextColor1),
+                        textAlign: TextAlign.left,
+                      )
+                    ],
+                  ),
+                  const SizedBox(
+                    width: 18,
+                  ),
+                  CheckboxListTile(
+                    title: Text("Radhanagari Dam",
                         style: TextStyle(
                             fontFamily: 'segoe-ui',
                             fontSize: 14,
@@ -573,7 +494,276 @@ class _MakeMyPlanState extends State<MakeMyPlan> {
                             color: AppColors.shoppingCartText,
                             letterSpacing: 0.28),
                         textAlign: TextAlign.left),
-                    value: kalammwadi_dam,
+                    value: radhanagari_dam,
+                    selected: false,
+                    autofocus: false,
+                    tristate: false,
+                    activeColor: const Color(0xFFFFFFFF),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFB83058)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        radhanagari_dam = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                    title: Text("Tilari Dam – Chandgad",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: tilari_dam,
+      
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        tilari_dam = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                    title: Text("Patgaon Dam – Bhudargad",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: patgaon_dam,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        patgaon_dam = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                      title: Text("Kalammawadi Dam",
+                          style: TextStyle(
+                              fontFamily: 'segoe-ui',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.shoppingCartText,
+                              letterSpacing: 0.28),
+                          textAlign: TextAlign.left),
+                      value: kalammwadi_dam,
+                      activeColor: const Color(0xFFCACACA),
+                      checkColor: const Color(0xFFB83058),
+                      contentPadding: const EdgeInsets.all(0),
+                      side: WidgetStateBorderSide.resolveWith(
+                        (states) =>
+                            const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                      ),
+                      onChanged: (bool? value) {
+                        setState(() {
+                          kalammwadi_dam = value!;
+                        });
+                      },
+                      controlAffinity:
+                          ListTileControlAffinity.leading //  <-- leading Checkbox
+                      ),
+                  const Divider(
+                    color: Color(0xFF707070),
+                    height: 1.0,
+                    thickness: 0.2,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Image.asset(AppAssetsConstants.temple,
+                          height: 18, width: 19, color: Colors.black),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Text(
+                        'Religious Program',
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.greyAccountTextColor1),
+                        textAlign: TextAlign.left,
+                      )
+                    ],
+                  ),
+                  const SizedBox(
+                    width: 18,
+                  ),
+                  CheckboxListTile(
+                    title: Text("Ambabai Temple",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: ambabai_temp,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        ambabai_temp = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                    title: Text("Jyotiba Temple",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: jyotiba_tem,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        jyotiba_tem = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                    title: Text("Nursinhwadi Temple",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: nursinhwadi_temp,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        nursinhwadi_temp = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  const Divider(
+                    color: Color(0xFF707070),
+                    height: 1.0,
+                    thickness: 0.2,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    children: [
+                      Image.asset(AppAssetsConstants.cultural_events,
+                          height: 18, width: 19, color: Colors.black),
+                      const SizedBox(
+                        width: 5,
+                      ),
+                      Text(
+                        'Cultural Program',
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.greyAccountTextColor1),
+                        textAlign: TextAlign.left,
+                      )
+                    ],
+                  ),
+                  const SizedBox(
+                    width: 18,
+                  ),
+                  CheckboxListTile(
+                    title: Text("Mardani Khel",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: mardani_khel,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        mardani_khel = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                    title: Text("Gondhali",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: gondhali,
                     activeColor: const Color(0xFFCACACA),
                     checkColor: const Color(0xFFB83058),
                     contentPadding: const EdgeInsets.all(0),
@@ -583,359 +773,173 @@ class _MakeMyPlanState extends State<MakeMyPlan> {
                     ),
                     onChanged: (bool? value) {
                       setState(() {
-                        kalammwadi_dam = value!;
+                        gondhali = value!;
                       });
                     },
                     controlAffinity:
-                        ListTileControlAffinity.leading //  <-- leading Checkbox
-                    ),
-                const Divider(
-                  color: Color(0xFF707070),
-                  height: 1.0,
-                  thickness: 0.2,
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  children: [
-                    Image.asset(AppAssetsConstants.temple,
-                        height: 18, width: 19, color: Colors.black),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    Text(
-                      'Religious Program',
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.greyAccountTextColor1),
-                      textAlign: TextAlign.left,
-                    )
-                  ],
-                ),
-                const SizedBox(
-                  width: 18,
-                ),
-                CheckboxListTile(
-                  title: Text("Ambabai Temple",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: ambabai_temp,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
                   ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      ambabai_temp = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Jyotiba Temple",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: jyotiba_tem,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
-                  ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      jyotiba_tem = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Nursinhwadi Temple",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: nursinhwadi_temp,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
-                  ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      nursinhwadi_temp = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                const Divider(
-                  color: Color(0xFF707070),
-                  height: 1.0,
-                  thickness: 0.2,
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  children: [
-                    Image.asset(AppAssetsConstants.cultural_events,
-                        height: 18, width: 19, color: Colors.black),
-                    const SizedBox(
-                      width: 5,
-                    ),
-                    Text(
-                      'Cultural Program',
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.greyAccountTextColor1),
-                      textAlign: TextAlign.left,
-                    )
-                  ],
-                ),
-                const SizedBox(
-                  width: 18,
-                ),
-                CheckboxListTile(
-                  title: Text("Mardani Khel",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: mardani_khel,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
-                  ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      mardani_khel = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Gondhali",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: gondhali,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
-                  ),
-                  onChanged: (bool? value) {
-                    setState(() {
-                      gondhali = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Dhanagari Dhol",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: dhanagari_dhol,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
-                  ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      dhanagari_dhol = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Sasan kati",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: sasan_kati,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
-                  ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      sasan_kati = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Halagi",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: halagi,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
-                  ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      halagi = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Powada",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: powad,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
-                  ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      powad = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                CheckboxListTile(
-                  title: Text("Lezim",
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.shoppingCartText,
-                          letterSpacing: 0.28),
-                      textAlign: TextAlign.left),
-                  value: lezim,
-                  activeColor: const Color(0xFFCACACA),
-                  checkColor: const Color(0xFFB83058),
-                  contentPadding: const EdgeInsets.all(0),
-                  side: WidgetStateBorderSide.resolveWith(
-                    (states) =>
-                        const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
-                  ),
-
-                  onChanged: (bool? value) {
-                    setState(() {
-                      lezim = value!;
-                    });
-                  },
-                  controlAffinity:
-                      ListTileControlAffinity.leading, //  <-- leading Checkbox
-                ),
-                const SizedBox(
-                  height: 40,
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      height: 42,
-                      width: 337,
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.btnPinkColor,
-                            alignment: Alignment.center),
-                        child: const Text(
-                          'MAKE MY PLAN',
-                          style: TextStyle(
-                            letterSpacing: 0.8,
+                  CheckboxListTile(
+                    title: Text("Dhanagari Dhol",
+                        style: TextStyle(
                             fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16,
-                            color: Color(0xFFFFFFFF),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: dhanagari_dhol,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        dhanagari_dhol = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                    title: Text("Sasan kati",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: sasan_kati,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        sasan_kati = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                    title: Text("Halagi",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: halagi,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        halagi = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                    title: Text("Powada",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: powad,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        powad = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  CheckboxListTile(
+                    title: Text("Lezim",
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.shoppingCartText,
+                            letterSpacing: 0.28),
+                        textAlign: TextAlign.left),
+                    value: lezim,
+                    activeColor: const Color(0xFFCACACA),
+                    checkColor: const Color(0xFFB83058),
+                    contentPadding: const EdgeInsets.all(0),
+                    side: WidgetStateBorderSide.resolveWith(
+                      (states) =>
+                          const BorderSide(width: 1.0, color: Color(0xFFE6E6E6)),
+                    ),
+      
+                    onChanged: (bool? value) {
+                      setState(() {
+                        lezim = value!;
+                      });
+                    },
+                    controlAffinity:
+                        ListTileControlAffinity.leading, //  <-- leading Checkbox
+                  ),
+                  const SizedBox(
+                    height: 40,
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        height: 42,
+                        width: 337,
+                        child: ElevatedButton(
+                          onPressed: () {},
+                          style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.btnPinkColor,
+                              alignment: Alignment.center),
+                          child: const Text(
+                            'MAKE MY PLAN',
+                            style: TextStyle(
+                              letterSpacing: 0.8,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: Color(0xFFFFFFFF),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

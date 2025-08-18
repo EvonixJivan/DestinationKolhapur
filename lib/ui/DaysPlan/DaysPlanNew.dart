@@ -111,372 +111,376 @@ class _DaysPlanNewState extends State<DaysPlanNew> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          title: Text(
-            'Days Plan',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-                color: AppColors.textColor,
-                fontFamily: 'segoe-ui',
-                fontWeight: FontWeight.w600,
-                fontSize: 18),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+          appBar: AppBar(
+            title: Text(
+              'Days Plan',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: AppColors.textColor,
+                  fontFamily: 'segoe-ui',
+                  fontWeight: FontWeight.w600,
+                  fontSize: 18),
+            ),
+            leading: IconButton(
+              icon: Icon(FontAwesomeIcons.chevronLeft,
+                  color: AppColors.hometextColor, size: 18),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            centerTitle: true,
+            bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(4.0),
+                child: Container(
+                  color: AppColors.btnPinkColor,
+                  height: 4.0,
+                )),
+            backgroundColor: AppColors.appBarColor,
           ),
-          leading: IconButton(
-            icon: Icon(FontAwesomeIcons.chevronLeft,
-                color: AppColors.hometextColor, size: 18),
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-          centerTitle: true,
-          bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(4.0),
-              child: Container(
-                color: AppColors.btnPinkColor,
-                height: 4.0,
-              )),
-          backgroundColor: AppColors.appBarColor,
-        ),
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 10, 5, 0),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          'Select Days Of Travel',
-                          style: TextStyle(
-                              fontFamily: 'segoe-ui',
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.greyAccountTextColor1),
-                          textAlign: TextAlign.left,
+          body: SingleChildScrollView(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 10, 5, 0),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            'Select Days Of Travel',
+                            style: TextStyle(
+                                fontFamily: 'segoe-ui',
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.greyAccountTextColor1),
+                            textAlign: TextAlign.left,
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                                child: Container(
+                                  margin: EdgeInsets.only(
+                                    top: SizeConfig.heightMultiplier * 2,
+                                  ),
+                                  height: 55,
+                                  width: 55,
+                                  child: FormField<String>(
+                                    builder: (FormFieldState<String> state) {
+                                      return InputDecorator(
+                                        decoration: InputDecoration(
+                                          border: const UnderlineInputBorder(),
+                                          hintStyle: TextStyle(
+                                              color: AppColors.btnPinkColor),
+                                        ),
+                                        child: DropdownButtonHideUnderline(
+                                          child: DropdownButton<String>(
+                                              hint: Text(defaultDayStr.toString(),
+                                                  style: TextStyle(
+                                                      color: AppColors.textColor,
+                                                      fontSize: 14)),
+                                              dropdownColor:
+                                                  AppColors.appBarColor,
+                                              iconEnabledColor:
+                                                  AppColors.btnPinkColor,
+                                              value: dropdownValuelanguage,
+                                              isDense: true,
+                                              onChanged: (newValue) {
+                                                setState(() {
+                                                  dropdownValuelanguage =
+                                                      newValue;
+                                                  print(
+                                                      "Selected language Id is ======> ($dropdownValuelanguage)");
+                                                  //  dataDaysPlan!.clear();
+                                                  dropDownOptionValue = null;
+                                                  defaultDayInt =
+                                                      dropdownValuelanguage
+                                                          .toString();
+                                                  dataDaysPlanForOption?.clear();
+                                                  dataDaysPlan?.clear();
+                                                  getDataUnderDays(defaultDayInt);
+                                                });
+                                              },
+                                              items: daysList != null
+                                                  ? daysList!.map((model) {
+                                                      return DropdownMenuItem(
+                                                        value:
+                                                            model.id.toString(),
+                                                        child: Text(
+                                                          model.name.toString(),
+                                                          style: const TextStyle(
+                                                              fontSize: 14,
+                                                              color:
+                                                                  Colors.black),
+                                                        ),
+                                                      );
+                                                    }).toList()
+                                                  : optionArray!.map((model) {
+                                                      return DropdownMenuItem(
+                                                        value: defaultDayStr
+                                                            .toString(),
+                                                        child: Text(
+                                                          defaultDayStr
+                                                              .toString(),
+                                                          style: const TextStyle(
+                                                              fontSize: 14,
+                                                              color:
+                                                                  Colors.black),
+                                                        ),
+                                                      );
+                                                    }).toList()),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(
+                              width: 20,
+                            ),
+                            const VerticalDivider(width: 1.0),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                                child: Container(
+                                  margin: EdgeInsets.only(
+                                    top: SizeConfig.heightMultiplier * 2,
+                                  ),
+                                  height: 55,
+                                  width: 55,
+                                  child: FormField<String>(
+                                    builder: (FormFieldState<String> state) {
+                                      return InputDecorator(
+                                        decoration: InputDecoration(
+                                          border: const UnderlineInputBorder(),
+                                          hintStyle: TextStyle(
+                                              color: AppColors.btnPinkColor),
+                                        ),
+                                        child: DropdownButtonHideUnderline(
+                                          child: DropdownButton<String>(
+                                              hint: Text(defaultOptionalInt,
+                                                  style: TextStyle(
+                                                      color: AppColors.textColor,
+                                                      fontSize: 14)),
+                                              dropdownColor:
+                                                  AppColors.appBarColor,
+                                              iconEnabledColor:
+                                                  AppColors.btnPinkColor,
+                                              value: dropDownOptionValue,
+                                              isDense: true,
+                                              onChanged: (newValue) {
+                                                setState(() {
+                                                  dropDownOptionValue = null;
+                                                  dropDownOptionValue = newValue;
+                                                  defaultOptionalInt =
+                                                      dropDownOptionValue;
+                                                  getDataUnderOptions(
+                                                      defaultOptionalInt);
+                                                  List<DataDaysPlan>?
+                                                      dataDaysPlanSortedList;
+                                                  // for (int i = 0; i < dataDaysPlan!.length; i++) {
+                                                  //   print('DaysPlanListModel' + dropdownValuelanguage.toString());
+                                                  //
+                                                  //   if (dataDaysPlan![i].days_id==dropDownOptions) {
+                                                  //     dataDaysPlanSortedList!.add(dataDaysPlan![i]);
+                                                  //     print('DaysPlanListModel' + dataDaysPlanSortedList.toString());
+                                                  //   }
+                                                  // }
+                                                  print(
+                                                      "Selected language Id is ======> ($dropdownValuelanguage)");
+                                                });
+                                              },
+                                              items: dataDaysPlanForOption != null
+                                                  ? dataDaysPlanForOption!
+                                                      .map((model) {
+                                                      return DropdownMenuItem(
+                                                        value: model.options
+                                                            .toString(),
+                                                        child: Text(
+                                                          model.options
+                                                              .toString(),
+                                                          style: const TextStyle(
+                                                              fontSize: 14,
+                                                              color:
+                                                                  Colors.black),
+                                                        ),
+                                                      );
+                                                    }).toList()
+                                                  : optionArray!.map((model) {
+                                                      return DropdownMenuItem(
+                                                        value: defaultOptionalInt,
+                                                        child: Text(
+                                                          defaultOptionalInt,
+                                                          style: const TextStyle(
+                                                              fontSize: 14,
+                                                              color:
+                                                                  Colors.black),
+                                                        ),
+                                                      );
+                                                    }).toList()),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                              child: Container(
-                                margin: EdgeInsets.only(
-                                  top: SizeConfig.heightMultiplier * 2,
-                                ),
-                                height: 55,
-                                width: 55,
-                                child: FormField<String>(
-                                  builder: (FormFieldState<String> state) {
-                                    return InputDecorator(
-                                      decoration: InputDecoration(
-                                        border: const UnderlineInputBorder(),
-                                        hintStyle: TextStyle(
-                                            color: AppColors.btnPinkColor),
-                                      ),
-                                      child: DropdownButtonHideUnderline(
-                                        child: DropdownButton<String>(
-                                            hint: Text(defaultDayStr.toString(),
-                                                style: TextStyle(
-                                                    color: AppColors.textColor,
-                                                    fontSize: 14)),
-                                            dropdownColor:
-                                                AppColors.appBarColor,
-                                            iconEnabledColor:
-                                                AppColors.btnPinkColor,
-                                            value: dropdownValuelanguage,
-                                            isDense: true,
-                                            onChanged: (newValue) {
-                                              setState(() {
-                                                dropdownValuelanguage =
-                                                    newValue;
-                                                print(
-                                                    "Selected language Id is ======> ($dropdownValuelanguage)");
-                                                //  dataDaysPlan!.clear();
-                                                dropDownOptionValue = null;
-                                                defaultDayInt =
-                                                    dropdownValuelanguage
-                                                        .toString();
-                                                dataDaysPlanForOption?.clear();
-                                                dataDaysPlan?.clear();
-                                                getDataUnderDays(defaultDayInt);
-                                              });
-                                            },
-                                            items: daysList != null
-                                                ? daysList!.map((model) {
-                                                    return DropdownMenuItem(
-                                                      value:
-                                                          model.id.toString(),
-                                                      child: Text(
-                                                        model.name.toString(),
-                                                        style: const TextStyle(
-                                                            fontSize: 14,
-                                                            color:
-                                                                Colors.black),
-                                                      ),
-                                                    );
-                                                  }).toList()
-                                                : optionArray!.map((model) {
-                                                    return DropdownMenuItem(
-                                                      value: defaultDayStr
-                                                          .toString(),
-                                                      child: Text(
-                                                        defaultDayStr
-                                                            .toString(),
-                                                        style: const TextStyle(
-                                                            fontSize: 14,
-                                                            color:
-                                                                Colors.black),
-                                                      ),
-                                                    );
-                                                  }).toList()),
-                                      ),
-                                    );
-                                  },
-                                ),
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(right: 30.0),
+                        child: Row(
+                          children: [
+                            const Expanded(child: Text('')),
+                            Container(
+                              height: 30,
+                              width: 130,
+                              //margin: EdgeInsets.fromLTRB(40, 0, 0, 0),
+                              color: AppColors.daysPlanLocationBgColor,
+                              child: Row(
+                                children: [
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(6, 0, 0, 0),
+                                    child: Icon(
+                                      Icons.my_location,
+                                      size: 18,
+                                      color: AppColors.btnPinkColor,
+                                    ),
+                                  ),
+                                  TextButton(
+                                    onPressed: () {
+                                      print(body);
+                                      if (Platform.isAndroid) {
+                                        FirebaseAnalyticsGA4().setCurrentScreen(
+                                            "LocationTrailsWebView",
+                                            "DaysPlanNewScreen");
+                                        FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                            'daysPlanNewSn_locationtrail_btn_click',
+                                            'DaysPlanNewScreen',
+                                            'DaysPlanNewScreen location trail button click');
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  LocationTrailsWebView(
+                                                      title: '',
+                                                      url:
+                                                          '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=$body')),
+                                        );
+                                                                          } else {
+                                        FirebaseAnalyticsGA4().setCurrentScreen(
+                                            "CustomizeTrailWebViewIOS",
+                                            "SDaysPlanNewScreen");
+                                        FirebaseAnalyticsGA4().setCurrentScreen(
+                                            "LocationTrailsWebView",
+                                            "DaysPlanNewScreen");
+                                        FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                            'daysPlanNewSn_locationtrail_btn_click',
+                                            'DaysPlanNewScreen',
+                                            'DaysPlanNewScreen location trail button click');
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  CustomizeTrailWebViewIOS(
+                                                      title: '',
+                                                      url:
+                                                          '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=$body')),
+                                        );
+                                      }
+                                    },
+                                    child: Text(
+                                      'Location Trail',
+                                      style: TextStyle(
+                                          color: AppColors.listTextHeadingColor,
+                                          fontFamily: 'segoe-ui',
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 12),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ),
-                          const SizedBox(
-                            width: 20,
-                          ),
-                          const VerticalDivider(width: 1.0),
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                              child: Container(
-                                margin: EdgeInsets.only(
-                                  top: SizeConfig.heightMultiplier * 2,
-                                ),
-                                height: 55,
-                                width: 55,
-                                child: FormField<String>(
-                                  builder: (FormFieldState<String> state) {
-                                    return InputDecorator(
-                                      decoration: InputDecoration(
-                                        border: const UnderlineInputBorder(),
-                                        hintStyle: TextStyle(
-                                            color: AppColors.btnPinkColor),
-                                      ),
-                                      child: DropdownButtonHideUnderline(
-                                        child: DropdownButton<String>(
-                                            hint: Text(defaultOptionalInt,
-                                                style: TextStyle(
-                                                    color: AppColors.textColor,
-                                                    fontSize: 14)),
-                                            dropdownColor:
-                                                AppColors.appBarColor,
-                                            iconEnabledColor:
-                                                AppColors.btnPinkColor,
-                                            value: dropDownOptionValue,
-                                            isDense: true,
-                                            onChanged: (newValue) {
-                                              setState(() {
-                                                dropDownOptionValue = null;
-                                                dropDownOptionValue = newValue;
-                                                defaultOptionalInt =
-                                                    dropDownOptionValue;
-                                                getDataUnderOptions(
-                                                    defaultOptionalInt);
-                                                List<DataDaysPlan>?
-                                                    dataDaysPlanSortedList;
-                                                // for (int i = 0; i < dataDaysPlan!.length; i++) {
-                                                //   print('DaysPlanListModel' + dropdownValuelanguage.toString());
-                                                //
-                                                //   if (dataDaysPlan![i].days_id==dropDownOptions) {
-                                                //     dataDaysPlanSortedList!.add(dataDaysPlan![i]);
-                                                //     print('DaysPlanListModel' + dataDaysPlanSortedList.toString());
-                                                //   }
-                                                // }
-                                                print(
-                                                    "Selected language Id is ======> ($dropdownValuelanguage)");
-                                              });
-                                            },
-                                            items: dataDaysPlanForOption != null
-                                                ? dataDaysPlanForOption!
-                                                    .map((model) {
-                                                    return DropdownMenuItem(
-                                                      value: model.options
-                                                          .toString(),
-                                                      child: Text(
-                                                        model.options
-                                                            .toString(),
-                                                        style: const TextStyle(
-                                                            fontSize: 14,
-                                                            color:
-                                                                Colors.black),
-                                                      ),
-                                                    );
-                                                  }).toList()
-                                                : optionArray!.map((model) {
-                                                    return DropdownMenuItem(
-                                                      value: defaultOptionalInt,
-                                                      child: Text(
-                                                        defaultOptionalInt,
-                                                        style: const TextStyle(
-                                                            fontSize: 14,
-                                                            color:
-                                                                Colors.black),
-                                                      ),
-                                                    );
-                                                  }).toList()),
-                                      ),
-                                    );
-                                  },
-                                ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      SizedBox(
+                        height: 500,
+                        child: dataDaysPlan != null && dataDaysPlan!.isNotEmpty
+                            ? ListView.builder(
+                                itemCount: dataDaysPlan!.length,
+                                itemBuilder: (context, index) {
+                                  return CrdDayPlan(
+                                      optionalArray:
+                                          dataDaysPlan![index].option_array);
+                                },
+                              )
+                            : const Center(
+                                child: Text(""),
                               ),
-                            ),
-                          ),
-                        ],
                       ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 30.0),
-                      child: Row(
-                        children: [
-                          const Expanded(child: Text('')),
-                          Container(
-                            height: 30,
-                            width: 130,
-                            //margin: EdgeInsets.fromLTRB(40, 0, 0, 0),
-                            color: AppColors.daysPlanLocationBgColor,
-                            child: Row(
-                              children: [
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(6, 0, 0, 0),
-                                  child: Icon(
-                                    Icons.my_location,
-                                    size: 18,
-                                    color: AppColors.btnPinkColor,
-                                  ),
-                                ),
-                                TextButton(
-                                  onPressed: () {
-                                    print(body);
-                                    if (Platform.isAndroid) {
-                                      FirebaseAnalyticsGA4().setCurrentScreen(
-                                          "LocationTrailsWebView",
-                                          "DaysPlanNewScreen");
-                                      FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                          'daysPlanNewSn_locationtrail_btn_click',
-                                          'DaysPlanNewScreen',
-                                          'DaysPlanNewScreen location trail button click');
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                LocationTrailsWebView(
-                                                    title: '',
-                                                    url:
-                                                        '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=$body')),
-                                      );
-                                                                        } else {
-                                      FirebaseAnalyticsGA4().setCurrentScreen(
-                                          "CustomizeTrailWebViewIOS",
-                                          "SDaysPlanNewScreen");
-                                      FirebaseAnalyticsGA4().setCurrentScreen(
-                                          "LocationTrailsWebView",
-                                          "DaysPlanNewScreen");
-                                      FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                          'daysPlanNewSn_locationtrail_btn_click',
-                                          'DaysPlanNewScreen',
-                                          'DaysPlanNewScreen location trail button click');
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) =>
-                                                CustomizeTrailWebViewIOS(
-                                                    title: '',
-                                                    url:
-                                                        '${googleUrl}lat=${_location.latitude}&long=${_location.longitude}&station=$body')),
-                                      );
-                                    }
-                                  },
-                                  child: Text(
-                                    'Location Trail',
-                                    style: TextStyle(
-                                        color: AppColors.listTextHeadingColor,
-                                        fontFamily: 'segoe-ui',
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 12),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                        ],
+                      const SizedBox(
+                        height: 40,
                       ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    SizedBox(
-                      height: 500,
-                      child: dataDaysPlan != null && dataDaysPlan!.isNotEmpty
-                          ? ListView.builder(
-                              itemCount: dataDaysPlan!.length,
-                              itemBuilder: (context, index) {
-                                return CrdDayPlan(
-                                    optionalArray:
-                                        dataDaysPlan![index].option_array);
-                              },
-                            )
-                          : const Center(
-                              child: Text(""),
-                            ),
-                    ),
-                    const SizedBox(
-                      height: 40,
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ),
-        floatingActionButton: FloatingActionButton(
-          backgroundColor: AppColors.btnPinkColor,
-          child: Padding(
-            padding: const EdgeInsets.all(5.0),
-            child: Image.asset(
-              AppAssetsConstants.pdf_download,
+              ],
             ),
           ),
-          onPressed: () async {
-            download_pdf = day_plan_model.download_pdf;
-
-            print(download_pdf);
-            FirebaseAnalyticsGA4()
-                .setCurrentScreen("LocationTrailsWebView", "DaysPlanNewScreen");
-            FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                'daysPlanNewSn_pdf_icon_click',
-                'DaysPlanNewScreen',
-                'DaysPlanNewScreen pdf icon click');
-            if (Platform.isIOS) {
-              getStoragePermission();
-            } else {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => PDFScreen(path: download_pdf),
-                ),
-              );
-            }
-            //
-            // _download("abc",
-            //     "https://democheck.in/kolhapur_tourism/20220524135948.pdf");
-          },
-        ));
+          floatingActionButton: FloatingActionButton(
+            backgroundColor: AppColors.btnPinkColor,
+            child: Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Image.asset(
+                AppAssetsConstants.pdf_download,
+              ),
+            ),
+            onPressed: () async {
+              download_pdf = day_plan_model.download_pdf;
+      
+              print(download_pdf);
+              FirebaseAnalyticsGA4()
+                  .setCurrentScreen("LocationTrailsWebView", "DaysPlanNewScreen");
+              FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                  'daysPlanNewSn_pdf_icon_click',
+                  'DaysPlanNewScreen',
+                  'DaysPlanNewScreen pdf icon click');
+              if (Platform.isIOS) {
+                getStoragePermission();
+              } else {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => PDFScreen(path: download_pdf),
+                  ),
+                );
+              }
+              //
+              // _download("abc",
+              //     "https://democheck.in/kolhapur_tourism/20220524135948.pdf");
+            },
+          )),
+    );
   }
 
   void startDownloading() async {

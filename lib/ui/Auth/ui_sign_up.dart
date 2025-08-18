@@ -60,218 +60,110 @@ class _SignUpState extends State<SignUp> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              const SizedBox(
-                height: 50,
-              ),
-              Row(
-                children: [
-                  IconButton(
-                    icon: Icon(FontAwesomeIcons.chevronLeft,
-                        color: AppColors.hometextColor, size: 18),
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(50, 0, 0, 0),
-                    child: Center(
-                      child: Image.asset(
-                        AppAssetsConstants.KTLogo,
-                        width: SizeConfig.widthMultiplier * 48,
-                        height: (SizeConfig.heightMultiplier * 7),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        body: SingleChildScrollView(
+          child: Form(
+            key: _formKey,
+            child: Column(
+              children: [
+                const SizedBox(
+                  height: 50,
+                ),
+                Row(
+                  children: [
+                    IconButton(
+                      icon: Icon(FontAwesomeIcons.chevronLeft,
+                          color: AppColors.hometextColor, size: 18),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(50, 0, 0, 0),
+                      child: Center(
+                        child: Image.asset(
+                          AppAssetsConstants.KTLogo,
+                          width: SizeConfig.widthMultiplier * 48,
+                          height: (SizeConfig.heightMultiplier * 7),
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-              Divider(
-                thickness: 5,
-                color: AppColors.btnPinkColor,
-              ),
-              const SizedBox(
-                height: 40,
-              ),
-              Padding(
-                padding: const EdgeInsets.only(right: 30, left: 30),
-                child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Sign Up',
-                        textAlign: TextAlign.start,
-                        style: TextStyle(
-                            color: AppColors.TextBlue,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            fontSize: 22),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        'Please fill the bellow details and create you account',
-                        textAlign: TextAlign.start,
-                        style: TextStyle(
-                            color: AppColors.textLightGrey,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w500,
-                            fontSize: 12),
-                      ),
-                      const SizedBox(
-                        height: 40,
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            'User Name ',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.textColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                          Text(
-                            '*',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.btnPinkColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      TextFormField(
-                        textAlign: TextAlign.start,
-                        controller: txt_userName,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter user name';
-                          }
-                          return null;
-                        },
-                        style: TextStyle(
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w400,
-                            color: AppColors.textSignUpGrey),
-                        decoration: InputDecoration(
-                          labelStyle: TextStyle(
-                            color: AppColors.textLightGrey,
-                          ),
-                          enabledBorder: UnderlineInputBorder(
-                            borderSide:
-                                BorderSide(color: AppColors.textLightGrey),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide:
-                                BorderSide(color: AppColors.textLightGrey),
-                          ),
-                        ),
-                        keyboardType: TextInputType.name,
-                        textCapitalization: TextCapitalization.words,
-                        inputFormatters: <TextInputFormatter>[
-                          FilteringTextInputFormatter.allow(
-                              RegExp("[a-zA-Z-0-9 ]")),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            'Email address  ',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.textColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                          Text(
-                            '*',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.btnPinkColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      TextFormField(
-                        textAlign: TextAlign.start,
-                        controller: txt_email,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter email';
-                          }
-                          return null;
-                        },
-                        style: const TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontWeight: FontWeight.w400,
-                        ),
-                        decoration: InputDecoration(
-                          labelStyle: TextStyle(
-                            color: AppColors.textLightGrey,
-                          ),
-                          enabledBorder: UnderlineInputBorder(
-                            borderSide:
-                                BorderSide(color: AppColors.textLightGrey),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide:
-                                BorderSide(color: AppColors.textLightGrey),
-                          ),
-                        ),
-                        keyboardType: TextInputType.emailAddress,
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            'Mobile Number ',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.textColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                          Text(
-                            '*',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.btnPinkColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      TextFormField(
+                  ],
+                ),
+                Divider(
+                  thickness: 5,
+                  color: AppColors.btnPinkColor,
+                ),
+                const SizedBox(
+                  height: 40,
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 30, left: 30),
+                  child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Sign Up',
                           textAlign: TextAlign.start,
-                          controller: txt_mobile,
+                          style: TextStyle(
+                              color: AppColors.TextBlue,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 22),
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                          'Please fill the bellow details and create you account',
+                          textAlign: TextAlign.start,
+                          style: TextStyle(
+                              color: AppColors.textLightGrey,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w500,
+                              fontSize: 12),
+                        ),
+                        const SizedBox(
+                          height: 40,
+                        ),
+                        Row(
+                          children: [
+                            Text(
+                              'User Name ',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: AppColors.textColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                            Text(
+                              '*',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: AppColors.btnPinkColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
+                        TextFormField(
+                          textAlign: TextAlign.start,
+                          controller: txt_userName,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter mobile number';
-                            } else if (value.length < 10 || value.length > 15) {
-                              return 'Please enter valid mobile no';
+                              return 'Please enter user name';
                             }
                             return null;
                           },
-                          maxLength: 10,
-                          textInputAction: TextInputAction.next,
                           style: TextStyle(
                               fontFamily: 'segoe-ui',
                               fontWeight: FontWeight.w400,
                               color: AppColors.textSignUpGrey),
                           decoration: InputDecoration(
                             labelStyle: TextStyle(
-                              color: AppColors.textSignUpGrey,
+                              color: AppColors.textLightGrey,
                             ),
                             enabledBorder: UnderlineInputBorder(
                               borderSide:
@@ -282,18 +174,347 @@ class _SignUpState extends State<SignUp> {
                                   BorderSide(color: AppColors.textLightGrey),
                             ),
                           ),
-                          keyboardType: const TextInputType.numberWithOptions(
-                              signed: true, decimal: true),
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                            LengthLimitingTextInputFormatter(10)
-                          ]),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8.0),
-                        child: Row(
+                          keyboardType: TextInputType.name,
+                          textCapitalization: TextCapitalization.words,
+                          inputFormatters: <TextInputFormatter>[
+                            FilteringTextInputFormatter.allow(
+                                RegExp("[a-zA-Z-0-9 ]")),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Row(
                           children: [
                             Text(
-                              "Age",
+                              'Email address  ',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: AppColors.textColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                            Text(
+                              '*',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: AppColors.btnPinkColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
+                        TextFormField(
+                          textAlign: TextAlign.start,
+                          controller: txt_email,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter email';
+                            }
+                            return null;
+                          },
+                          style: const TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontWeight: FontWeight.w400,
+                          ),
+                          decoration: InputDecoration(
+                            labelStyle: TextStyle(
+                              color: AppColors.textLightGrey,
+                            ),
+                            enabledBorder: UnderlineInputBorder(
+                              borderSide:
+                                  BorderSide(color: AppColors.textLightGrey),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderSide:
+                                  BorderSide(color: AppColors.textLightGrey),
+                            ),
+                          ),
+                          keyboardType: TextInputType.emailAddress,
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Row(
+                          children: [
+                            Text(
+                              'Mobile Number ',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: AppColors.textColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                            Text(
+                              '*',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: AppColors.btnPinkColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
+                        TextFormField(
+                            textAlign: TextAlign.start,
+                            controller: txt_mobile,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Please enter mobile number';
+                              } else if (value.length < 10 || value.length > 15) {
+                                return 'Please enter valid mobile no';
+                              }
+                              return null;
+                            },
+                            maxLength: 10,
+                            textInputAction: TextInputAction.next,
+                            style: TextStyle(
+                                fontFamily: 'segoe-ui',
+                                fontWeight: FontWeight.w400,
+                                color: AppColors.textSignUpGrey),
+                            decoration: InputDecoration(
+                              labelStyle: TextStyle(
+                                color: AppColors.textSignUpGrey,
+                              ),
+                              enabledBorder: UnderlineInputBorder(
+                                borderSide:
+                                    BorderSide(color: AppColors.textLightGrey),
+                              ),
+                              focusedBorder: UnderlineInputBorder(
+                                borderSide:
+                                    BorderSide(color: AppColors.textLightGrey),
+                              ),
+                            ),
+                            keyboardType: const TextInputType.numberWithOptions(
+                                signed: true, decimal: true),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(10)
+                            ]),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8.0),
+                          child: Row(
+                            children: [
+                              Text(
+                                "Age",
+                                textAlign: TextAlign.start,
+                                style: TextStyle(
+                                    color: AppColors.textColor,
+                                    fontFamily: 'segoe-ui',
+                                    fontWeight: FontWeight.w500),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                          child: Container(
+                            margin: EdgeInsets.only(
+                              top: SizeConfig.heightMultiplier * 2,
+                            ),
+                            height: 55,
+                            child: FormField<String>(
+                              builder: (FormFieldState<String> state) {
+                                return InputDecorator(
+                                        decoration: InputDecoration(
+                                          enabledBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey, 
+                                              width:
+                                                  0.5, 
+                                            ),
+                                          ),
+                                          focusedBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey,
+                                              width: 0.5,
+                                            ),
+                                          ),
+                                          border: const UnderlineInputBorder(),
+                                          hintStyle: const TextStyle(
+                                              color: Colors.black),
+                                        ),
+                                  child: DropdownButtonHideUnderline(
+                                    child: DropdownButton<String>(
+                                      hint: Text(selectedAge,
+                                          style: const TextStyle(
+                                              color: Colors.grey, fontSize: 14)),
+                                      dropdownColor: AppColors.btnTextColor,
+                                      iconEnabledColor: AppColors.btnPinkColor,
+                                      value: dropdownAge,
+                                      isDense: true,
+                                      onChanged: (newValue) {
+                                        setState(() {
+                                          selectedAge = newValue!;
+                                          dropdownAge = newValue;
+                                          print(dropdownAge + "age");
+                                        });
+                                      },
+                                      items: <String>[
+                                        '14',
+                                        '15',
+                                        '16',
+                                        '17',
+                                        '18',
+                                        '19',
+                                        '20',
+                                        '21',
+                                        '22',
+                                        '23',
+                                        '24',
+                                        '25',
+                                        '26',
+                                        '27',
+                                        '29',
+                                        '30',
+                                        '31',
+                                        '32',
+                                        '33',
+                                        '34',
+                                        '35',
+                                        '36',
+                                        '37',
+                                        '38',
+                                        '39',
+                                        '40',
+                                        '41',
+                                        '42',
+                                        '43',
+                                        '44',
+                                        '45',
+                                        '46',
+                                        '47',
+                                        '48',
+                                        '49',
+                                        '50',
+                                        '51',
+                                        '52',
+                                        '53',
+                                        '54',
+                                        '55',
+                                        '56',
+                                        '57',
+                                        '58',
+                                        '59',
+                                        '60',
+                                        '61',
+                                        '62',
+                                        '63',
+                                        '64',
+                                        '65',
+                                        '66',
+                                        '67',
+                                        '68',
+                                        '69',
+                                        '70',
+                                        '71',
+                                        '72',
+                                        '73',
+                                        '74',
+                                        '75',
+                                      ].map<DropdownMenuItem<String>>(
+                                          (String value) {
+                                        return DropdownMenuItem<String>(
+                                          value: value,
+                                          child: Text(value),
+                                        );
+                                      }).toList(),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Row(
+                          children: [
+                            Text(
+                              'State',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                color: AppColors.textColor,
+                                fontFamily: 'segoe-ui',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                          child: Container(
+                            margin: EdgeInsets.only(
+                              top: SizeConfig.heightMultiplier * 2,
+                            ),
+                            height: 55,
+                            child: FormField<String>(
+                              builder: (FormFieldState<String> state) {
+                                return InputDecorator(
+                                        decoration: InputDecoration(
+                                          enabledBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey, 
+                                              width:
+                                                  0.5, 
+                                            ),
+                                          ),
+                                          focusedBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey,
+                                              width: 0.5,
+                                            ),
+                                          ),
+                                          border: const UnderlineInputBorder(),
+                                          hintStyle: const TextStyle(
+                                              color: Colors.black),
+                                        ),
+                                  child: DropdownButtonHideUnderline(
+                                    child: DropdownButton<String>(
+                                      hint: const Text("State",
+                                          style: TextStyle(
+                                              color: Colors.grey, fontSize: 14)),
+                                      dropdownColor: AppColors.btnTextColor,
+                                      iconEnabledColor: AppColors.btnPinkColor,
+                                      value: dropdownValuestate,
+                                      isDense: true,
+                                      onChanged: (newValue) {
+                                        setState(() {
+                                          dropdownValuestate = newValue;
+                                          getCityListAPIClicked();
+                                        });
+                                      },
+                                      items: _stateList.map((model) {
+                                        return DropdownMenuItem(
+                                          value: model.id.toString(),
+                                          child: Text(
+                                            model.name.toString(),
+                                            style: const TextStyle(
+                                                fontSize: 14,
+                                                color: Colors.black),
+                                          ),
+                                        );
+                                      }).toList(),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Row(
+                          children: [
+                            Text(
+                              'City ',
                               textAlign: TextAlign.start,
                               style: TextStyle(
                                   color: AppColors.textColor,
@@ -302,599 +523,382 @@ class _SignUpState extends State<SignUp> {
                             ),
                           ],
                         ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                        child: Container(
-                          margin: EdgeInsets.only(
-                            top: SizeConfig.heightMultiplier * 2,
-                          ),
-                          height: 55,
-                          child: FormField<String>(
-                            builder: (FormFieldState<String> state) {
-                              return InputDecorator(
-                                      decoration: InputDecoration(
-                                        enabledBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey, 
-                                            width:
-                                                0.5, 
-                                          ),
-                                        ),
-                                        focusedBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey,
-                                            width: 0.5,
-                                          ),
-                                        ),
-                                        border: const UnderlineInputBorder(),
-                                        hintStyle: const TextStyle(
-                                            color: Colors.black),
-                                      ),
-                                child: DropdownButtonHideUnderline(
-                                  child: DropdownButton<String>(
-                                    hint: Text(selectedAge,
-                                        style: const TextStyle(
-                                            color: Colors.grey, fontSize: 14)),
-                                    dropdownColor: AppColors.btnTextColor,
-                                    iconEnabledColor: AppColors.btnPinkColor,
-                                    value: dropdownAge,
-                                    isDense: true,
-                                    onChanged: (newValue) {
-                                      setState(() {
-                                        selectedAge = newValue!;
-                                        dropdownAge = newValue;
-                                        print(dropdownAge + "age");
-                                      });
-                                    },
-                                    items: <String>[
-                                      '14',
-                                      '15',
-                                      '16',
-                                      '17',
-                                      '18',
-                                      '19',
-                                      '20',
-                                      '21',
-                                      '22',
-                                      '23',
-                                      '24',
-                                      '25',
-                                      '26',
-                                      '27',
-                                      '29',
-                                      '30',
-                                      '31',
-                                      '32',
-                                      '33',
-                                      '34',
-                                      '35',
-                                      '36',
-                                      '37',
-                                      '38',
-                                      '39',
-                                      '40',
-                                      '41',
-                                      '42',
-                                      '43',
-                                      '44',
-                                      '45',
-                                      '46',
-                                      '47',
-                                      '48',
-                                      '49',
-                                      '50',
-                                      '51',
-                                      '52',
-                                      '53',
-                                      '54',
-                                      '55',
-                                      '56',
-                                      '57',
-                                      '58',
-                                      '59',
-                                      '60',
-                                      '61',
-                                      '62',
-                                      '63',
-                                      '64',
-                                      '65',
-                                      '66',
-                                      '67',
-                                      '68',
-                                      '69',
-                                      '70',
-                                      '71',
-                                      '72',
-                                      '73',
-                                      '74',
-                                      '75',
-                                    ].map<DropdownMenuItem<String>>(
-                                        (String value) {
-                                      return DropdownMenuItem<String>(
-                                        value: value,
-                                        child: Text(value),
-                                      );
-                                    }).toList(),
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            'State',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                              color: AppColors.textColor,
-                              fontFamily: 'segoe-ui',
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                          child: Container(
+                            margin: EdgeInsets.only(
+                              top: SizeConfig.heightMultiplier * 2,
                             ),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                        child: Container(
-                          margin: EdgeInsets.only(
-                            top: SizeConfig.heightMultiplier * 2,
-                          ),
-                          height: 55,
-                          child: FormField<String>(
-                            builder: (FormFieldState<String> state) {
-                              return InputDecorator(
-                                      decoration: InputDecoration(
-                                        enabledBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey, 
-                                            width:
-                                                0.5, 
+                            height: 55,
+                            child: FormField<String>(
+                              builder: (FormFieldState<String> state) {
+                                return InputDecorator(
+                                        decoration: InputDecoration(
+                                          enabledBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey, 
+                                              width:
+                                                  0.5, 
+                                            ),
                                           ),
-                                        ),
-                                        focusedBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey,
-                                            width: 0.5,
+                                          focusedBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey,
+                                              width: 0.5,
+                                            ),
                                           ),
-                                        ),
-                                        border: const UnderlineInputBorder(),
-                                        hintStyle: const TextStyle(
-                                            color: Colors.black),
-                                      ),
-                                child: DropdownButtonHideUnderline(
-                                  child: DropdownButton<String>(
-                                    hint: const Text("State",
-                                        style: TextStyle(
-                                            color: Colors.grey, fontSize: 14)),
-                                    dropdownColor: AppColors.btnTextColor,
-                                    iconEnabledColor: AppColors.btnPinkColor,
-                                    value: dropdownValuestate,
-                                    isDense: true,
-                                    onChanged: (newValue) {
-                                      setState(() {
-                                        dropdownValuestate = newValue;
-                                        getCityListAPIClicked();
-                                      });
-                                    },
-                                    items: _stateList.map((model) {
-                                      return DropdownMenuItem(
-                                        value: model.id.toString(),
-                                        child: Text(
-                                          model.name.toString(),
-                                          style: const TextStyle(
-                                              fontSize: 14,
+                                          border: const UnderlineInputBorder(),
+                                          hintStyle: const TextStyle(
                                               color: Colors.black),
                                         ),
-                                      );
-                                    }).toList(),
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            'City ',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.textColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                        child: Container(
-                          margin: EdgeInsets.only(
-                            top: SizeConfig.heightMultiplier * 2,
-                          ),
-                          height: 55,
-                          child: FormField<String>(
-                            builder: (FormFieldState<String> state) {
-                              return InputDecorator(
-                                      decoration: InputDecoration(
-                                        enabledBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey, 
-                                            width:
-                                                0.5, 
-                                          ),
-                                        ),
-                                        focusedBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey,
-                                            width: 0.5,
-                                          ),
-                                        ),
-                                        border: const UnderlineInputBorder(),
-                                        hintStyle: const TextStyle(
-                                            color: Colors.black),
-                                      ),
-                                child: DropdownButtonHideUnderline(
-                                  child: DropdownButton<String>(
-                                    hint: Text(selectedCity,
-                                        style: const TextStyle(
-                                            color: Colors.grey, fontSize: 14)),
-                                    dropdownColor: AppColors.btnTextColor,
-                                    iconEnabledColor: AppColors.btnPinkColor,
-                                    value: dropdownValuecity,
-                                    isDense: true,
-                                    onChanged: (newValue) {
-                                      setState(() {
-                                        print('${newValue!}newValue');
-                                        selectedCity = newValue;
-                                        dropdownValuecity = newValue;
-                                      });
-                                    },
-                                    items: _cityList.map((model) {
-                                      return DropdownMenuItem(
-                                        value: model.name.toString(),
-                                        child: Text(
-                                          model.name.toString(),
+                                  child: DropdownButtonHideUnderline(
+                                    child: DropdownButton<String>(
+                                      hint: Text(selectedCity,
                                           style: const TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.black),
-                                        ),
-                                      );
-                                    }).toList(),
+                                              color: Colors.grey, fontSize: 14)),
+                                      dropdownColor: AppColors.btnTextColor,
+                                      iconEnabledColor: AppColors.btnPinkColor,
+                                      value: dropdownValuecity,
+                                      isDense: true,
+                                      onChanged: (newValue) {
+                                        setState(() {
+                                          print('${newValue!}newValue');
+                                          selectedCity = newValue;
+                                          dropdownValuecity = newValue;
+                                        });
+                                      },
+                                      items: _cityList.map((model) {
+                                        return DropdownMenuItem(
+                                          value: model.name.toString(),
+                                          child: Text(
+                                            model.name.toString(),
+                                            style: const TextStyle(
+                                                fontSize: 14,
+                                                color: Colors.black),
+                                          ),
+                                        );
+                                      }).toList(),
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            'Password ',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.textColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                          Text(
-                            '*',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.btnPinkColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      TextFormField(
-                        textAlign: TextAlign.start,
-                        controller: txt_password,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter password';
-                          }
-                          return null;
-                        },
-                        style: const TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontWeight: FontWeight.w400,
-                        ),
-                        decoration: InputDecoration(
-                          labelStyle: TextStyle(
-                            color: AppColors.textLightGrey,
-                          ),
-                          enabledBorder: UnderlineInputBorder(
-                            borderSide:
-                                BorderSide(color: AppColors.textLightGrey),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide:
-                                BorderSide(color: AppColors.textLightGrey),
-                          ),
-                        ),
-                        keyboardType: TextInputType.visiblePassword,
-                        obscureText: true,
-                        textInputAction: TextInputAction.next,
-                        enableSuggestions: false,
-                        autocorrect: false,
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            'Confirm Password ',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.textColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                          Text(
-                            '*',
-                            textAlign: TextAlign.start,
-                            style: TextStyle(
-                                color: AppColors.btnPinkColor,
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w500),
-                          ),
-                        ],
-                      ),
-                      TextFormField(
-                        textAlign: TextAlign.start,
-                        controller: txt_comfirmPass,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter confirm password';
-                          } else if (txt_password.text !=
-                              txt_comfirmPass.text) {
-                            return 'Both Password should be same';
-                          }
-                          return null;
-                        },
-                        style: const TextStyle(
-                          fontFamily: 'segoe-ui',
-                          fontWeight: FontWeight.w400,
-                        ),
-                        decoration: InputDecoration(
-                          labelStyle: TextStyle(
-                            color: AppColors.textLightGrey,
-                          ),
-                          enabledBorder: UnderlineInputBorder(
-                            borderSide:
-                                BorderSide(color: AppColors.textLightGrey),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide:
-                                BorderSide(color: AppColors.textLightGrey),
-                          ),
-                        ),
-                        keyboardType: TextInputType.visiblePassword,
-                        obscureText: true,
-                        textInputAction: TextInputAction.next,
-                        enableSuggestions: false,
-                        autocorrect: false,
-                      ),
-                      Row(
-                        children: [
-                          Checkbox(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(0),
+                                );
+                              },
                             ),
-                            side: const BorderSide(
-                              color: Colors.grey,
-                              width: 1.5,
-                            ),
-                            activeColor: Colors.grey.shade400,
-                            checkColor: AppColors.check_purpul,
-                            value: value,
-                            // onChanged: (bool? value) {},
-                            onChanged: (bool? value) {
-                              setState(() {
-                                this.value = value!;
-                              });
-                            }
                           ),
-                          RichText(
-                            text: TextSpan(
-                              // Note: Styles for TextSpans must be explicitly defined.
-                              // Child text spans will inherit styles from parent
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Row(
+                          children: [
+                            Text(
+                              'Password ',
+                              textAlign: TextAlign.start,
                               style: TextStyle(
-                                color: AppColors.greyTextColor,
-                                fontSize: 10,
-                                fontFamily: 'segoe-ui',
-                              ),
-                              children: <TextSpan>[
-                                TextSpan(
-                                    text: 'I Agree all the ',
-                                    style: TextStyle(
-                                      color: AppColors.textLightGrey,
-                                      fontFamily: 'segoe-ui',
-                                      fontWeight: FontWeight.w600,
-                                    )),
-                                TextSpan(
-                                    text: 'Terms & Conditions ',
-                                    style: TextStyle(
-                                      color: AppColors.txtTermsCondition,
-                                      fontFamily: 'segoe-ui',
-                                      fontWeight: FontWeight.w400,
-                                    )),
-                                TextSpan(
-                                    text: 'and ',
-                                    style: TextStyle(
-                                      color: AppColors.textLightGrey,
-                                      fontFamily: 'segoe-ui',
-                                      fontWeight: FontWeight.w600,
-                                    )),
-                                TextSpan(
-                                    text: 'Privacy Policy',
-                                    style: TextStyle(
-                                      color: AppColors.txtTermsCondition,
-                                      fontFamily: 'segoe-ui',
-                                      fontWeight: FontWeight.w600,
-                                    )),
-                              ],
+                                  color: AppColors.textColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                            Text(
+                              '*',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: AppColors.btnPinkColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
+                        TextFormField(
+                          textAlign: TextAlign.start,
+                          controller: txt_password,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter password';
+                            }
+                            return null;
+                          },
+                          style: const TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontWeight: FontWeight.w400,
+                          ),
+                          decoration: InputDecoration(
+                            labelStyle: TextStyle(
+                              color: AppColors.textLightGrey,
+                            ),
+                            enabledBorder: UnderlineInputBorder(
+                              borderSide:
+                                  BorderSide(color: AppColors.textLightGrey),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderSide:
+                                  BorderSide(color: AppColors.textLightGrey),
                             ),
                           ),
-                        ],
+                          keyboardType: TextInputType.visiblePassword,
+                          obscureText: true,
+                          textInputAction: TextInputAction.next,
+                          enableSuggestions: false,
+                          autocorrect: false,
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Row(
+                          children: [
+                            Text(
+                              'Confirm Password ',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: AppColors.textColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                            Text(
+                              '*',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(
+                                  color: AppColors.btnPinkColor,
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
+                        TextFormField(
+                          textAlign: TextAlign.start,
+                          controller: txt_comfirmPass,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Please enter confirm password';
+                            } else if (txt_password.text !=
+                                txt_comfirmPass.text) {
+                              return 'Both Password should be same';
+                            }
+                            return null;
+                          },
+                          style: const TextStyle(
+                            fontFamily: 'segoe-ui',
+                            fontWeight: FontWeight.w400,
+                          ),
+                          decoration: InputDecoration(
+                            labelStyle: TextStyle(
+                              color: AppColors.textLightGrey,
+                            ),
+                            enabledBorder: UnderlineInputBorder(
+                              borderSide:
+                                  BorderSide(color: AppColors.textLightGrey),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderSide:
+                                  BorderSide(color: AppColors.textLightGrey),
+                            ),
+                          ),
+                          keyboardType: TextInputType.visiblePassword,
+                          obscureText: true,
+                          textInputAction: TextInputAction.next,
+                          enableSuggestions: false,
+                          autocorrect: false,
+                        ),
+                        Row(
+                          children: [
+                            Checkbox(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(0),
+                              ),
+                              side: const BorderSide(
+                                color: Colors.grey,
+                                width: 1.5,
+                              ),
+                              activeColor: Colors.grey.shade400,
+                              checkColor: AppColors.check_purpul,
+                              value: value,
+                              // onChanged: (bool? value) {},
+                              onChanged: (bool? value) {
+                                setState(() {
+                                  this.value = value!;
+                                });
+                              }
+                            ),
+                            RichText(
+                              text: TextSpan(
+                                // Note: Styles for TextSpans must be explicitly defined.
+                                // Child text spans will inherit styles from parent
+                                style: TextStyle(
+                                  color: AppColors.greyTextColor,
+                                  fontSize: 10,
+                                  fontFamily: 'segoe-ui',
+                                ),
+                                children: <TextSpan>[
+                                  TextSpan(
+                                      text: 'I Agree all the ',
+                                      style: TextStyle(
+                                        color: AppColors.textLightGrey,
+                                        fontFamily: 'segoe-ui',
+                                        fontWeight: FontWeight.w600,
+                                      )),
+                                  TextSpan(
+                                      text: 'Terms & Conditions ',
+                                      style: TextStyle(
+                                        color: AppColors.txtTermsCondition,
+                                        fontFamily: 'segoe-ui',
+                                        fontWeight: FontWeight.w400,
+                                      )),
+                                  TextSpan(
+                                      text: 'and ',
+                                      style: TextStyle(
+                                        color: AppColors.textLightGrey,
+                                        fontFamily: 'segoe-ui',
+                                        fontWeight: FontWeight.w600,
+                                      )),
+                                  TextSpan(
+                                      text: 'Privacy Policy',
+                                      style: TextStyle(
+                                        color: AppColors.txtTermsCondition,
+                                        fontFamily: 'segoe-ui',
+                                        fontWeight: FontWeight.w600,
+                                      )),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ]),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Container(
+                  height: 45,
+                  decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(20.0),
                       ),
-                    ]),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              Container(
-                height: 45,
-                decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(20.0),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.2),
+                          spreadRadius: 4,
+                          blurRadius: 10,
+                          offset: const Offset(0, 2),
+                        )
+                      ]),
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                        backgroundColor: AppColors.btnPinkColor,
+                        padding: const EdgeInsets.symmetric(horizontal: 120),
+                        shape: RoundedRectangleBorder(
+                            side: BorderSide(color: AppColors.btnPinkColor),
+                            borderRadius: BorderRadius.circular(5.0))),
+                    onPressed: () {
+                      if (_formKey.currentState!.validate() &&
+                          EmailValidator.validate(txt_email.text) &&
+                          txt_email.text.isNotEmpty &&
+                          txt_mobile.text.isNotEmpty &&
+                          txt_mobile.text.trim().length == 10) {
+                        FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                            'signupSn_signup_btn_click',
+                            'SignUpScreen',
+                            'Sign up Button Click');
+                        btnSignUpClicked();
+                      } else if (txt_email.text.isEmpty) {
+                        Fluttertoast.showToast(
+                          msg: 'Please enter your email',
+                          gravity: ToastGravity.CENTER,
+                          toastLength: Toast.LENGTH_SHORT,
+                        );
+                      } else if (txt_email.text.isNotEmpty &&
+                          !EmailValidator.validate(txt_email.text)) {
+                        Fluttertoast.showToast(
+                          msg: 'Please enter your vaild email',
+                          gravity: ToastGravity.CENTER,
+                          toastLength: Toast.LENGTH_SHORT,
+                        );
+                      } else if (txt_mobile.text.isEmpty) {
+                        Fluttertoast.showToast(
+                          msg: 'Please enter mobile number',
+                          gravity: ToastGravity.CENTER,
+                          toastLength: Toast.LENGTH_SHORT,
+                        );
+                      } else if (txt_mobile.text.trim().length != 10) {
+                        Fluttertoast.showToast(
+                          msg: 'Please enter your 10 digit mobile number',
+                          gravity: ToastGravity.CENTER,
+                          toastLength: Toast.LENGTH_SHORT,
+                        );
+                      }
+      
+                      // if (_formKey.currentState!.validate()) {
+                      //   FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                      //       'signupSn_signup_btn_click',
+                      //       'SignUpScreen',
+                      //       'Sign up Button Click');
+                      //   btnSignUpClicked();
+                      //   print("successful");
+                      //   // return;
+                      //   // }
+                      // } else {
+                      //   print("UnSuccessfull");
+                      //   return;
+                      // }
+                    },
+                    child: Text(
+                      'SIGN UP',
+                      style: TextStyle(
+                          fontFamily: 'segoe-ui',
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.btnTextColor),
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        spreadRadius: 4,
-                        blurRadius: 10,
-                        offset: const Offset(0, 2),
-                      )
-                    ]),
-                child: TextButton(
-                  style: TextButton.styleFrom(
-                      backgroundColor: AppColors.btnPinkColor,
-                      padding: const EdgeInsets.symmetric(horizontal: 120),
-                      shape: RoundedRectangleBorder(
-                          side: BorderSide(color: AppColors.btnPinkColor),
-                          borderRadius: BorderRadius.circular(5.0))),
-                  onPressed: () {
-                    if (_formKey.currentState!.validate() &&
-                        EmailValidator.validate(txt_email.text) &&
-                        txt_email.text.isNotEmpty &&
-                        txt_mobile.text.isNotEmpty &&
-                        txt_mobile.text.trim().length == 10) {
-                      FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                          'signupSn_signup_btn_click',
-                          'SignUpScreen',
-                          'Sign up Button Click');
-                      btnSignUpClicked();
-                    } else if (txt_email.text.isEmpty) {
-                      Fluttertoast.showToast(
-                        msg: 'Please enter your email',
-                        gravity: ToastGravity.CENTER,
-                        toastLength: Toast.LENGTH_SHORT,
-                      );
-                    } else if (txt_email.text.isNotEmpty &&
-                        !EmailValidator.validate(txt_email.text)) {
-                      Fluttertoast.showToast(
-                        msg: 'Please enter your vaild email',
-                        gravity: ToastGravity.CENTER,
-                        toastLength: Toast.LENGTH_SHORT,
-                      );
-                    } else if (txt_mobile.text.isEmpty) {
-                      Fluttertoast.showToast(
-                        msg: 'Please enter mobile number',
-                        gravity: ToastGravity.CENTER,
-                        toastLength: Toast.LENGTH_SHORT,
-                      );
-                    } else if (txt_mobile.text.trim().length != 10) {
-                      Fluttertoast.showToast(
-                        msg: 'Please enter your 10 digit mobile number',
-                        gravity: ToastGravity.CENTER,
-                        toastLength: Toast.LENGTH_SHORT,
-                      );
-                    }
-
-                    // if (_formKey.currentState!.validate()) {
-                    //   FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                    //       'signupSn_signup_btn_click',
-                    //       'SignUpScreen',
-                    //       'Sign up Button Click');
-                    //   btnSignUpClicked();
-                    //   print("successful");
-                    //   // return;
-                    //   // }
-                    // } else {
-                    //   print("UnSuccessfull");
-                    //   return;
-                    // }
-                  },
-                  child: Text(
-                    'SIGN UP',
-                    style: TextStyle(
-                        fontFamily: 'segoe-ui',
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.btnTextColor),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "Already have an account?",
-                      style: TextStyle(
-                          color: AppColors.greyAccountTextColor,
-                          fontFamily: 'segoe-ui',
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14),
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                            'signupSn_signin_btn_click',
-                            'SignUpScreen',
-                            'Sign in Button Click');
-                        FirebaseAnalyticsGA4()
-                            .setCurrentScreen("LoginScreen", "SignScreen");
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (BuildContext context) => const LoginScreen(),
-                          ),
-                        );
-                      },
-                      child: Text(
-                        "Sign In",
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Already have an account?",
                         style: TextStyle(
-                            color: AppColors.btnPinkColor,
+                            color: AppColors.greyAccountTextColor,
                             fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             fontSize: 14),
                       ),
-                    ),
-                  ],
+                      TextButton(
+                        onPressed: () {
+                          FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                              'signupSn_signin_btn_click',
+                              'SignUpScreen',
+                              'Sign in Button Click');
+                          FirebaseAnalyticsGA4()
+                              .setCurrentScreen("LoginScreen", "SignScreen");
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (BuildContext context) => const LoginScreen(),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          "Sign In",
+                          style: TextStyle(
+                              color: AppColors.btnPinkColor,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(
-                height: 20,
-              )
-            ],
+                const SizedBox(
+                  height: 20,
+                )
+              ],
+            ),
           ),
         ),
       ),

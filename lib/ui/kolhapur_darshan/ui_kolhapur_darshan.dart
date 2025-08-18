@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:carousel_slider/carousel_slider.dart' as cs;
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:kolhapur_tourism/ui/Auth/ui_login_screen.dart';
 import 'package:kolhapur_tourism/ui/Dashboard/dashboard.dart';
@@ -15,14 +14,10 @@ import 'package:kolhapur_tourism/ui/kolhapur_darshan/crd_kolhapur_darshan.dart';
 import 'package:kolhapur_tourism/util/analytics_GA4.dart';
 import 'package:kolhapur_tourism/util/app_util.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:kolhapur_tourism/util/app_util.dart';
 import 'package:kolhapur_tourism/util/app_util_config.dart';
 import 'package:kolhapur_tourism/util/network_util.dart';
 import 'package:kolhapur_tourism/util/size_config.dart';
 import 'package:kolhapur_tourism/util/user_preferences.dart';
-import 'package:permission_handler/permission_handler.dart';
-import '../../util/loader.dart';
-import 'crd_kolhapur_darshan.dart';
 
 class KolhapurDarshan extends StatefulWidget {
   const KolhapurDarshan({Key? key}) : super(key: key);
@@ -57,706 +52,718 @@ class _KolhapurDarshanState extends State<KolhapurDarshan> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      backgroundColor: AppColors.btnTextColor,
-      // appBar: AppBar(
-      //   actions: <Widget>[
-      //     Expanded(
-      //       child: Padding(
-      //           padding: const EdgeInsets.only(left: 6.0),
-      //           child: Center(
-      //             child: Image.asset(
-      //               AppAssetsConstants.KTLogo,
-      //               height: 19,
-      //
-      //               fit: BoxFit.cover,
-      //             ),
-      //           )),
-      //     ),
-      //     Expanded(child: Text('')),
-      //     Padding(
-      //       padding: const EdgeInsets.all(8.0),
-      //       child: Expanded(
-      //         flex: 1,
-      //         child: Row(
-      //           children: [
-      //             // Stack(
-      //             //   children: <Widget>[
-      //             //     Center(
-      //             //       child: Image.asset(
-      //             //         AppAssetsConstants.notification_icon,
-      //             //         width: 35,
-      //             //         height: 40,
-      //             //       ),
-      //             //     ),
-      //             //   ],
-      //             // ),
-      //             InkWell(
-      //               onTap: ()
-      //               {
-      //                 Navigator.push(
-      //                   context,
-      //                   MaterialPageRoute(
-      //                       builder: (context) => EmergencyServices()),
-      //                 );
-      //               },
-      //               child: Container(
-      //                 width: 35.0,
-      //                 height: 35.0,
-      //                 decoration: BoxDecoration(
-      //                     color: AppColors.pink_circle, shape: BoxShape.circle),
-      //                 child: Center(
-      //                   child: Text(
-      //                     'SOS',
-      //                     style: TextStyle(
-      //                         fontSize: 12,
-      //                         fontWeight: FontWeight.w900,
-      //                         color: AppColors.btnTextColor),
-      //                   ),
-      //                 ),
-      //               ),
-      //             ),
-      //             _isLogin
-      //                 ? Padding(
-      //               padding: const EdgeInsets.only(left: 5.0),
-      //               child: Container(
-      //                 width: 35.0,
-      //                 height: 35.0,
-      //                 decoration: BoxDecoration(
-      //                     color: AppColors.blue_circle,
-      //                     shape: BoxShape.circle),
-      //                 child: Center(
-      //                   child: TextButton(
-      //                       onPressed: () {
-      //                         showMenu(
-      //                             context: context,
-      //                             position: RelativeRect.fromLTRB(
-      //                                 100, 90, 0, 40),
-      //                             items: [
-      //                               PopupMenuItem<String>(
-      //                                 value: 'share',
-      //                                 child: Row(
-      //                                   children: [
-      //                                     Image.asset(AppAssetsConstants.profile_dash,
-      //                                       height: 35,
-      //                                       width: 35,
-      //                                       fit: BoxFit.fill,),
-      //                                     SizedBox(
-      //                                       width: 5,
-      //                                     ),
-      //                                     TextButton(
-      //                                       onPressed: () {
-      //                                         Navigator.push(
-      //                                           context,
-      //                                           MaterialPageRoute(
-      //                                             builder: (BuildContext
-      //                                             context) =>
-      //                                                 EditProfile(),
-      //                                           ),
-      //                                         );
-      //                                       },
-      //                                       child: Text(
-      //                                         'Profile Settings',
-      //                                         style: TextStyle(
-      //                                             fontSize: 15,
-      //                                             color: AppColors
-      //                                                 .textColor,
-      //                                             fontFamily:
-      //                                             'segoe-ui',
-      //                                             fontWeight:
-      //                                             FontWeight.w500),
-      //                                       ),
-      //                                     ),
-      //                                   ],
-      //                                 ),
-      //                               ),
-      //                               PopupMenuItem<String>(
-      //                                 child: Row(
-      //                                   children: [
-      //                                     Image.asset(AppAssetsConstants.help_dash,
-      //                                         height: 35,
-      //                                         width: 35),
-      //                                     SizedBox(
-      //                                       width: 5,
-      //                                     ),
-      //                                     TextButton(
-      //                                       child :  Text('Help & Support',
-      //                                         style: TextStyle(
-      //                                             fontSize: 15,
-      //                                             color:
-      //                                             AppColors.textColor,
-      //                                             fontFamily: 'segoe-ui',
-      //                                             fontWeight:
-      //                                             FontWeight.w500),
-      //                                       ), onPressed: () {
-      //                                       Navigator.push(
-      //                                         context,
-      //                                         MaterialPageRoute(
-      //                                             builder: (context) =>
-      //                                                 HelpAndSupport()),
-      //                                       );
-      //                                     },
-      //                                     ),
-      //                                   ],
-      //                                 ),
-      //                               ),
-      //                               PopupMenuItem<String>(
-      //                                 child: Row(
-      //                                   children: [
-      //                                     Image.asset(AppAssetsConstants.logout,
-      //                                         height: 35,
-      //                                         width: 35),
-      //                                     SizedBox(
-      //                                       width: 5,
-      //                                     ),
-      //                                     TextButton(
-      //                                       child :  Text('Logout',
-      //                                         style: TextStyle(
-      //                                             fontSize: 15,
-      //                                             color:
-      //                                             AppColors.textColor,
-      //                                             fontFamily: 'segoe-ui',
-      //                                             fontWeight:
-      //                                             FontWeight.w500),
-      //                                       ), onPressed: () {
-      //                                       showAlert();
-      //                                     },
-      //                                     ),
-      //                                   ],
-      //                                 ),
-      //                               ),
-      //                             ]);
-      //                       },
-      //                       child: _isLogin
-      //                           ? Container(
-      //                         child: Icon(
-      //                             Icons.account_circle_rounded),
-      //                       )
-      //                           : Text(
-      //                         '',
-      //                         style: TextStyle(
-      //                             fontSize: 12,
-      //                             fontWeight: FontWeight.w900,
-      //                             color: AppColors.btnTextColor),
-      //                       )),
-      //                 ),
-      //               ),
-      //             )
-      //                 : Padding(
-      //               padding: const EdgeInsets.only(left: 5.0),
-      //               child: Container(
-      //                 width: 35.0,
-      //                 height: 35.0,
-      //                 decoration: BoxDecoration(
-      //                     color: AppColors.blue_circle,
-      //                     shape: BoxShape.circle),
-      //                 child: Center(
-      //                   child: TextButton(
-      //                       onPressed: () {
-      //                         showMenu(
-      //                             context: context,
-      //                             position: RelativeRect.fromLTRB(
-      //                                 100, 90, 0, 40),
-      //                             items: [
-      //                               PopupMenuItem<String>(
-      //                                 child: Row(
-      //                                   children: [
-      //                                     Image.asset(AppAssetsConstants.help_dash,
-      //                                         height: 35,
-      //                                         width: 35),
-      //                                     SizedBox(
-      //                                       width: 5,
-      //                                     ),
-      //                                     TextButton(
-      //                                       child :  Text('Help & Support',
-      //                                         style: TextStyle(
-      //                                             fontSize: 15,
-      //                                             color:
-      //                                             AppColors.textColor,
-      //                                             fontFamily: 'segoe-ui',
-      //                                             fontWeight:
-      //                                             FontWeight.w500),
-      //                                       ), onPressed: () {
-      //                                       Navigator.push(
-      //                                         context,
-      //                                         MaterialPageRoute(
-      //                                             builder: (context) =>
-      //                                                 HelpAndSupport()),
-      //                                       );
-      //                                     },
-      //                                     ),
-      //                                   ],
-      //                                 ),
-      //                               ),
-      //                               PopupMenuItem<String>(
-      //                                 child: Row(
-      //                                   children: [
-      //                                     Image.asset(AppAssetsConstants.logout,
-      //                                         height: 35,
-      //                                         width: 35),
-      //                                     SizedBox(
-      //                                       width: 5,
-      //                                     ),
-      //                                     TextButton(
-      //                                       child :  Text('Login',
-      //                                         style: TextStyle(
-      //                                             fontSize: 15,
-      //                                             color:
-      //                                             AppColors.textColor,
-      //                                             fontFamily: 'segoe-ui',
-      //                                             fontWeight:
-      //                                             FontWeight.w500),
-      //                                       ), onPressed: () {
-      //                                       Navigator.push(
-      //                                         context,
-      //                                         MaterialPageRoute(
-      //                                             builder: (context) =>
-      //                                                 LoginScreen()),
-      //                                       );
-      //                                     },
-      //                                     ),
-      //                                   ],
-      //                                 ),
-      //                               ),
-      //                             ]);
-      //                       },
-      //                       child: _isLogin
-      //                           ? Container(
-      //                         child: Icon(
-      //                             Icons.account_circle_rounded),
-      //                       )
-      //                           : Container(
-      //                         child: Icon(
-      //                             Icons.account_circle_rounded),
-      //                       )),
-      //                 ),
-      //               ),
-      //             )
-      //           ],
-      //         ),
-      //       ),
-      //     ),
-      //   ],
-      //   bottom: PreferredSize(
-      //       child: Container(
-      //         color: AppColors.btnPinkColor,
-      //         height: 4.0,
-      //       ),
-      //       preferredSize: Size.fromHeight(4.0)),
-      //   backgroundColor: AppColors.appBarColor,
-      // ),
-      appBar: AppBar(
-        automaticallyImplyLeading: false, 
-        actions: <Widget>[
-          Padding(
-              padding: const EdgeInsets.only(left: 15.0),
-              child: Center(
-                child: Image.asset(
-                  AppAssetsConstants.KTLogo,
-                  height: 19,
-                  fit: BoxFit.cover,
-                ),
-              )),
-          const Expanded(child: Text('')),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              children: [
-                // Stack(
-                //   children: <Widget>[
-                //     Center(
-                //       child: Image.asset(
-                //         AppAssetsConstants.notification_icon,
-                //         width: 35,
-                //         height: 40,
-                //       ),
-                //     ),
-                //   ],
-                // ),
-                InkWell(
-                  onTap: () {
-                    FirebaseAnalyticsGA4().setCurrentScreen(
-                        "EmergencyServicesScreen", "KolhapurDarshanScreen");
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const EmergencyServices()),
-                    );
-                  },
-                  child: Container(
-                    width: 35.0,
-                    height: 35.0,
-                    decoration: BoxDecoration(
-                        color: AppColors.pink_circle, shape: BoxShape.circle),
-                    child: Center(
-                      child: Text(
-                        'SOS',
-                        style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.btnTextColor),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        extendBodyBehindAppBar: true,
+        backgroundColor: AppColors.btnTextColor,
+        // appBar: AppBar(
+        //   actions: <Widget>[
+        //     Expanded(
+        //       child: Padding(
+        //           padding: const EdgeInsets.only(left: 6.0),
+        //           child: Center(
+        //             child: Image.asset(
+        //               AppAssetsConstants.KTLogo,
+        //               height: 19,
+        //
+        //               fit: BoxFit.cover,
+        //             ),
+        //           )),
+        //     ),
+        //     Expanded(child: Text('')),
+        //     Padding(
+        //       padding: const EdgeInsets.all(8.0),
+        //       child: Expanded(
+        //         flex: 1,
+        //         child: Row(
+        //           children: [
+        //             // Stack(
+        //             //   children: <Widget>[
+        //             //     Center(
+        //             //       child: Image.asset(
+        //             //         AppAssetsConstants.notification_icon,
+        //             //         width: 35,
+        //             //         height: 40,
+        //             //       ),
+        //             //     ),
+        //             //   ],
+        //             // ),
+        //             InkWell(
+        //               onTap: ()
+        //               {
+        //                 Navigator.push(
+        //                   context,
+        //                   MaterialPageRoute(
+        //                       builder: (context) => EmergencyServices()),
+        //                 );
+        //               },
+        //               child: Container(
+        //                 width: 35.0,
+        //                 height: 35.0,
+        //                 decoration: BoxDecoration(
+        //                     color: AppColors.pink_circle, shape: BoxShape.circle),
+        //                 child: Center(
+        //                   child: Text(
+        //                     'SOS',
+        //                     style: TextStyle(
+        //                         fontSize: 12,
+        //                         fontWeight: FontWeight.w900,
+        //                         color: AppColors.btnTextColor),
+        //                   ),
+        //                 ),
+        //               ),
+        //             ),
+        //             _isLogin
+        //                 ? Padding(
+        //               padding: const EdgeInsets.only(left: 5.0),
+        //               child: Container(
+        //                 width: 35.0,
+        //                 height: 35.0,
+        //                 decoration: BoxDecoration(
+        //                     color: AppColors.blue_circle,
+        //                     shape: BoxShape.circle),
+        //                 child: Center(
+        //                   child: TextButton(
+        //                       onPressed: () {
+        //                         showMenu(
+        //                             context: context,
+        //                             position: RelativeRect.fromLTRB(
+        //                                 100, 90, 0, 40),
+        //                             items: [
+        //                               PopupMenuItem<String>(
+        //                                 value: 'share',
+        //                                 child: Row(
+        //                                   children: [
+        //                                     Image.asset(AppAssetsConstants.profile_dash,
+        //                                       height: 35,
+        //                                       width: 35,
+        //                                       fit: BoxFit.fill,),
+        //                                     SizedBox(
+        //                                       width: 5,
+        //                                     ),
+        //                                     TextButton(
+        //                                       onPressed: () {
+        //                                         Navigator.push(
+        //                                           context,
+        //                                           MaterialPageRoute(
+        //                                             builder: (BuildContext
+        //                                             context) =>
+        //                                                 EditProfile(),
+        //                                           ),
+        //                                         );
+        //                                       },
+        //                                       child: Text(
+        //                                         'Profile Settings',
+        //                                         style: TextStyle(
+        //                                             fontSize: 15,
+        //                                             color: AppColors
+        //                                                 .textColor,
+        //                                             fontFamily:
+        //                                             'segoe-ui',
+        //                                             fontWeight:
+        //                                             FontWeight.w500),
+        //                                       ),
+        //                                     ),
+        //                                   ],
+        //                                 ),
+        //                               ),
+        //                               PopupMenuItem<String>(
+        //                                 child: Row(
+        //                                   children: [
+        //                                     Image.asset(AppAssetsConstants.help_dash,
+        //                                         height: 35,
+        //                                         width: 35),
+        //                                     SizedBox(
+        //                                       width: 5,
+        //                                     ),
+        //                                     TextButton(
+        //                                       child :  Text('Help & Support',
+        //                                         style: TextStyle(
+        //                                             fontSize: 15,
+        //                                             color:
+        //                                             AppColors.textColor,
+        //                                             fontFamily: 'segoe-ui',
+        //                                             fontWeight:
+        //                                             FontWeight.w500),
+        //                                       ), onPressed: () {
+        //                                       Navigator.push(
+        //                                         context,
+        //                                         MaterialPageRoute(
+        //                                             builder: (context) =>
+        //                                                 HelpAndSupport()),
+        //                                       );
+        //                                     },
+        //                                     ),
+        //                                   ],
+        //                                 ),
+        //                               ),
+        //                               PopupMenuItem<String>(
+        //                                 child: Row(
+        //                                   children: [
+        //                                     Image.asset(AppAssetsConstants.logout,
+        //                                         height: 35,
+        //                                         width: 35),
+        //                                     SizedBox(
+        //                                       width: 5,
+        //                                     ),
+        //                                     TextButton(
+        //                                       child :  Text('Logout',
+        //                                         style: TextStyle(
+        //                                             fontSize: 15,
+        //                                             color:
+        //                                             AppColors.textColor,
+        //                                             fontFamily: 'segoe-ui',
+        //                                             fontWeight:
+        //                                             FontWeight.w500),
+        //                                       ), onPressed: () {
+        //                                       showAlert();
+        //                                     },
+        //                                     ),
+        //                                   ],
+        //                                 ),
+        //                               ),
+        //                             ]);
+        //                       },
+        //                       child: _isLogin
+        //                           ? Container(
+        //                         child: Icon(
+        //                             Icons.account_circle_rounded),
+        //                       )
+        //                           : Text(
+        //                         '',
+        //                         style: TextStyle(
+        //                             fontSize: 12,
+        //                             fontWeight: FontWeight.w900,
+        //                             color: AppColors.btnTextColor),
+        //                       )),
+        //                 ),
+        //               ),
+        //             )
+        //                 : Padding(
+        //               padding: const EdgeInsets.only(left: 5.0),
+        //               child: Container(
+        //                 width: 35.0,
+        //                 height: 35.0,
+        //                 decoration: BoxDecoration(
+        //                     color: AppColors.blue_circle,
+        //                     shape: BoxShape.circle),
+        //                 child: Center(
+        //                   child: TextButton(
+        //                       onPressed: () {
+        //                         showMenu(
+        //                             context: context,
+        //                             position: RelativeRect.fromLTRB(
+        //                                 100, 90, 0, 40),
+        //                             items: [
+        //                               PopupMenuItem<String>(
+        //                                 child: Row(
+        //                                   children: [
+        //                                     Image.asset(AppAssetsConstants.help_dash,
+        //                                         height: 35,
+        //                                         width: 35),
+        //                                     SizedBox(
+        //                                       width: 5,
+        //                                     ),
+        //                                     TextButton(
+        //                                       child :  Text('Help & Support',
+        //                                         style: TextStyle(
+        //                                             fontSize: 15,
+        //                                             color:
+        //                                             AppColors.textColor,
+        //                                             fontFamily: 'segoe-ui',
+        //                                             fontWeight:
+        //                                             FontWeight.w500),
+        //                                       ), onPressed: () {
+        //                                       Navigator.push(
+        //                                         context,
+        //                                         MaterialPageRoute(
+        //                                             builder: (context) =>
+        //                                                 HelpAndSupport()),
+        //                                       );
+        //                                     },
+        //                                     ),
+        //                                   ],
+        //                                 ),
+        //                               ),
+        //                               PopupMenuItem<String>(
+        //                                 child: Row(
+        //                                   children: [
+        //                                     Image.asset(AppAssetsConstants.logout,
+        //                                         height: 35,
+        //                                         width: 35),
+        //                                     SizedBox(
+        //                                       width: 5,
+        //                                     ),
+        //                                     TextButton(
+        //                                       child :  Text('Login',
+        //                                         style: TextStyle(
+        //                                             fontSize: 15,
+        //                                             color:
+        //                                             AppColors.textColor,
+        //                                             fontFamily: 'segoe-ui',
+        //                                             fontWeight:
+        //                                             FontWeight.w500),
+        //                                       ), onPressed: () {
+        //                                       Navigator.push(
+        //                                         context,
+        //                                         MaterialPageRoute(
+        //                                             builder: (context) =>
+        //                                                 LoginScreen()),
+        //                                       );
+        //                                     },
+        //                                     ),
+        //                                   ],
+        //                                 ),
+        //                               ),
+        //                             ]);
+        //                       },
+        //                       child: _isLogin
+        //                           ? Container(
+        //                         child: Icon(
+        //                             Icons.account_circle_rounded),
+        //                       )
+        //                           : Container(
+        //                         child: Icon(
+        //                             Icons.account_circle_rounded),
+        //                       )),
+        //                 ),
+        //               ),
+        //             )
+        //           ],
+        //         ),
+        //       ),
+        //     ),
+        //   ],
+        //   bottom: PreferredSize(
+        //       child: Container(
+        //         color: AppColors.btnPinkColor,
+        //         height: 4.0,
+        //       ),
+        //       preferredSize: Size.fromHeight(4.0)),
+        //   backgroundColor: AppColors.appBarColor,
+        // ),
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          actions: <Widget>[
+            Padding(
+                padding: const EdgeInsets.only(left: 15.0),
+                child: Center(
+                  child: Image.asset(
+                    AppAssetsConstants.KTLogo,
+                    height: 19,
+                    fit: BoxFit.cover,
+                  ),
+                )),
+            const Expanded(child: Text('')),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                children: [
+                  // Stack(
+                  //   children: <Widget>[
+                  //     Center(
+                  //       child: Image.asset(
+                  //         AppAssetsConstants.notification_icon,
+                  //         width: 35,
+                  //         height: 40,
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                  InkWell(
+                    onTap: () {
+                      FirebaseAnalyticsGA4().setCurrentScreen(
+                          "EmergencyServicesScreen", "KolhapurDarshanScreen");
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const EmergencyServices()),
+                      );
+                    },
+                    child: Container(
+                      width: 35.0,
+                      height: 35.0,
+                      decoration: BoxDecoration(
+                          color: AppColors.pink_circle, shape: BoxShape.circle),
+                      child: Center(
+                        child: Text(
+                          'SOS',
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w900,
+                              color: AppColors.btnTextColor),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                _isLogin
-                    ? Padding(
-                        padding: const EdgeInsets.only(left: 5.0),
-                        child: Container(
-                          width: 35.0,
-                          height: 35.0,
-                          decoration: BoxDecoration(
-                              color: AppColors.blue_circle,
-                              shape: BoxShape.circle),
-                          child: Center(
-                            child: TextButton(
-                                onPressed: () {
-                                  showMenu(
-                                      context: context,
-                                      position:
-                                          const RelativeRect.fromLTRB(100, 90, 0, 40),
-                                      items: [
-                                        PopupMenuItem<String>(
-                                          value: 'share',
-                                          child: Row(
-                                            children: [
-                                              Image.asset(
-                                                AppAssetsConstants.profile_dash,
-                                                height: 35,
-                                                width: 35,
-                                                fit: BoxFit.fill,
-                                              ),
-                                              const SizedBox(
-                                                width: 5,
-                                              ),
-                                              TextButton(
-                                                onPressed: () {
-                                                  FirebaseAnalyticsGA4()
-                                                      .setCurrentScreen(
-                                                          "EditProfileScreen",
-                                                          "KolhapurDarshanScreen");
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                      builder: (BuildContext
-                                                              context) =>
-                                                          const EditProfile(),
-                                                    ),
-                                                  );
-                                                },
-                                                child: Text(
-                                                  'Profile Setting',
-                                                  style: TextStyle(
-                                                      fontSize: 15,
-                                                      color:
-                                                          AppColors.textColor,
-                                                      fontFamily: 'segoe-ui',
-                                                      fontWeight:
-                                                          FontWeight.w500),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        PopupMenuItem<String>(
-                                          child: Row(
-                                            children: [
-                                              Image.asset(
-                                                  AppAssetsConstants.help_dash,
+                  _isLogin
+                      ? Padding(
+                          padding: const EdgeInsets.only(left: 5.0),
+                          child: Container(
+                            width: 35.0,
+                            height: 35.0,
+                            decoration: BoxDecoration(
+                                color: AppColors.blue_circle,
+                                shape: BoxShape.circle),
+                            child: Center(
+                              child: TextButton(
+                                  onPressed: () {
+                                    showMenu(
+                                        context: context,
+                                        position: const RelativeRect.fromLTRB(
+                                            100, 90, 0, 40),
+                                        items: [
+                                          PopupMenuItem<String>(
+                                            value: 'share',
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                  AppAssetsConstants.profile_dash,
                                                   height: 35,
-                                                  width: 35),
-                                              const SizedBox(
-                                                width: 5,
-                                              ),
-                                              TextButton(
-                                                child: Text(
-                                                  'Help & Support',
-                                                  style: TextStyle(
-                                                      fontSize: 15,
-                                                      color:
-                                                          AppColors.textColor,
-                                                      fontFamily: 'segoe-ui',
-                                                      fontWeight:
-                                                          FontWeight.w500),
+                                                  width: 35,
+                                                  fit: BoxFit.fill,
                                                 ),
-                                                onPressed: () {
-                                                  FirebaseAnalyticsGA4()
-                                                      .setCurrentScreen(
-                                                          "HelpAndSupportScreen",
-                                                          "KolhapurDarshanScreen");
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            const HelpAndSupport()),
-                                                  );
-                                                },
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        PopupMenuItem<String>(
-                                          child: Row(
-                                            children: [
-                                              Image.asset(
-                                                  AppAssetsConstants.logout,
-                                                  height: 35,
-                                                  width: 35),
-                                              const SizedBox(
-                                                width: 5,
-                                              ),
-                                              TextButton(
-                                                child: Text(
-                                                  'Logout',
-                                                  style: TextStyle(
-                                                      fontSize: 15,
-                                                      color:
-                                                          AppColors.textColor,
-                                                      fontFamily: 'segoe-ui',
-                                                      fontWeight:
-                                                          FontWeight.w500),
+                                                const SizedBox(
+                                                  width: 5,
                                                 ),
-                                                onPressed: () {
-                                                  showAlert();
-                                                },
-                                              ),
-                                            ],
+                                                TextButton(
+                                                  onPressed: () {
+                                                    FirebaseAnalyticsGA4()
+                                                        .setCurrentScreen(
+                                                            "EditProfileScreen",
+                                                            "KolhapurDarshanScreen");
+                                                    Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                        builder: (BuildContext
+                                                                context) =>
+                                                            const EditProfile(),
+                                                      ),
+                                                    );
+                                                  },
+                                                  child: Text(
+                                                    'Profile Setting',
+                                                    style: TextStyle(
+                                                        fontSize: 15,
+                                                        color:
+                                                            AppColors.textColor,
+                                                        fontFamily: 'segoe-ui',
+                                                        fontWeight:
+                                                            FontWeight.w500),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                      ]);
-                                },
-                                child: _isLogin
-                                    ? Container(
-                                        child:
-                                            const Icon(Icons.account_circle_rounded),
-                                      )
-                                    : Text(
-                                        '',
-                                        style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w900,
-                                            color: AppColors.btnTextColor),
-                                      )),
+                                          PopupMenuItem<String>(
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                    AppAssetsConstants.help_dash,
+                                                    height: 35,
+                                                    width: 35),
+                                                const SizedBox(
+                                                  width: 5,
+                                                ),
+                                                TextButton(
+                                                  child: Text(
+                                                    'Help & Support',
+                                                    style: TextStyle(
+                                                        fontSize: 15,
+                                                        color:
+                                                            AppColors.textColor,
+                                                        fontFamily: 'segoe-ui',
+                                                        fontWeight:
+                                                            FontWeight.w500),
+                                                  ),
+                                                  onPressed: () {
+                                                    FirebaseAnalyticsGA4()
+                                                        .setCurrentScreen(
+                                                            "HelpAndSupportScreen",
+                                                            "KolhapurDarshanScreen");
+                                                    Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              const HelpAndSupport()),
+                                                    );
+                                                  },
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          PopupMenuItem<String>(
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                    AppAssetsConstants.logout,
+                                                    height: 35,
+                                                    width: 35),
+                                                const SizedBox(
+                                                  width: 5,
+                                                ),
+                                                TextButton(
+                                                  child: Text(
+                                                    'Logout',
+                                                    style: TextStyle(
+                                                        fontSize: 15,
+                                                        color:
+                                                            AppColors.textColor,
+                                                        fontFamily: 'segoe-ui',
+                                                        fontWeight:
+                                                            FontWeight.w500),
+                                                  ),
+                                                  onPressed: () {
+                                                    showAlert();
+                                                  },
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ]);
+                                  },
+                                  child: _isLogin
+                                      ? Container(
+                                          child: const Icon(
+                                              Icons.account_circle_rounded),
+                                        )
+                                      : Text(
+                                          '',
+                                          style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w900,
+                                              color: AppColors.btnTextColor),
+                                        )),
+                            ),
                           ),
-                        ),
-                      )
-                    : Padding(
-                        padding: const EdgeInsets.only(left: 5.0),
-                        child: Container(
-                          width: 35.0,
-                          height: 35.0,
-                          decoration: BoxDecoration(
-                              color: AppColors.blue_circle,
-                              shape: BoxShape.circle),
-                          child: Center(
-                            child: TextButton(
-                                onPressed: () {
-                                  showMenu(
-                                      context: context,
-                                      position:
-                                          const RelativeRect.fromLTRB(100, 90, 0, 40),
-                                      items: [
-                                        PopupMenuItem<String>(
-                                          child: Row(
-                                            children: [
-                                              Image.asset(
-                                                  AppAssetsConstants.help_dash,
-                                                  height: 35,
-                                                  width: 35),
-                                              const SizedBox(
-                                                width: 5,
-                                              ),
-                                              TextButton(
-                                                child: Text(
-                                                  'Help & Support',
-                                                  style: TextStyle(
-                                                      fontSize: 15,
-                                                      color:
-                                                          AppColors.textColor,
-                                                      fontFamily: 'segoe-ui',
-                                                      fontWeight:
-                                                          FontWeight.w500),
+                        )
+                      : Padding(
+                          padding: const EdgeInsets.only(left: 5.0),
+                          child: Container(
+                            width: 35.0,
+                            height: 35.0,
+                            decoration: BoxDecoration(
+                                color: AppColors.blue_circle,
+                                shape: BoxShape.circle),
+                            child: Center(
+                              child: TextButton(
+                                  onPressed: () {
+                                    showMenu(
+                                        context: context,
+                                        position: const RelativeRect.fromLTRB(
+                                            100, 90, 0, 40),
+                                        items: [
+                                          PopupMenuItem<String>(
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                    AppAssetsConstants.help_dash,
+                                                    height: 35,
+                                                    width: 35),
+                                                const SizedBox(
+                                                  width: 5,
                                                 ),
-                                                onPressed: () {
-                                                  FirebaseAnalyticsGA4()
-                                                      .setCurrentScreen(
-                                                          "HelpAndSupportScreen",
-                                                          "KolhapurDarshanScreen");
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            const HelpAndSupport()),
-                                                  );
-                                                },
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        PopupMenuItem<String>(
-                                          child: Row(
-                                            children: [
-                                              Image.asset(
-                                                  AppAssetsConstants.logout,
-                                                  height: 35,
-                                                  width: 35),
-                                              const SizedBox(
-                                                width: 5,
-                                              ),
-                                              TextButton(
-                                                child: Text(
-                                                  'Login',
-                                                  style: TextStyle(
-                                                      fontSize: 15,
-                                                      color:
-                                                          AppColors.textColor,
-                                                      fontFamily: 'segoe-ui',
-                                                      fontWeight:
-                                                          FontWeight.w500),
+                                                TextButton(
+                                                  child: Text(
+                                                    'Help & Support',
+                                                    style: TextStyle(
+                                                        fontSize: 15,
+                                                        color:
+                                                            AppColors.textColor,
+                                                        fontFamily: 'segoe-ui',
+                                                        fontWeight:
+                                                            FontWeight.w500),
+                                                  ),
+                                                  onPressed: () {
+                                                    FirebaseAnalyticsGA4()
+                                                        .setCurrentScreen(
+                                                            "HelpAndSupportScreen",
+                                                            "KolhapurDarshanScreen");
+                                                    Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              const HelpAndSupport()),
+                                                    );
+                                                  },
                                                 ),
-                                                onPressed: () {
-                                                  FirebaseAnalyticsGA4()
-                                                      .setCurrentScreen(
-                                                          "LoginScreen",
-                                                          "KolhapurDarshanScreen");
-                                                  Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            const LoginScreen()),
-                                                  );
-                                                },
-                                              ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                      ]);
-                                },
-                                child: _isLogin
-                                    ? Container(
-                                        child:
-                                            const Icon(Icons.account_circle_rounded),
-                                      )
-                                    : Container(
-                                        child:
-                                            const Icon(Icons.account_circle_rounded),
-                                      )),
+                                          PopupMenuItem<String>(
+                                            child: Row(
+                                              children: [
+                                                Image.asset(
+                                                    AppAssetsConstants.logout,
+                                                    height: 35,
+                                                    width: 35),
+                                                const SizedBox(
+                                                  width: 5,
+                                                ),
+                                                TextButton(
+                                                  child: Text(
+                                                    'Login',
+                                                    style: TextStyle(
+                                                        fontSize: 15,
+                                                        color:
+                                                            AppColors.textColor,
+                                                        fontFamily: 'segoe-ui',
+                                                        fontWeight:
+                                                            FontWeight.w500),
+                                                  ),
+                                                  onPressed: () {
+                                                    FirebaseAnalyticsGA4()
+                                                        .setCurrentScreen(
+                                                            "LoginScreen",
+                                                            "KolhapurDarshanScreen");
+                                                    Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              const LoginScreen()),
+                                                    );
+                                                  },
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ]);
+                                  },
+                                  child: _isLogin
+                                      ? Container(
+                                          child: const Icon(
+                                              Icons.account_circle_rounded),
+                                        )
+                                      : Container(
+                                          child: const Icon(
+                                              Icons.account_circle_rounded),
+                                        )),
+                            ),
                           ),
-                        ),
-                      )
-              ],
-            ),
-          ),
-        ],
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
-            child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.appBarColor,
-      ),
-      body: Stack(
-        children: <Widget>[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
-            child: kolhapurDarshanList.isNotEmpty
-                ? ListView.builder(
-                    itemCount: kolhapurDarshanList.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return CrdKolhapurDarshan(
-                        headintTitle: kolhapurDarshanList[index].text,
-                        knowmore: kolhapurDarshanList[index].knowmore,
-                        image: kolhapurDarshanList[index].path +
-                            '/' +
-                            kolhapurDarshanList[index].logo,
-                        main_img: kolhapurDarshanList[index].path +
-                            '/' +
-                            kolhapurDarshanList[index].photo,
-                      );
-                    },
-                  )
-                : const Center(
-                    child: Text("No Data Available"),
-                  ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: Container(
-            padding: Platform.isAndroid ? const EdgeInsets.only(bottom: 50) :const EdgeInsets.only(bottom: 10),
-        decoration: const BoxDecoration(
-          color: Color(0xFFFFFFFF),
-          borderRadius: BorderRadius.zero,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            InkWell(
-              onTap: (() async {
-                // if (await Permission.location.request().isGranted) {
-                print("inLocation0");
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const DaysPlanNew()),
-                );
-                // } else if (await Permission.location
-                //     .request()
-                //     .isPermanentlyDenied) {
-                //   showToast("Please allow permission");
-                //   await openAppSettings();
-                // } else if (await Permission.location.request().isDenied) {
-                //   showToast("Please allow permission");
-                // }
-              }),
-              child: SizedBox(
-                height: SizeConfig.heightMultiplier * 5,
-                width: SizeConfig.widthMultiplier * 35,
-                child: Image.asset(AppAssetsConstants.bottom_nav_bar),
+                        )
+                ],
               ),
             ),
-            const SizedBox(
-              width: 34.6,
-            ),
-            InkWell(
-              onTap: () {
-                FirebaseAnalyticsGA4().setCurrentScreen(
-                    "DashboardScreen", "KolhapurDarshanScreen");
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (BuildContext context) => const Dashboard(),
-                  ),
-                );
-              },
-              child: SizedBox(
-                height: SizeConfig.heightMultiplier * 5,
-                width: SizeConfig.widthMultiplier * 7,
-                child: Image.asset(AppAssetsConstants.home_icon),
-              ),
-            ),
-            const SizedBox(
-              width: 32,
-            ),
-            InkWell(
-              onTap: () {
-                FirebaseAnalyticsGA4().setCurrentScreen(
-                    "KolhapurDarshanScreen", "KolhapurDarshanScreen");
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (BuildContext context) => const KolhapurDarshan(),
-                  ),
-                );
-              },
-              child: SizedBox(
-                height: SizeConfig.heightMultiplier * 5,
-                width: SizeConfig.widthMultiplier * 35,
-                child: Image.asset(AppAssetsConstants.KTLogo),
-              ),
-            )
           ],
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.appBarColor,
+        ),
+        body: Stack(
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
+              child: kolhapurDarshanList.isNotEmpty
+                  ? ListView.builder(
+                      itemCount: kolhapurDarshanList.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return CrdKolhapurDarshan(
+                          headintTitle: kolhapurDarshanList[index].text,
+                          knowmore: kolhapurDarshanList[index].knowmore,
+                          image: kolhapurDarshanList[index].path +
+                              '/' +
+                              kolhapurDarshanList[index].logo,
+                          main_img: kolhapurDarshanList[index].path +
+                              '/' +
+                              kolhapurDarshanList[index].photo,
+                        );
+                      },
+                    )
+                  : const Center(
+                      child: Text("No Data Available"),
+                    ),
+            ),
+          ],
+        ),
+        bottomNavigationBar: Container(
+          padding: Platform.isAndroid
+              ? EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom > 0
+                      ? MediaQuery.of(context).viewInsets.bottom
+                      : MediaQuery.of(context).padding.bottom > 0
+                          ? MediaQuery.of(context).padding.bottom
+                          : 10,
+                )
+              : const EdgeInsets.only(bottom: 5),
+          decoration: const BoxDecoration(
+            color: Color(0xFFFFFFFF),
+            borderRadius: BorderRadius.zero,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              InkWell(
+                onTap: (() async {
+                  // if (await Permission.location.request().isGranted) {
+                  print("inLocation0");
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const DaysPlanNew()),
+                  );
+                  // } else if (await Permission.location
+                  //     .request()
+                  //     .isPermanentlyDenied) {
+                  //   showToast("Please allow permission");
+                  //   await openAppSettings();
+                  // } else if (await Permission.location.request().isDenied) {
+                  //   showToast("Please allow permission");
+                  // }
+                }),
+                child: SizedBox(
+                  height: SizeConfig.heightMultiplier * 5,
+                  width: SizeConfig.widthMultiplier * 35,
+                  child: Image.asset(AppAssetsConstants.bottom_nav_bar),
+                ),
+              ),
+              const SizedBox(
+                width: 34.6,
+              ),
+              InkWell(
+                onTap: () {
+                  FirebaseAnalyticsGA4().setCurrentScreen(
+                      "DashboardScreen", "KolhapurDarshanScreen");
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (BuildContext context) => const Dashboard(),
+                    ),
+                  );
+                },
+                child: SizedBox(
+                  height: SizeConfig.heightMultiplier * 5,
+                  width: SizeConfig.widthMultiplier * 7,
+                  child: Image.asset(AppAssetsConstants.home_icon),
+                ),
+              ),
+              const SizedBox(
+                width: 32,
+              ),
+              InkWell(
+                onTap: () {
+                  FirebaseAnalyticsGA4().setCurrentScreen(
+                      "KolhapurDarshanScreen", "KolhapurDarshanScreen");
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (BuildContext context) => const KolhapurDarshan(),
+                    ),
+                  );
+                },
+                child: SizedBox(
+                  height: SizeConfig.heightMultiplier * 5,
+                  width: SizeConfig.widthMultiplier * 35,
+                  child: Image.asset(AppAssetsConstants.KTLogo),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -824,8 +831,10 @@ class _KolhapurDarshanState extends State<KolhapurDarshan> {
                     //   Navigator.pushNamedAndRemoveUntil(context, "/login", (Route<dynamic> route) => false);
                     FirebaseAnalyticsGA4().setCurrentScreen(
                         "HomeScreen", "KolhapurDarshanScreen");
-                    Navigator.pushReplacement(context,
-                        MaterialPageRoute(builder: (context) => const HomeScreen()));
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const HomeScreen()));
                   },
                   child: Text(
                     "YES, LOGOUT",
@@ -873,9 +882,7 @@ class _KolhapurDarshanState extends State<KolhapurDarshan> {
 
   Future getKolhapurDarshanList() async {
     bool isOnline = await hasInternetConnection();
- if (isOnline) {
-    
-        
+    if (isOnline) {
       try {
         print(' API Url:----> "');
         showLoader(context);

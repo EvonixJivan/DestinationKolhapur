@@ -55,62 +55,66 @@ class _ByAirWebViewState extends State<ByAirWebView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          backgroundColor: AppColors.btnTextColor,
-          title: Text(
-            'By Air',
-            style: TextStyle(
-                color: AppColors.textColor, fontWeight: FontWeight.w600),
-          ),
-          centerTitle: true,
-          leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back_ios,
-              color: AppColors.textColor,
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: AppColors.btnTextColor,
+            title: Text(
+              'By Air',
+              style: TextStyle(
+                  color: AppColors.textColor, fontWeight: FontWeight.w600),
             ),
-            onPressed: () {
-              Navigator.pop(context);
-            },
+            centerTitle: true,
+            leading: IconButton(
+              icon: Icon(
+                Icons.arrow_back_ios,
+                color: AppColors.textColor,
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+            bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(4.0),
+                child: Container(
+                  color: AppColors.btnPinkColor,
+                  height: 4.0,
+                )),
           ),
-          bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(4.0),
-              child: Container(
-                color: AppColors.btnPinkColor,
-                height: 4.0,
-              )),
-        ),
-        body:
-            //  WebView(
-            //   initialUrl: 'https://www.flightradar24.com/data/airports/klh',
-            //   javascriptMode: JavascriptMode.unrestricted,
-            //   onWebViewCreated: (WebViewController webViewController) {
-            //     _controller.complete(webViewController);
-            //   },
-            //   onProgress: (int progress) {
-            //     print('WebView is loading (progress : $progress%)');
-            //   },
-            //   javascriptChannels: <JavascriptChannel>{
-            //     _toasterJavascriptChannel(context),
-            //   },
-            //   navigationDelegate: (NavigationRequest request) {
-            //     if (request.url.startsWith(languageTranlator)) {
-            //       print('blocking navigation to $request}');
-            //       return NavigationDecision.prevent;
-            //     }
-            //     print('allowing navigation to $request');
-            //     return NavigationDecision.navigate;
-            //   },
-            //   onPageStarted: (String url) {
-            //     print('Page started loading: $url');
-            //   },
-            //   onPageFinished: (String url) {
-            //     print('Page finished loading: $url');
-            //   },
-            //   gestureNavigationEnabled: true,
-            //   backgroundColor: const Color(0x00000000),
-            // ),
-            WebViewWidget(controller: controller));
+          body:
+              //  WebView(
+              //   initialUrl: 'https://www.flightradar24.com/data/airports/klh',
+              //   javascriptMode: JavascriptMode.unrestricted,
+              //   onWebViewCreated: (WebViewController webViewController) {
+              //     _controller.complete(webViewController);
+              //   },
+              //   onProgress: (int progress) {
+              //     print('WebView is loading (progress : $progress%)');
+              //   },
+              //   javascriptChannels: <JavascriptChannel>{
+              //     _toasterJavascriptChannel(context),
+              //   },
+              //   navigationDelegate: (NavigationRequest request) {
+              //     if (request.url.startsWith(languageTranlator)) {
+              //       print('blocking navigation to $request}');
+              //       return NavigationDecision.prevent;
+              //     }
+              //     print('allowing navigation to $request');
+              //     return NavigationDecision.navigate;
+              //   },
+              //   onPageStarted: (String url) {
+              //     print('Page started loading: $url');
+              //   },
+              //   onPageFinished: (String url) {
+              //     print('Page finished loading: $url');
+              //   },
+              //   gestureNavigationEnabled: true,
+              //   backgroundColor: const Color(0x00000000),
+              // ),
+              WebViewWidget(controller: controller)),
+    );
   }
 
   // JavascriptChannel _toasterJavascriptChannel(BuildContext context) {

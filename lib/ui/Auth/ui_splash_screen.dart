@@ -68,70 +68,74 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(0, 60, 0, 0),
-            child: Image.asset(
-              AppAssetsConstants.KTLogo,
-              width: SizeConfig.widthMultiplier * 48,
-              height: (SizeConfig.heightMultiplier * 7),
-            ),
-          ),
-          Center(
-            child: Image.asset(
-              AppAssetsConstants.Logo,
-              width: SizeConfig.widthMultiplier * 80,
-              height: SizeConfig.heightMultiplier * 55,
-              // width: double.infinity,
-            ),
-          ),
-          Text(
-            "Welcome to soulful Kolhapur",
-            style: TextStyle(
-                color: AppColors.textColor,
-                fontFamily: 'seguisb',
-                fontSize: 17),
-          ),
-          const SizedBox(
-            height: 40,
-          ),
-          Container(
-            width: 350,
-            height: 40,
-            decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(25.0),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
-                    spreadRadius: 4,
-                    blurRadius: 10,
-                    offset: const Offset(0, 2),
-                  )
-                ]),
-            child: TextButton(
-              style: TextButton.styleFrom(
-                  backgroundColor: AppColors.btnPinkColor,
-                  shape: RoundedRectangleBorder(
-                      side: BorderSide(color: AppColors.btnPinkColor),
-                      borderRadius: BorderRadius.circular(5.0))),
-              onPressed: () {
-                // checkLogin();
-                apiCallForAppInfo();
-              },
-              child: Text(
-                'GET STARTED',
-                style: TextStyle(
-                    fontFamily: 'seguisb',
-                    fontSize: 14,
-                    color: AppColors.btnTextColor),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 60, 0, 0),
+              child: Image.asset(
+                AppAssetsConstants.KTLogo,
+                width: SizeConfig.widthMultiplier * 48,
+                height: (SizeConfig.heightMultiplier * 7),
               ),
             ),
-          )
-        ],
+            Center(
+              child: Image.asset(
+                AppAssetsConstants.Logo,
+                width: SizeConfig.widthMultiplier * 80,
+                height: SizeConfig.heightMultiplier * 55,
+                // width: double.infinity,
+              ),
+            ),
+            Text(
+              "Welcome to soulful Kolhapur",
+              style: TextStyle(
+                  color: AppColors.textColor,
+                  fontFamily: 'seguisb',
+                  fontSize: 17),
+            ),
+            const SizedBox(
+              height: 40,
+            ),
+            Container(
+              width: 350,
+              height: 40,
+              decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(25.0),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.2),
+                      spreadRadius: 4,
+                      blurRadius: 10,
+                      offset: const Offset(0, 2),
+                    )
+                  ]),
+              child: TextButton(
+                style: TextButton.styleFrom(
+                    backgroundColor: AppColors.btnPinkColor,
+                    shape: RoundedRectangleBorder(
+                        side: BorderSide(color: AppColors.btnPinkColor),
+                        borderRadius: BorderRadius.circular(5.0))),
+                onPressed: () {
+                  // checkLogin();
+                  apiCallForAppInfo();
+                },
+                child: Text(
+                  'GET STARTED',
+                  style: TextStyle(
+                      fontFamily: 'seguisb',
+                      fontSize: 14,
+                      color: AppColors.btnTextColor),
+                ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

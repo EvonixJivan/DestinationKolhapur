@@ -12,18 +12,22 @@ class PDFShowScreen extends StatefulWidget {
 class _PDFScreenState extends State<PDFShowScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppColors.btnPinkColor,
-        title: const Text(
-          "Document",
-          // style: TextStyle(color: Colors.black),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: AppColors.btnPinkColor,
+          title: const Text(
+            "Document",
+            // style: TextStyle(color: Colors.black),
+          ),
         ),
-      ),
-      body: Container(
-        margin: const EdgeInsets.only(top: 100, left: 10, right: 10),
-        child: SfPdfViewer.asset(
-          'assets/pdf/Padbhramanti Marg L.Scape.pdf',
+        body: Container(
+          margin: const EdgeInsets.only(top: 100, left: 10, right: 10),
+          child: SfPdfViewer.asset(
+            'assets/pdf/Padbhramanti Marg L.Scape.pdf',
+          ),
         ),
       ),
     );

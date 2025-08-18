@@ -55,49 +55,53 @@ class _CustomizeTrailWebViewIOSState extends State<CustomizeTrailWebViewIOS> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          backgroundColor: AppColors.btnTextColor,
-          title: Text(
-            'Location Trail',
-            style: TextStyle(
-                color: AppColors.textColor, fontWeight: FontWeight.w600),
-          ),
-          centerTitle: true,
-          leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back_ios,
-              color: AppColors.textColor,
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: AppColors.btnTextColor,
+            title: Text(
+              'Location Trail',
+              style: TextStyle(
+                  color: AppColors.textColor, fontWeight: FontWeight.w600),
             ),
-            onPressed: () {
-              Navigator.pop(context);
-            },
+            centerTitle: true,
+            leading: IconButton(
+              icon: Icon(
+                Icons.arrow_back_ios,
+                color: AppColors.textColor,
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+            bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(4.0),
+                child: Container(
+                  color: AppColors.btnPinkColor,
+                  height: 4.0,
+                )),
           ),
-          bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(4.0),
-              child: Container(
-                color: AppColors.btnPinkColor,
-                height: 4.0,
-              )),
-        ),
-        body:
-            //  WebView(
-            //   initialUrl: Uri.encodeFull(widget.url),
-            //   javascriptMode: JavascriptMode.unrestricted,
-
-            //   // initialUrl: Uri.encodeFull(
-            //   //   "https://democheck.in/kolhapur_tourism/map-route.php?lat=18.6001745&long=73.7632472&station=[{lat:15.817230289896386,lng:74.04505035429091},{lat:15.90255,lng:74.38436},{lat:16.6474491157622,lng:74.38288433501447}]"),
-            //   onPageFinished: (value) {
-            //     setState(() {
-            //       print("====your page is load");
-            //       print(widget.url);
-            //       print("====your page is load");
-            //     });
-            //   },
-            //   onWebResourceError: (WebResourceError error) {
-            //     print("WebresourceError occured! $error");
-            //   },
-            // ));
-            WebViewWidget(controller: controller));
+          body:
+              //  WebView(
+              //   initialUrl: Uri.encodeFull(widget.url),
+              //   javascriptMode: JavascriptMode.unrestricted,
+      
+              //   // initialUrl: Uri.encodeFull(
+              //   //   "https://democheck.in/kolhapur_tourism/map-route.php?lat=18.6001745&long=73.7632472&station=[{lat:15.817230289896386,lng:74.04505035429091},{lat:15.90255,lng:74.38436},{lat:16.6474491157622,lng:74.38288433501447}]"),
+              //   onPageFinished: (value) {
+              //     setState(() {
+              //       print("====your page is load");
+              //       print(widget.url);
+              //       print("====your page is load");
+              //     });
+              //   },
+              //   onWebResourceError: (WebResourceError error) {
+              //     print("WebresourceError occured! $error");
+              //   },
+              // ));
+              WebViewWidget(controller: controller)),
+    );
   }
 }

@@ -257,22 +257,26 @@ class CreatePdfStatefulWidget extends StatefulWidget {
 class _CreatePdfState extends State<CreatePdfStatefulWidget> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Create PDF document'),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            TextButton(
-              style: TextButton.styleFrom(
-                foregroundColor: Colors.white, backgroundColor: Colors.lightBlue, disabledForegroundColor: Colors.grey.withOpacity(0.38),
-              ),
-              onPressed: generateInvoice,
-              child: const Text('Generate PDF'),
-            )
-          ],
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Create PDF document'),
+        ),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.white, backgroundColor: Colors.lightBlue, disabledForegroundColor: Colors.grey.withOpacity(0.38),
+                ),
+                onPressed: generateInvoice,
+                child: const Text('Generate PDF'),
+              )
+            ],
+          ),
         ),
       ),
     );

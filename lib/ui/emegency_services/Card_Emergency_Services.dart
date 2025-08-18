@@ -49,7 +49,7 @@ class _CardEmergencyServicesState extends State<CardEmergencyServices> {
                   child: Text(widget.title,
                       style: const TextStyle(
                           fontFamily: 'segeo-ui',
-                          fontSize: 16,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600)),
                 ),
               ),

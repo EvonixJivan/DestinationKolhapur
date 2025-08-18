@@ -10,7 +10,8 @@ const base_url = 'http://kolhapur.democheck.in/api/';
 const base_url_main = 'http://kolhapur.democheck.in/';
 
 // const googleAPKKEY = 'AIzaSyAXy04gfP5gPPfuUcFFBw5ezu-bkqQjmPo';
-const googleAPKKEY = 'AIzaSyDStG2HwNQLk6z1YKWxGyAHSevWLkWD7o8';
+// const googleAPKKEY = 'AIzaSyDStG2HwNQLk6z1YKWxGyAHSevWLkWD7o8';
+const googleAPKKEY = 'AIzaSyDZczRSGh3NE3U9rXJF9BFfq0oert3KKcY';
 
 // const ByTrainurl_base_Path =
 //     'http://kolhapur.democheck.in/Kolhapur%20Railway%20Time.pdf';

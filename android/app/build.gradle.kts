@@ -26,8 +26,8 @@ android {
         applicationId = "com.destinationKolhapur"
         minSdk = 22  //flutter.minSdkVersion
         targetSdk = 35 //flutter.targetSdkVersion 
-        versionCode = 7 //flutter.versionCode
-        versionName = "1.0.3" //flutter.versionName
+        versionCode = 9 //flutter.versionCode
+        versionName = "1.0.4" //flutter.versionName
         multiDexEnabled = true
     }
 

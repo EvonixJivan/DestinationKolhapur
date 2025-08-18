@@ -53,41 +53,45 @@ class _StayAtKolhapurMailWebViewIOSState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          backgroundColor: AppColors.btnTextColor,
-          title: Text(
-            'Hotels',
-            style: TextStyle(
-                color: AppColors.textColor, fontWeight: FontWeight.w600),
-          ),
-          centerTitle: true,
-          leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back_ios,
-              color: AppColors.textColor,
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: AppColors.btnTextColor,
+            title: Text(
+              'Hotels',
+              style: TextStyle(
+                  color: AppColors.textColor, fontWeight: FontWeight.w600),
             ),
-            onPressed: () {
-              Navigator.pop(context);
-            },
+            centerTitle: true,
+            leading: IconButton(
+              icon: Icon(
+                Icons.arrow_back_ios,
+                color: AppColors.textColor,
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+            bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(4.0),
+                child: Container(
+                  color: AppColors.btnPinkColor,
+                  height: 4.0,
+                )),
           ),
-          bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(4.0),
-              child: Container(
-                color: AppColors.btnPinkColor,
-                height: 4.0,
-              )),
-        ),
-        body:
-            // WebView(
-            //   initialUrl:
-            //       widget.url, //'https://www.flightradar24.com/data/airports/klh',
-            //   onPageFinished: (value) {
-            //     setState(() {
-            //       print("====your page is load");
-            //     });
-            //   },
-            // ));
-            WebViewWidget(controller: controller));
+          body:
+              // WebView(
+              //   initialUrl:
+              //       widget.url, //'https://www.flightradar24.com/data/airports/klh',
+              //   onPageFinished: (value) {
+              //     setState(() {
+              //       print("====your page is load");
+              //     });
+              //   },
+              // ));
+              WebViewWidget(controller: controller)),
+    );
   }
 }

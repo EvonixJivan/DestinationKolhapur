@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -93,471 +92,361 @@ class _EditProfileState extends State<EditProfile> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: scaffoldKey,
-      extendBodyBehindAppBar: true,
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const SizedBox(
-              height: 30,
-            ),
-            Row(
-              children: [
-                IconButton(
-                  icon: Icon(FontAwesomeIcons.chevronLeft,
-                      color: AppColors.hometextColor, size: 18),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(50, 0, 0, 0),
-                  child: Center(
-                    child: Image.asset(
-                      AppAssetsConstants.KTLogo,
-                      width: SizeConfig.widthMultiplier * 48,
-                      height: (SizeConfig.heightMultiplier * 7),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        key: scaffoldKey,
+        extendBodyBehindAppBar: true,
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              const SizedBox(
+                height: 30,
+              ),
+              Row(
+                children: [
+                  IconButton(
+                    icon: Icon(FontAwesomeIcons.chevronLeft,
+                        color: AppColors.hometextColor, size: 18),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(50, 0, 0, 0),
+                    child: Center(
+                      child: Image.asset(
+                        AppAssetsConstants.KTLogo,
+                        width: SizeConfig.widthMultiplier * 48,
+                        height: (SizeConfig.heightMultiplier * 7),
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-            Divider(
-              thickness: 5,
-              color: AppColors.btnPinkColor,
-            ),
-            Form(
-              key: _formKey,
-              child: SingleChildScrollView(
-                child: Container(
-                  padding: EdgeInsets.only(
-                    left: 16,
-                    top: SizeConfig.heightMultiplier * 0,
-                    right: 16,
-                  ),
-                  child: GestureDetector(
-                    onTap: () {
-                      FocusScope.of(context).unfocus();
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-                      child: Column(
-                        children: [
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Text(
-                            'Profile Setting',
-                            style: TextStyle(
-                              color: AppColors.profileSettingText,
-                              fontSize: 22,
-                              fontFamily: 'OpenSans',
-                              fontWeight: FontWeight.w600,
+                ],
+              ),
+              Divider(
+                thickness: 5,
+                color: AppColors.btnPinkColor,
+              ),
+              Form(
+                key: _formKey,
+                child: SingleChildScrollView(
+                  child: Container(
+                    padding: EdgeInsets.only(
+                      left: 16,
+                      top: SizeConfig.heightMultiplier * 0,
+                      right: 16,
+                    ),
+                    child: GestureDetector(
+                      onTap: () {
+                        FocusScope.of(context).unfocus();
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+                        child: Column(
+                          children: [
+                            const SizedBox(
+                              height: 10,
                             ),
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Center(
-                            child: Stack(
-                              children: [
-                                Container(
-                                    width: 150,
-                                    height: 150,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                          width: 1,
-                                          color: AppColors.btnPinkColor),
-                                      boxShadow: [
-                                        BoxShadow(
-                                            spreadRadius: 2,
-                                            blurRadius: 10,
-                                            color:
-                                                Colors.black.withOpacity(0.1),
-                                            offset: const Offset(0, 10))
-                                      ],
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: selectedImage != null
-                                        ? CircleAvatar(
-                                            radius: 75,
-                                            backgroundImage: FileImage(
-                                                File(selectedImage.path)),
-                                          )
-                                        : _userModel.data.profile_pic != null ||
-                                                _userModel
-                                                    .data.profile_pic.isNotEmpty
-                                            ? CachedNetworkImage(
-                                                imageUrl:
-                                                    _userModel.data.profile_pic,
-                                                imageBuilder:
-                                                    (context, imageProvider) =>
-                                                        Stack(
-                                                  children: [
-                                                    CircleAvatar(
-                                                      radius: 75,
-                                                      backgroundImage:
-                                                          imageProvider,
-                                                    )
-                                                  ],
-                                                ),
-                                                placeholder: (context, url) =>
-                                                    const CircleAvatar(
-                                                        backgroundColor:
-                                                            Colors.white,
-                                                        radius: 75,
-                                                        child: Center(
-                                                            child:
-                                                                CircularProgressIndicator())),
-                                                errorWidget: (context, url,
-                                                        error) =>
-                                                    CircleAvatar(
-                                                        backgroundColor:
-                                                            Colors.white,
-                                                        radius: 75,
-                                                        child: Image.asset(
-                                                            AppAssetsConstants
-                                                                .profileImg)),
-                                              )
-                                            : Image.asset(
-                                                AppAssetsConstants.profileImg)),
-                                Positioned(
-                                    bottom: 0,
-                                    right: 0,
-                                    child: Container(
-                                      height: 50,
-                                      width: 50,
+                            Text(
+                              'Profile Setting',
+                              style: TextStyle(
+                                color: AppColors.profileSettingText,
+                                fontSize: 22,
+                                fontFamily: 'OpenSans',
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            Center(
+                              child: Stack(
+                                children: [
+                                  Container(
+                                      width: 150,
+                                      height: 150,
                                       decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
                                         border: Border.all(
-                                          width: 1,
-                                          color: Colors.transparent,
-                                        ),
-                                        color: Colors.white,
+                                            width: 1,
+                                            color: AppColors.btnPinkColor),
+                                        boxShadow: [
+                                          BoxShadow(
+                                              spreadRadius: 2,
+                                              blurRadius: 10,
+                                              color:
+                                                  Colors.black.withOpacity(0.1),
+                                              offset: const Offset(0, 10))
+                                        ],
+                                        shape: BoxShape.circle,
                                       ),
-                                      child: IconButton(
-                                        icon: Icon(
-                                          Icons.camera_alt,
-                                          color: AppColors.btnPinkColor,
-                                          size: 30,
+                                      child: selectedImage != null
+                                          ? CircleAvatar(
+                                              radius: 75,
+                                              backgroundImage: FileImage(
+                                                  File(selectedImage.path)),
+                                            )
+                                          : _userModel.data.profile_pic != null ||
+                                                  _userModel
+                                                      .data.profile_pic.isNotEmpty
+                                              ? CachedNetworkImage(
+                                                  imageUrl:
+                                                      _userModel.data.profile_pic,
+                                                  imageBuilder:
+                                                      (context, imageProvider) =>
+                                                          Stack(
+                                                    children: [
+                                                      CircleAvatar(
+                                                        radius: 75,
+                                                        backgroundImage:
+                                                            imageProvider,
+                                                      )
+                                                    ],
+                                                  ),
+                                                  placeholder: (context, url) =>
+                                                      const CircleAvatar(
+                                                          backgroundColor:
+                                                              Colors.white,
+                                                          radius: 75,
+                                                          child: Center(
+                                                              child:
+                                                                  CircularProgressIndicator())),
+                                                  errorWidget: (context, url,
+                                                          error) =>
+                                                      CircleAvatar(
+                                                          backgroundColor:
+                                                              Colors.white,
+                                                          radius: 75,
+                                                          child: Image.asset(
+                                                              AppAssetsConstants
+                                                                  .profileImg)),
+                                                )
+                                              : Image.asset(
+                                                  AppAssetsConstants.profileImg)),
+                                  Positioned(
+                                      bottom: 0,
+                                      right: 0,
+                                      child: Container(
+                                        height: 50,
+                                        width: 50,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            width: 1,
+                                            color: Colors.transparent,
+                                          ),
+                                          color: Colors.white,
                                         ),
-                                        onPressed: () {
-                                          _showCupertinoModalSheet();
-                                          setState(() {});
-                                          //   showModalBottomSheet<void>(
-                                          //       backgroundColor:
-                                          //           Colors.transparent,
-                                          //       context: context,
-                                          //       builder:
-                                          //           (BuildContext context) {
-                                          //         //   return StatefulBuilder(builder:
-                                          //         //       (BuildContext context,
-                                          //         //           StateSetter setState) {
-                                          //         return Container(
-                                          //           height: 180,
-                                          //           decoration: const BoxDecoration(
-                                          //             color: Colors.white,
-                                          //             borderRadius:
-                                          //                  BorderRadius.only(
-                                          //               topLeft: Radius
-                                          //                   .circular(30.0),
-                                          //               topRight: Radius
-                                          //                   .circular(30.0),
-                                          //             ),
-                                          //           ),
-                                          //           margin: const EdgeInsets.fromLTRB(
-                                          //               0, 0, 0, 0),
-                                          //           // color: Colors.white,
-                                          //           child: Column(
-                                          //             crossAxisAlignment:
-                                          //                 CrossAxisAlignment
-                                          //                     .center,
-                                          //             //mainAxisSize: MainAxisSize.min,
-                                          //             children: <Widget>[
-                                          //               Row(
-                                          //                 children: [
-                                          //                 const  Expanded(
-                                          //                     child: Text(''),
-                                          //                   ),
-                                          //                   IconButton(
-                                          //                       icon: Icon(
-                                          //                           Icons
-                                          //                               .cancel,
-                                          //                           color: AppColors
-                                          //                               .btnPinkColor),
-                                          //                       onPressed: () =>
-                                          //                           Navigator.pop(
-                                          //                               context)),
-                                          //                 ],
-                                          //               ),
-                                          //              const SizedBox(
-                                          //                 height: 20,
-                                          //               ),
-                                          //               Row(
-                                          //                 children: [
-                                          //                  const SizedBox(
-                                          //                     width: 15,
-                                          //                   ),
-                                          //                   Container(
-                                          //                       height: 70,
-                                          //                       width: 70,
-                                          //                       decoration:
-                                          //                           BoxDecoration(
-                                          //                               shape: BoxShape
-                                          //                                   .circle,
-                                          //                               border: Border
-                                          //                                   .all(
-                                          //                                 width:
-                                          //                                     1,
-                                          //                                 color:
-                                          //                                     Theme.of(context).scaffoldBackgroundColor,
-                                          //                               ),
-                                          //                               color: AppColors
-                                          //                                   .btnPinkColor),
-                                          //                       child:
-                                          //                           IconButton(
-                                          //                               icon:
-                                          //                                   const Icon(
-                                          //                                 FontAwesomeIcons
-                                          //                                     .camera,
-                                          //                                 color:
-                                          //                                     Colors.white,
-                                          //                                 size:
-                                          //                                     30,
-                                          //                               ),
-                                          //                               onPressed:
-                                          //                                   () async {
-                                          //                                 // try {
-                                          //                                 //   //_imageFile =
-                                          //                                 //   XFile? file = await ImagePicker().pickImage(
-                                          //                                 //       source: ImageSource
-                                          //                                 //           .camera,
-                                          //                                 //       maxHeight:
-                                          //                                 //       200,
-                                          //                                 //       maxWidth:
-                                          //                                 //       200,
-                                          //                                 //       imageQuality:
-                                          //                                 //       70);
-                                          //                                 //   setState(
-                                          //                                 //           () {
-                                          //                                 //         _imageFile =
-                                          //                                 //             File(file!.path);
-                                          //                                 //       });
-                                          //                                 // } catch (e) {
-                                          //                                 //   _pickImageError =
-                                          //                                 //       e;
-                                          //                                 //   //showBottomToast("Image picker error: $_pickImageError");
-                                          //                                 // }
-                                          //                               })),
-                                          //                   SizedBox(
-                                          //                     width: 15,
-                                          //                   ),
-                                          //                   Container(
-                                          //                       height: 70,
-                                          //                       width: 70,
-                                          //                       decoration:
-                                          //                           BoxDecoration(
-                                          //                               shape: BoxShape
-                                          //                                   .circle,
-                                          //                               border: Border
-                                          //                                   .all(
-                                          //                                 width:
-                                          //                                     1,
-                                          //                                 color:
-                                          //                                     Theme.of(context).scaffoldBackgroundColor,
-                                          //                               ),
-                                          //                               color: AppColors
-                                          //                                   .btnPinkColor),
-                                          //                       child:
-                                          //                           IconButton(
-                                          //                               icon:
-                                          //                                   Icon(
-                                          //                                 FontAwesomeIcons
-                                          //                                     .image,
-                                          //                                 color:
-                                          //                                     Colors.white,
-                                          //                                 size:
-                                          //                                     30,
-                                          //                               ),
-                                          //                               onPressed:
-                                          //                                   () async {
-                                          //                                 // try {
-                                          //                                 //   XFile? file = await ImagePicker().pickImage(
-                                          //                                 //       source: ImageSource
-                                          //                                 //           .gallery,
-                                          //                                 //       maxHeight:
-                                          //                                 //       200,
-                                          //                                 //       maxWidth:
-                                          //                                 //       200,
-                                          //                                 //       imageQuality:
-                                          //                                 //       70);
-                                          //                                 //   setState(
-                                          //                                 //           () {
-                                          //                                 //         _imageFile =
-                                          //                                 //             File(file!.path);
-                                          //                                 //       });
-                                          //                                 // } catch (e) {
-                                          //                                 //   _pickImageError =
-                                          //                                 //       e;
-                                          //                                 //   //showBottomToast("Image picker error: $_pickImageError");
-                                          //                                 // }
-                                          //                               })),
-                                          //                 ],
-                                          //               )
-                                          //             ],
-                                          //           ),
-                                          //         );
-                                          //       });
-                                          // });
-                                        },
-                                      ),
-                                    )),
+                                        child: IconButton(
+                                          icon: Icon(
+                                            Icons.camera_alt,
+                                            color: AppColors.btnPinkColor,
+                                            size: 30,
+                                          ),
+                                          onPressed: () {
+                                            _showCupertinoModalSheet();
+                                            setState(() {});
+                                            //   showModalBottomSheet<void>(
+                                            //       backgroundColor:
+                                            //           Colors.transparent,
+                                            //       context: context,
+                                            //       builder:
+                                            //           (BuildContext context) {
+                                            //         //   return StatefulBuilder(builder:
+                                            //         //       (BuildContext context,
+                                            //         //           StateSetter setState) {
+                                            //         return Container(
+                                            //           height: 180,
+                                            //           decoration: const BoxDecoration(
+                                            //             color: Colors.white,
+                                            //             borderRadius:
+                                            //                  BorderRadius.only(
+                                            //               topLeft: Radius
+                                            //                   .circular(30.0),
+                                            //               topRight: Radius
+                                            //                   .circular(30.0),
+                                            //             ),
+                                            //           ),
+                                            //           margin: const EdgeInsets.fromLTRB(
+                                            //               0, 0, 0, 0),
+                                            //           // color: Colors.white,
+                                            //           child: Column(
+                                            //             crossAxisAlignment:
+                                            //                 CrossAxisAlignment
+                                            //                     .center,
+                                            //             //mainAxisSize: MainAxisSize.min,
+                                            //             children: <Widget>[
+                                            //               Row(
+                                            //                 children: [
+                                            //                 const  Expanded(
+                                            //                     child: Text(''),
+                                            //                   ),
+                                            //                   IconButton(
+                                            //                       icon: Icon(
+                                            //                           Icons
+                                            //                               .cancel,
+                                            //                           color: AppColors
+                                            //                               .btnPinkColor),
+                                            //                       onPressed: () =>
+                                            //                           Navigator.pop(
+                                            //                               context)),
+                                            //                 ],
+                                            //               ),
+                                            //              const SizedBox(
+                                            //                 height: 20,
+                                            //               ),
+                                            //               Row(
+                                            //                 children: [
+                                            //                  const SizedBox(
+                                            //                     width: 15,
+                                            //                   ),
+                                            //                   Container(
+                                            //                       height: 70,
+                                            //                       width: 70,
+                                            //                       decoration:
+                                            //                           BoxDecoration(
+                                            //                               shape: BoxShape
+                                            //                                   .circle,
+                                            //                               border: Border
+                                            //                                   .all(
+                                            //                                 width:
+                                            //                                     1,
+                                            //                                 color:
+                                            //                                     Theme.of(context).scaffoldBackgroundColor,
+                                            //                               ),
+                                            //                               color: AppColors
+                                            //                                   .btnPinkColor),
+                                            //                       child:
+                                            //                           IconButton(
+                                            //                               icon:
+                                            //                                   const Icon(
+                                            //                                 FontAwesomeIcons
+                                            //                                     .camera,
+                                            //                                 color:
+                                            //                                     Colors.white,
+                                            //                                 size:
+                                            //                                     30,
+                                            //                               ),
+                                            //                               onPressed:
+                                            //                                   () async {
+                                            //                                 // try {
+                                            //                                 //   //_imageFile =
+                                            //                                 //   XFile? file = await ImagePicker().pickImage(
+                                            //                                 //       source: ImageSource
+                                            //                                 //           .camera,
+                                            //                                 //       maxHeight:
+                                            //                                 //       200,
+                                            //                                 //       maxWidth:
+                                            //                                 //       200,
+                                            //                                 //       imageQuality:
+                                            //                                 //       70);
+                                            //                                 //   setState(
+                                            //                                 //           () {
+                                            //                                 //         _imageFile =
+                                            //                                 //             File(file!.path);
+                                            //                                 //       });
+                                            //                                 // } catch (e) {
+                                            //                                 //   _pickImageError =
+                                            //                                 //       e;
+                                            //                                 //   //showBottomToast("Image picker error: $_pickImageError");
+                                            //                                 // }
+                                            //                               })),
+                                            //                   SizedBox(
+                                            //                     width: 15,
+                                            //                   ),
+                                            //                   Container(
+                                            //                       height: 70,
+                                            //                       width: 70,
+                                            //                       decoration:
+                                            //                           BoxDecoration(
+                                            //                               shape: BoxShape
+                                            //                                   .circle,
+                                            //                               border: Border
+                                            //                                   .all(
+                                            //                                 width:
+                                            //                                     1,
+                                            //                                 color:
+                                            //                                     Theme.of(context).scaffoldBackgroundColor,
+                                            //                               ),
+                                            //                               color: AppColors
+                                            //                                   .btnPinkColor),
+                                            //                       child:
+                                            //                           IconButton(
+                                            //                               icon:
+                                            //                                   Icon(
+                                            //                                 FontAwesomeIcons
+                                            //                                     .image,
+                                            //                                 color:
+                                            //                                     Colors.white,
+                                            //                                 size:
+                                            //                                     30,
+                                            //                               ),
+                                            //                               onPressed:
+                                            //                                   () async {
+                                            //                                 // try {
+                                            //                                 //   XFile? file = await ImagePicker().pickImage(
+                                            //                                 //       source: ImageSource
+                                            //                                 //           .gallery,
+                                            //                                 //       maxHeight:
+                                            //                                 //       200,
+                                            //                                 //       maxWidth:
+                                            //                                 //       200,
+                                            //                                 //       imageQuality:
+                                            //                                 //       70);
+                                            //                                 //   setState(
+                                            //                                 //           () {
+                                            //                                 //         _imageFile =
+                                            //                                 //             File(file!.path);
+                                            //                                 //       });
+                                            //                                 // } catch (e) {
+                                            //                                 //   _pickImageError =
+                                            //                                 //       e;
+                                            //                                 //   //showBottomToast("Image picker error: $_pickImageError");
+                                            //                                 // }
+                                            //                               })),
+                                            //                 ],
+                                            //               )
+                                            //             ],
+                                            //           ),
+                                            //         );
+                                            //       });
+                                            // });
+                                          },
+                                        ),
+                                      )),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  'User Name ',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                    color: AppColors.textColor,
+                                    fontFamily: 'segoe-ui',
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                Text(
+                                  '*',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                      color: AppColors.btnPinkColor,
+                                      fontFamily: 'segoe-ui',
+                                      fontWeight: FontWeight.w600),
+                                ),
                               ],
                             ),
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                'User Name ',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                  color: AppColors.textColor,
-                                  fontFamily: 'segoe-ui',
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                ),
-                              ),
-                              Text(
-                                '*',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                    color: AppColors.btnPinkColor,
-                                    fontFamily: 'segoe-ui',
-                                    fontWeight: FontWeight.w600),
-                              ),
-                            ],
-                          ),
-                          TextFormField(
-                            textAlign: TextAlign.start,
-                            controller: txt_userName,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter user name';
-                              }
-                              return null;
-                            },
-                            style: TextStyle(
-                                fontFamily: 'segoe-ui',
-                                // fontWeight: FontWeight.w400,
-                                fontSize: 16,
-                                color: AppColors.textSignUpGrey),
-                            decoration: InputDecoration(
-                              labelStyle: TextStyle(
-                                color: AppColors.textLightGrey,
-                              ),
-                              enabledBorder: UnderlineInputBorder(
-                                borderSide:
-                                    BorderSide(color: AppColors.textLightGrey),
-                              ),
-                              focusedBorder: UnderlineInputBorder(
-                                borderSide:
-                                    BorderSide(color: AppColors.textLightGrey),
-                              ),
-                            ),
-                            keyboardType: TextInputType.name,
-                            textCapitalization: TextCapitalization.words,
-                            inputFormatters: <TextInputFormatter>[
-                              FilteringTextInputFormatter.allow(
-                                  RegExp("[a-zA-Z-0-9 ]")),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                'Email address ',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                  color: AppColors.textColor,
-                                  fontFamily: 'segoe-ui',
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                ),
-                              ),
-                              Text(
-                                '*',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                    color: AppColors.btnPinkColor,
-                                    fontFamily: 'segoe-ui',
-                                    fontWeight: FontWeight.w600),
-                              ),
-                            ],
-                          ),
-                          TextFormField(
-                            textAlign: TextAlign.start,
-                            controller: txt_email,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter email address';
-                              }
-                              return null;
-                            },
-                            style: TextStyle(
-                                fontFamily: 'segoe-ui',
-                                // fontWeight: FontWeight.w400,
-                                fontSize: 16,
-                                color: AppColors.textSignUpGrey),
-                            decoration: InputDecoration(
-                              labelStyle: TextStyle(
-                                color: AppColors.textLightGrey,
-                              ),
-                              enabledBorder: UnderlineInputBorder(
-                                borderSide:
-                                    BorderSide(color: AppColors.textLightGrey),
-                              ),
-                              focusedBorder: UnderlineInputBorder(
-                                borderSide:
-                                    BorderSide(color: AppColors.textLightGrey),
-                              ),
-                            ),
-                            keyboardType: TextInputType.text,
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                'Mobile Number ',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                  color: AppColors.textColor,
-                                  fontFamily: 'segoe-ui',
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                ),
-                              ),
-                              Text(
-                                '*',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                    color: AppColors.btnPinkColor,
-                                    fontFamily: 'segoe-ui',
-                                    fontWeight: FontWeight.w600),
-                              ),
-                            ],
-                          ),
-                          TextFormField(
+                            TextFormField(
                               textAlign: TextAlign.start,
-                              controller: txt_mobile,
+                              controller: txt_userName,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return 'Please enter mobile number';
+                                  return 'Please enter user name';
                                 }
                                 return null;
                               },
@@ -571,210 +460,216 @@ class _EditProfileState extends State<EditProfile> {
                                   color: AppColors.textLightGrey,
                                 ),
                                 enabledBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      color: AppColors.textLightGrey),
+                                  borderSide:
+                                      BorderSide(color: AppColors.textLightGrey),
                                 ),
                                 focusedBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                      color: AppColors.textLightGrey),
+                                  borderSide:
+                                      BorderSide(color: AppColors.textLightGrey),
                                 ),
                               ),
-                              keyboardType:
-                                  const TextInputType.numberWithOptions(
-                                      signed: true, decimal: true),
-                              inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly,
-                                LengthLimitingTextInputFormatter(10)
-                              ]),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                'Addresss',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                  color: AppColors.textColor,
-                                  fontFamily: 'segoe-ui',
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                ),
-                              ),
-                              Text(
-                                '*',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                    color: AppColors.btnPinkColor,
+                              keyboardType: TextInputType.name,
+                              textCapitalization: TextCapitalization.words,
+                              inputFormatters: <TextInputFormatter>[
+                                FilteringTextInputFormatter.allow(
+                                    RegExp("[a-zA-Z-0-9 ]")),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  'Email address ',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                    color: AppColors.textColor,
                                     fontFamily: 'segoe-ui',
-                                    fontWeight: FontWeight.w600),
-                              ),
-                            ],
-                          ),
-                          TextFormField(
-                            textAlign: TextAlign.start,
-                            controller: txt_address,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter address';
-                              }
-                              return null;
-                            },
-                            style: TextStyle(
-                                fontFamily: 'segoe-ui',
-                                // fontWeight: FontWeight.w400,
-                                fontSize: 16,
-                                color: AppColors.textSignUpGrey),
-                            decoration: InputDecoration(
-                              labelStyle: TextStyle(
-                                color: AppColors.textLightGrey,
-                              ),
-                              enabledBorder: UnderlineInputBorder(
-                                borderSide:
-                                    BorderSide(color: AppColors.textLightGrey),
-                              ),
-                              focusedBorder: UnderlineInputBorder(
-                                borderSide:
-                                    BorderSide(color: AppColors.textLightGrey),
-                              ),
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                Text(
+                                  '*',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                      color: AppColors.btnPinkColor,
+                                      fontFamily: 'segoe-ui',
+                                      fontWeight: FontWeight.w600),
+                                ),
+                              ],
                             ),
-                            keyboardType: TextInputType.text,
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                'State',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                  color: AppColors.textColor,
+                            TextFormField(
+                              textAlign: TextAlign.start,
+                              controller: txt_email,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Please enter email address';
+                                }
+                                return null;
+                              },
+                              style: TextStyle(
                                   fontFamily: 'segoe-ui',
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
+                                  // fontWeight: FontWeight.w400,
+                                  fontSize: 16,
+                                  color: AppColors.textSignUpGrey),
+                              decoration: InputDecoration(
+                                labelStyle: TextStyle(
+                                  color: AppColors.textLightGrey,
+                                ),
+                                enabledBorder: UnderlineInputBorder(
+                                  borderSide:
+                                      BorderSide(color: AppColors.textLightGrey),
+                                ),
+                                focusedBorder: UnderlineInputBorder(
+                                  borderSide:
+                                      BorderSide(color: AppColors.textLightGrey),
                                 ),
                               ),
-                              // Text(
-                              //   '*',
-                              //   textAlign: TextAlign.start,
-                              //   style: TextStyle(
-                              //       color: AppColors.btnPinkColor,
-                              //       fontFamily: 'segoe-ui',
-                              //       fontWeight: FontWeight.w600),
-                              // ),
-                            ],
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                            child: Container(
-                              margin: EdgeInsets.only(
-                                top: SizeConfig.heightMultiplier * 2,
-                              ),
-                              height: 55,
-                              child: FormField<String>(
-                                builder: (FormFieldState<String> state) {
-                                  return InputDecorator(
-                                      decoration: InputDecoration(
-                                        enabledBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey, 
-                                            width:
-                                                0.5, 
-                                          ),
-                                        ),
-                                        focusedBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey,
-                                            width: 0.5,
-                                          ),
-                                        ),
-                                        border: const UnderlineInputBorder(),
-                                        hintStyle: const TextStyle(
-                                            color: Colors.black),
-                                      ),
-                                    child: DropdownButtonHideUnderline(
-                                      child: DropdownButton<String>(
-                                        hint: Text(
-                                            txt_state.text == ''
-                                                ? "State"
-                                                : txt_state.text,
-                                            style: TextStyle(
-                                                color: txt_state.text == ''
-                                                    ? Colors.grey
-                                                    : Colors.black,
-                                                fontSize: 14)),
-                                        dropdownColor: Colors.white,
-                                        iconEnabledColor:
-                                            AppColors.btnPinkColor,
-                                        value: dropdownValuestate,
-                                        isDense: true,
-                                        onChanged: (newValue) {
-                                          setState(() {
-                                            dropdownValuestate = newValue;
-                                            // txt_state.text = dropdownValuestate;
-                                            if (_stateList.isNotEmpty) {
-                                              for (var model in _stateList) {
-                                                if (model.id.toString() ==
-                                                    newValue) {
-                                                  print('g1---->${model.name}');
-                                                  txt_state.text = model.name;
-                                                  break;
-                                                }
-                                              }
-                                            }
-                                            getCityListAPIClicked();
-                                          });
-                                        },
-                                        items: _stateList.map((model) {
-                                          return DropdownMenuItem(
-                                            value: model.id.toString(),
-                                            child: Text(
-                                              model.name.toString(),
-                                              style: const TextStyle(
-                                                  fontSize: 14,
-                                                  color: Colors.black),
-                                            ),
-                                          );
-                                        }).toList(),
-                                      ),
-                                    ),
-                                  );
+                              keyboardType: TextInputType.text,
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  'Mobile Number ',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                    color: AppColors.textColor,
+                                    fontFamily: 'segoe-ui',
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                Text(
+                                  '*',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                      color: AppColors.btnPinkColor,
+                                      fontFamily: 'segoe-ui',
+                                      fontWeight: FontWeight.w600),
+                                ),
+                              ],
+                            ),
+                            TextFormField(
+                                textAlign: TextAlign.start,
+                                controller: txt_mobile,
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return 'Please enter mobile number';
+                                  }
+                                  return null;
                                 },
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                'City',
-                                textAlign: TextAlign.start,
                                 style: TextStyle(
-                                  color: AppColors.textColor,
+                                    fontFamily: 'segoe-ui',
+                                    // fontWeight: FontWeight.w400,
+                                    fontSize: 16,
+                                    color: AppColors.textSignUpGrey),
+                                decoration: InputDecoration(
+                                  labelStyle: TextStyle(
+                                    color: AppColors.textLightGrey,
+                                  ),
+                                  enabledBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        color: AppColors.textLightGrey),
+                                  ),
+                                  focusedBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                        color: AppColors.textLightGrey),
+                                  ),
+                                ),
+                                keyboardType:
+                                    const TextInputType.numberWithOptions(
+                                        signed: true, decimal: true),
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                  LengthLimitingTextInputFormatter(10)
+                                ]),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  'Addresss',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                    color: AppColors.textColor,
+                                    fontFamily: 'segoe-ui',
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                Text(
+                                  '*',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                      color: AppColors.btnPinkColor,
+                                      fontFamily: 'segoe-ui',
+                                      fontWeight: FontWeight.w600),
+                                ),
+                              ],
+                            ),
+                            TextFormField(
+                              textAlign: TextAlign.start,
+                              controller: txt_address,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Please enter address';
+                                }
+                                return null;
+                              },
+                              style: TextStyle(
                                   fontFamily: 'segoe-ui',
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
+                                  // fontWeight: FontWeight.w400,
+                                  fontSize: 16,
+                                  color: AppColors.textSignUpGrey),
+                              decoration: InputDecoration(
+                                labelStyle: TextStyle(
+                                  color: AppColors.textLightGrey,
+                                ),
+                                enabledBorder: UnderlineInputBorder(
+                                  borderSide:
+                                      BorderSide(color: AppColors.textLightGrey),
+                                ),
+                                focusedBorder: UnderlineInputBorder(
+                                  borderSide:
+                                      BorderSide(color: AppColors.textLightGrey),
                                 ),
                               ),
-                              // Text(
-                              //   '*',
-                              //   textAlign: TextAlign.start,
-                              //   style: TextStyle(
-                              //       color: AppColors.btnPinkColor,
-                              //       fontFamily: 'segoe-ui',
-                              //       fontWeight: FontWeight.w600),
-                              // ),
-                            ],
-                          ),
-                          _cityList.isNotEmpty ?
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                            child: Container(
+                              keyboardType: TextInputType.text,
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  'State',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                    color: AppColors.textColor,
+                                    fontFamily: 'segoe-ui',
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                // Text(
+                                //   '*',
+                                //   textAlign: TextAlign.start,
+                                //   style: TextStyle(
+                                //       color: AppColors.btnPinkColor,
+                                //       fontFamily: 'segoe-ui',
+                                //       fontWeight: FontWeight.w600),
+                                // ),
+                              ],
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                              child: Container(
                                 margin: EdgeInsets.only(
                                   top: SizeConfig.heightMultiplier * 2,
                                 ),
@@ -782,59 +677,60 @@ class _EditProfileState extends State<EditProfile> {
                                 child: FormField<String>(
                                   builder: (FormFieldState<String> state) {
                                     return InputDecorator(
-                                      decoration: InputDecoration(
-                                        enabledBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey, 
-                                            width:
-                                                0.5, 
+                                        decoration: InputDecoration(
+                                          enabledBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey, 
+                                              width:
+                                                  0.5, 
+                                            ),
                                           ),
-                                        ),
-                                        focusedBorder: UnderlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: AppColors
-                                                .textSignUpGrey,
-                                            width: 0.5,
+                                          focusedBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey,
+                                              width: 0.5,
+                                            ),
                                           ),
+                                          border: const UnderlineInputBorder(),
+                                          hintStyle: const TextStyle(
+                                              color: Colors.black),
                                         ),
-                                        border: const UnderlineInputBorder(),
-                                        hintStyle: const TextStyle(
-                                            color: Colors.black),
-                                      ),
                                       child: DropdownButtonHideUnderline(
                                         child: DropdownButton<String>(
                                           hint: Text(
-                                            txt_city.text == ''
-                                                ? "City"
-                                                : txt_city.text,
-                                            style: TextStyle(
-                                              color: txt_state.text == ''
-                                                  ? Colors.grey
-                                                  : Colors.black,
-                                              fontSize: 14,
-                                            ),
-                                          ),
+                                              txt_state.text == ''
+                                                  ? "State"
+                                                  : txt_state.text,
+                                              style: TextStyle(
+                                                  color: txt_state.text == ''
+                                                      ? Colors.grey
+                                                      : Colors.black,
+                                                  fontSize: 14)),
                                           dropdownColor: Colors.white,
                                           iconEnabledColor:
                                               AppColors.btnPinkColor,
-                                          value: dropdownValuecity,
+                                          value: dropdownValuestate,
                                           isDense: true,
                                           onChanged: (newValue) {
                                             setState(() {
-                                              dropdownValuecity = newValue;
-                                              if (_cityList.isNotEmpty) {
-                                                for (var model in _cityList) {
+                                              dropdownValuestate = newValue;
+                                              // txt_state.text = dropdownValuestate;
+                                              if (_stateList.isNotEmpty) {
+                                                for (var model in _stateList) {
                                                   if (model.id.toString() ==
                                                       newValue) {
-                                                    txt_city.text = model.name;
+                                                    print('g1---->${model.name}');
+                                                    txt_state.text = model.name;
                                                     break;
                                                   }
                                                 }
                                               }
+                                              getCityListAPIClicked();
                                             });
                                           },
-                                          items: _cityList.map((model) {
+                                          items: _stateList.map((model) {
                                             return DropdownMenuItem(
                                               value: model.id.toString(),
                                               child: Text(
@@ -849,270 +745,377 @@ class _EditProfileState extends State<EditProfile> {
                                       ),
                                     );
                                   },
-                                )),
-                          )
-                         :Container(),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
-                            children: [
-                              Text(
-                                'Birth Date',
-                                textAlign: TextAlign.start,
-                                style: TextStyle(
-                                  color: AppColors.textColor,
-                                  fontFamily: 'segoe-ui',
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
                                 ),
                               ),
-                              // Text(
-                              //   '*',
-                              //   textAlign: TextAlign.start,
-                              //   style: TextStyle(
-                              //       color: AppColors.btnPinkColor,
-                              //       fontFamily: 'segoe-ui',
-                              //       fontWeight: FontWeight.w600),
-                              // ),
-                            ],
-                          ),
-                          TextFormField(
-                            controller: txt_dob,
-                            readOnly: true,
-                            //set it true, so that user will not able to edit text
-                            onTap: () async {
-                              DateTime? pickedDate = await showDatePicker(
-                                  context: context,
-                                  initialDate: DateTime.now(),
-                                  firstDate: DateTime(1960),
-                                  //DateTime.now() - not to allow to choose before today.
-                                  lastDate: DateTime.now());
-                              if (pickedDate != null) {
-                                print(
-                                    pickedDate); //pickedDate output format => 2021-03-10 00:00:00.000
-                                String formattedDate =
-                                    DateFormat('yyyy-MM-dd').format(pickedDate);
-                                print(
-                                    "formattedDate"); //formatted date output using intl package =>  2021-03-16
-                                //you can implement different kind of Date Format here according to your requirement
-
-                                setState(() {
-                                  txt_dob.text =
-                                      formattedDate; //set output date to TextField value.
-                                });
-                              } else {
-                                print("Date is not selected");
-                              }
-                            },
-                            style: TextStyle(
-                              color: AppColors.textColor,
-                              fontFamily: 'segoe-ui',
-                              fontWeight: FontWeight.w300,
-                              fontSize: 16,
                             ),
-
-                            decoration: InputDecoration(
-                                suffixIcon: Icon(
-                                  Icons.date_range,
-                                  color: AppColors.btnPinkColor,
-                                  size: 20,
-                                ),
-                                labelText: "mm/dd/yyyy",
-                                labelStyle: TextStyle(
-                                  color: AppColors.textSignUpGrey,
-                                  fontSize: 15,
-                                ),
-                                enabledBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: AppColors.textSignUpGrey,
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  'City',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                    color: AppColors.textColor,
+                                    fontFamily: 'segoe-ui',
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
                                   ),
-                                  //  when the TextFormField in unfocused
                                 ),
-                                focusedBorder: UnderlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: AppColors.textSignUpGrey,
+                                // Text(
+                                //   '*',
+                                //   textAlign: TextAlign.start,
+                                //   style: TextStyle(
+                                //       color: AppColors.btnPinkColor,
+                                //       fontFamily: 'segoe-ui',
+                                //       fontWeight: FontWeight.w600),
+                                // ),
+                              ],
+                            ),
+                            _cityList.isNotEmpty ?
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                              child: Container(
+                                  margin: EdgeInsets.only(
+                                    top: SizeConfig.heightMultiplier * 2,
                                   ),
-                                  //  when the TextFormField in focused
+                                  height: 55,
+                                  child: FormField<String>(
+                                    builder: (FormFieldState<String> state) {
+                                      return InputDecorator(
+                                        decoration: InputDecoration(
+                                          enabledBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey, 
+                                              width:
+                                                  0.5, 
+                                            ),
+                                          ),
+                                          focusedBorder: UnderlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: AppColors
+                                                  .textSignUpGrey,
+                                              width: 0.5,
+                                            ),
+                                          ),
+                                          border: const UnderlineInputBorder(),
+                                          hintStyle: const TextStyle(
+                                              color: Colors.black),
+                                        ),
+                                        child: DropdownButtonHideUnderline(
+                                          child: DropdownButton<String>(
+                                            hint: Text(
+                                              txt_city.text == ''
+                                                  ? "City"
+                                                  : txt_city.text,
+                                              style: TextStyle(
+                                                color: txt_state.text == ''
+                                                    ? Colors.grey
+                                                    : Colors.black,
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                            dropdownColor: Colors.white,
+                                            iconEnabledColor:
+                                                AppColors.btnPinkColor,
+                                            value: dropdownValuecity,
+                                            isDense: true,
+                                            onChanged: (newValue) {
+                                              setState(() {
+                                                dropdownValuecity = newValue;
+                                                if (_cityList.isNotEmpty) {
+                                                  for (var model in _cityList) {
+                                                    if (model.id.toString() ==
+                                                        newValue) {
+                                                      txt_city.text = model.name;
+                                                      break;
+                                                    }
+                                                  }
+                                                }
+                                              });
+                                            },
+                                            items: _cityList.map((model) {
+                                              return DropdownMenuItem(
+                                                value: model.id.toString(),
+                                                child: Text(
+                                                  model.name.toString(),
+                                                  style: const TextStyle(
+                                                      fontSize: 14,
+                                                      color: Colors.black),
+                                                ),
+                                              );
+                                            }).toList(),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  )),
+                            )
+                           :Container(),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  'Birth Date',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                    color: AppColors.textColor,
+                                    fontFamily: 'segoe-ui',
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
                                 ),
-                                border: const UnderlineInputBorder()),
-                            keyboardType: TextInputType.text,
-                            obscureText: false,
-                          ),
-                          const SizedBox(
-                            height: 15,
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              // Navigator.push(context, MaterialPageRoute(
-                              //   builder: (BuildContext context) =>
-                              //       Dashboard(),),);
-                            },
-                            child: InkWell(
-                              onTap: () {
-                                FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                    'editprofileSn_changepwd_btn_click',
-                                    'EditProfileScreen',
-                                    'EditProfileScreen Change Password Button Click');
-                                FirebaseAnalyticsGA4().setCurrentScreen(
-                                    "ChangePasswordScreen",
-                                    "EditProfileScreen");
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          const ChangePassword()),
-                                );
+                                // Text(
+                                //   '*',
+                                //   textAlign: TextAlign.start,
+                                //   style: TextStyle(
+                                //       color: AppColors.btnPinkColor,
+                                //       fontFamily: 'segoe-ui',
+                                //       fontWeight: FontWeight.w600),
+                                // ),
+                              ],
+                            ),
+                            TextFormField(
+                              controller: txt_dob,
+                              readOnly: true,
+                              //set it true, so that user will not able to edit text
+                              onTap: () async {
+                                DateTime? pickedDate = await showDatePicker(
+                                    context: context,
+                                    initialDate: DateTime.now(),
+                                    firstDate: DateTime(1960),
+                                    //DateTime.now() - not to allow to choose before today.
+                                    lastDate: DateTime.now());
+                                if (pickedDate != null) {
+                                  print(
+                                      pickedDate); //pickedDate output format => 2021-03-10 00:00:00.000
+                                  String formattedDate =
+                                      DateFormat('yyyy-MM-dd').format(pickedDate);
+                                  print(
+                                      "formattedDate"); //formatted date output using intl package =>  2021-03-16
+                                  //you can implement different kind of Date Format here according to your requirement
+      
+                                  setState(() {
+                                    txt_dob.text =
+                                        formattedDate; //set output date to TextField value.
+                                  });
+                                } else {
+                                  print("Date is not selected");
+                                }
                               },
-                              child: Text(
-                                "CHANGE PASSWORD",
-                                style: TextStyle(
-                                    color: AppColors.btnPinkColor,
-                                    fontFamily: 'segoe',
-                                    decoration: TextDecoration.underline,
-                                    fontSize: 14),
+                              style: TextStyle(
+                                color: AppColors.textColor,
+                                fontFamily: 'segoe-ui',
+                                fontWeight: FontWeight.w300,
+                                fontSize: 16,
                               ),
+      
+                              decoration: InputDecoration(
+                                  suffixIcon: Icon(
+                                    Icons.date_range,
+                                    color: AppColors.btnPinkColor,
+                                    size: 20,
+                                  ),
+                                  labelText: "yyyy-MM-dd",
+                                  labelStyle: TextStyle(
+                                    color: AppColors.textSignUpGrey,
+                                    fontSize: 15,
+                                  ),
+                                  enabledBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: AppColors.textSignUpGrey,
+                                    ),
+                                    //  when the TextFormField in unfocused
+                                  ),
+                                  focusedBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                      color: AppColors.textSignUpGrey,
+                                    ),
+                                    //  when the TextFormField in focused
+                                  ),
+                                  border: const UnderlineInputBorder()),
+                              keyboardType: TextInputType.text,
+                              obscureText: false,
                             ),
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              // RaisedButton(
-                              //   onPressed: () {
-                              //     Navigator.push(
-                              //       context,
-                              //       MaterialPageRoute(
-                              //         builder: (BuildContext context) =>
-                              //             Dashboard(),
-                              //       ),
-                              //     );
-                              //   },
-                              //   color: AppColors.cancelBtnBg,
-                              //   padding: EdgeInsets.symmetric(horizontal: 40),
-                              //   elevation: 2,
-                              //   shape: RoundedRectangleBorder(
-                              //       borderRadius: BorderRadius.circular(6)),
-                              //   child: Text(
-                              //     "CANCEL",
-                              //     style: TextStyle(
-                              //         fontSize: 16,
-                              //         fontFamily: 'segoe',
-                              //         letterSpacing: 2.2,
-                              //         color: Colors.white),
-                              //   ),
-                              // ),
-
-                              TextButton(
-                                style: TextButton.styleFrom(
-                                  backgroundColor: AppColors.cancelBtnBg,
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 40),
-                                  elevation: 2,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(6)),
-                                ),
-                                onPressed: () {
+                            const SizedBox(
+                              height: 15,
+                            ),
+                            TextButton(
+                              onPressed: () {
+                                // Navigator.push(context, MaterialPageRoute(
+                                //   builder: (BuildContext context) =>
+                                //       Dashboard(),),);
+                              },
+                              child: InkWell(
+                                onTap: () {
+                                  FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                      'editprofileSn_changepwd_btn_click',
+                                      'EditProfileScreen',
+                                      'EditProfileScreen Change Password Button Click');
                                   FirebaseAnalyticsGA4().setCurrentScreen(
-                                      "DashboardScreen", "EditProfileScreen");
+                                      "ChangePasswordScreen",
+                                      "EditProfileScreen");
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (BuildContext context) =>
-                                          const Dashboard(),
-                                    ),
+                                        builder: (context) =>
+                                            const ChangePassword()),
                                   );
                                 },
-                                child: const Text(
-                                  "CANCEL",
+                                child: Text(
+                                  "CHANGE PASSWORD",
                                   style: TextStyle(
-                                      fontSize: 16,
+                                      color: AppColors.btnPinkColor,
                                       fontFamily: 'segoe',
-                                      letterSpacing: 2.2,
-                                      color: Colors.white),
+                                      decoration: TextDecoration.underline,
+                                      fontSize: 14),
                                 ),
                               ),
-
-                              const SizedBox(
-                                width: 8,
-                              ),
-
-                              TextButton(
-                                style: TextButton.styleFrom(
-                                  backgroundColor: AppColors.btnPinkColor,
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 40),
-                                  elevation: 2,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(6)),
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                // RaisedButton(
+                                //   onPressed: () {
+                                //     Navigator.push(
+                                //       context,
+                                //       MaterialPageRoute(
+                                //         builder: (BuildContext context) =>
+                                //             Dashboard(),
+                                //       ),
+                                //     );
+                                //   },
+                                //   color: AppColors.cancelBtnBg,
+                                //   padding: EdgeInsets.symmetric(horizontal: 40),
+                                //   elevation: 2,
+                                //   shape: RoundedRectangleBorder(
+                                //       borderRadius: BorderRadius.circular(6)),
+                                //   child: Text(
+                                //     "CANCEL",
+                                //     style: TextStyle(
+                                //         fontSize: 16,
+                                //         fontFamily: 'segoe',
+                                //         letterSpacing: 2.2,
+                                //         color: Colors.white),
+                                //   ),
+                                // ),
+      
+                                TextButton(
+                                  style: TextButton.styleFrom(
+                                    backgroundColor: AppColors.cancelBtnBg,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 40),
+                                    elevation: 2,
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(6)),
+                                  ),
+                                  onPressed: () {
+                                    FirebaseAnalyticsGA4().setCurrentScreen(
+                                        "DashboardScreen", "EditProfileScreen");
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (BuildContext context) =>
+                                            const Dashboard(),
+                                      ),
+                                    );
+                                  },
+                                  child: const Text(
+                                    "CANCEL",
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: 'segoe',
+                                        letterSpacing: 2.2,
+                                        color: Colors.white),
+                                  ),
                                 ),
-                                onPressed: () {
-                                  if (_formKey.currentState!.validate() &&
-                                      EmailValidator.validate(txt_email.text) &&
-                                      txt_email.text.isNotEmpty &&
-                                      txt_mobile.text.isNotEmpty &&
-                                      txt_mobile.text.trim().length == 10) {
-                                    FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                        'editprofileSn_submit_btn_click',
-                                        'EditProfileScreen',
-                                        'EditProfileScreen Submit Button Click');
-                                    UpdateProfileCalled();
-                                    print("successful");
-                                    return;
-                                  } else if (txt_email.text.isEmpty) {
-                                    Fluttertoast.showToast(
-                                      msg: 'Please enter your email',
-                                      gravity: ToastGravity.CENTER,
-                                      toastLength: Toast.LENGTH_SHORT,
-                                    );
-                                  } else if (txt_email.text.isNotEmpty &&
-                                      !EmailValidator.validate(
-                                          txt_email.text)) {
-                                    Fluttertoast.showToast(
-                                      msg: 'Please enter your vaild email',
-                                      gravity: ToastGravity.CENTER,
-                                      toastLength: Toast.LENGTH_SHORT,
-                                    );
-                                  } else if (txt_mobile.text.isEmpty) {
-                                    Fluttertoast.showToast(
-                                      msg: 'Please enter mobile number',
-                                      gravity: ToastGravity.CENTER,
-                                      toastLength: Toast.LENGTH_SHORT,
-                                    );
-                                  } else if (txt_mobile.text.trim().length !=
-                                      10) {
-                                    Fluttertoast.showToast(
-                                      msg:
-                                          'Please enter your 10 digit mobile number',
-                                      gravity: ToastGravity.CENTER,
-                                      toastLength: Toast.LENGTH_SHORT,
-                                    );
-                                  }
-                                },
-                                child: const Text(
-                                  "SUBMIT",
-                                  style: TextStyle(
-                                      fontSize: 16,
-                                      fontFamily: 'segoe',
-                                      letterSpacing: 2.2,
-                                      color: Colors.white),
+      
+                                const SizedBox(
+                                  width: 8,
                                 ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 40,
-                          ),
-                        ],
+      
+                                TextButton(
+                                  style: TextButton.styleFrom(
+                                    backgroundColor: AppColors.btnPinkColor,
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 40),
+                                    elevation: 2,
+                                    shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(6)),
+                                  ),
+                                  onPressed: () {
+                                    if (_formKey.currentState!.validate() &&
+                                        EmailValidator.validate(txt_email.text) &&
+                                        txt_email.text.isNotEmpty &&
+                                        txt_mobile.text.isNotEmpty &&
+                                        txt_mobile.text.trim().length == 10) {
+                                      FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                          'editprofileSn_submit_btn_click',
+                                          'EditProfileScreen',
+                                          'EditProfileScreen Submit Button Click');
+                                      UpdateProfileCalled();
+                                      print("successful");
+                                      return;
+                                    } else if (txt_email.text.isEmpty) {
+                                      Fluttertoast.showToast(
+                                        msg: 'Please enter your email',
+                                        gravity: ToastGravity.CENTER,
+                                        toastLength: Toast.LENGTH_SHORT,
+                                      );
+                                    } else if (txt_email.text.isNotEmpty &&
+                                        !EmailValidator.validate(
+                                            txt_email.text)) {
+                                      Fluttertoast.showToast(
+                                        msg: 'Please enter your vaild email',
+                                        gravity: ToastGravity.CENTER,
+                                        toastLength: Toast.LENGTH_SHORT,
+                                      );
+                                    } else if (txt_mobile.text.isEmpty) {
+                                      Fluttertoast.showToast(
+                                        msg: 'Please enter mobile number',
+                                        gravity: ToastGravity.CENTER,
+                                        toastLength: Toast.LENGTH_SHORT,
+                                      );
+                                    } else if (txt_mobile.text.trim().length !=
+                                        10) {
+                                      Fluttertoast.showToast(
+                                        msg:
+                                            'Please enter your 10 digit mobile number',
+                                        gravity: ToastGravity.CENTER,
+                                        toastLength: Toast.LENGTH_SHORT,
+                                      );
+                                    }
+                                  },
+                                  child: const Text(
+                                    "SUBMIT",
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        fontFamily: 'segoe',
+                                        letterSpacing: 2.2,
+                                        color: Colors.white),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 40,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

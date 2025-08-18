@@ -37,119 +37,123 @@ class _StayAtKolhapurState extends State<StayAtKolhapur> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Stay At Kolhapur',
-          textAlign: TextAlign.left,
-          style: TextStyle(
-              color: AppColors.textColor,
-              fontFamily: 'segoe-ui',
-              fontWeight: FontWeight.w600,
-              fontSize: 18,
-              letterSpacing: 0.9),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Stay At Kolhapur',
+            textAlign: TextAlign.left,
+            style: TextStyle(
+                color: AppColors.textColor,
+                fontFamily: 'segoe-ui',
+                fontWeight: FontWeight.w600,
+                fontSize: 18,
+                letterSpacing: 0.9),
+          ),
+          leading: IconButton(
+            icon: Icon(FontAwesomeIcons.chevronLeft,
+                color: AppColors.hometextColor, size: 18),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          centerTitle: true,
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.btnTextColor,
         ),
-        leading: IconButton(
-          icon: Icon(FontAwesomeIcons.chevronLeft,
-              color: AppColors.hometextColor, size: 18),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
-            child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.btnTextColor,
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            // Padding(
-            //   padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-            //   child: _restuarantList.length > 0
-            //       ? ListView(
-            //           primary: false,
-            //           shrinkWrap: true,
-            //           padding: EdgeInsets.zero,
-            //           scrollDirection: Axis.vertical,
-            //           children: _restuarantList.map((model) {
-            // return CardStayAtKolhapur(
-            //               Name:
-            //                   model.name != null ? model.name : 'HOTEL  ATRIA',
-            //               CName: model.name != null || model.name.isEmpty
-            //                   ? model.website
-            //                   : 'www.hotelatria.com',
-            //               email: model.name != null
-            //                   ? model.email
-            //                   : 'info@hotelatria.com',
-            //               contact:
-            //                   model.name != null ? model.phone : '9988776655',
-            //             );
-            //           }).toList())
-            //       : showNoDataText(),
-            // ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
-              child: GridView.builder(
-                shrinkWrap: true,
-                scrollDirection: Axis.vertical,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 1,
-                  crossAxisSpacing: 1,
-                ),
-                itemCount: _restuarantList.length,
-                itemBuilder: (context, index) {
-                  return Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(100),
-                        side: BorderSide(
-                          color: AppColors.btnPinkColor,
-                          width: 0.5,
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              // Padding(
+              //   padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+              //   child: _restuarantList.length > 0
+              //       ? ListView(
+              //           primary: false,
+              //           shrinkWrap: true,
+              //           padding: EdgeInsets.zero,
+              //           scrollDirection: Axis.vertical,
+              //           children: _restuarantList.map((model) {
+              // return CardStayAtKolhapur(
+              //               Name:
+              //                   model.name != null ? model.name : 'HOTEL  ATRIA',
+              //               CName: model.name != null || model.name.isEmpty
+              //                   ? model.website
+              //                   : 'www.hotelatria.com',
+              //               email: model.name != null
+              //                   ? model.email
+              //                   : 'info@hotelatria.com',
+              //               contact:
+              //                   model.name != null ? model.phone : '9988776655',
+              //             );
+              //           }).toList())
+              //       : showNoDataText(),
+              // ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  scrollDirection: Axis.vertical,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 1,
+                    crossAxisSpacing: 1,
+                  ),
+                  itemCount: _restuarantList.length,
+                  itemBuilder: (context, index) {
+                    return Card(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(100),
+                          side: BorderSide(
+                            color: AppColors.btnPinkColor,
+                            width: 0.5,
+                          ),
                         ),
-                      ),
-                      // color: AppColors.btnPinkColor,
-                      child: InkWell(
-                          onTap: () {
-                            FirebaseAnalyticsGA4().sendAnalyticsEvent(
-                                'dashboardSn_image_click',
-                                'stay at kolhapur',
-                                'stay at kolhapur image link Click');
-                            _launchURL_Website(_restuarantList[index].website);
-                          },
-                          child: _restuarantList[index].logo_url == null ||
-                                  _restuarantList[index].logo_url == ''
-                              ? Container(
-                                  decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(5),
-                                  image: DecorationImage(
-                                      image: AssetImage(
-                                          AppAssetsConstants.noImage),
-                                      fit: BoxFit.contain),
-                                ))
-                              : CachedNetworkImage(
-                                  imageUrl: _restuarantList[index].logo_url,
-                                  fit: BoxFit.contain,
-                                  placeholder: (context, url) => const Center(
-                                      child: CircularProgressIndicator()),
-                                  errorWidget: (context, url, error) =>
-                                      Container(
+                        // color: AppColors.btnPinkColor,
+                        child: InkWell(
+                            onTap: () {
+                              FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                  'dashboardSn_image_click',
+                                  'stay at kolhapur',
+                                  'stay at kolhapur image link Click');
+                              _launchURL_Website(_restuarantList[index].website);
+                            },
+                            child: _restuarantList[index].logo_url == null ||
+                                    _restuarantList[index].logo_url == ''
+                                ? Container(
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(15),
-                                      image: DecorationImage(
-                                          image: AssetImage(
-                                              AppAssetsConstants.noImage),
-                                          fit: BoxFit.contain),
+                                    borderRadius: BorderRadius.circular(5),
+                                    image: DecorationImage(
+                                        image: AssetImage(
+                                            AppAssetsConstants.noImage),
+                                        fit: BoxFit.contain),
+                                  ))
+                                : CachedNetworkImage(
+                                    imageUrl: _restuarantList[index].logo_url,
+                                    fit: BoxFit.contain,
+                                    placeholder: (context, url) => const Center(
+                                        child: CircularProgressIndicator()),
+                                    errorWidget: (context, url, error) =>
+                                        Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(15),
+                                        image: DecorationImage(
+                                            image: AssetImage(
+                                                AppAssetsConstants.noImage),
+                                            fit: BoxFit.contain),
+                                      ),
                                     ),
-                                  ),
-                                )));
-                },
+                                  )));
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

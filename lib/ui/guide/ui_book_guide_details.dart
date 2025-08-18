@@ -43,305 +43,309 @@ class _BookGuideDetailsState extends State<BookGuideDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Book A Guide',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: AppColors.textColor,
-              fontFamily: 'segoe-ui',
-              fontWeight: FontWeight.w600,
-              fontSize: 18),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Book A Guide',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: AppColors.textColor,
+                fontFamily: 'segoe-ui',
+                fontWeight: FontWeight.w600,
+                fontSize: 18),
+          ),
+          leading: IconButton(
+            icon: Icon(FontAwesomeIcons.chevronLeft,
+                color: AppColors.hometextColor, size: 18),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          centerTitle: true,
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.appBarColor,
         ),
-        leading: IconButton(
-          icon: Icon(FontAwesomeIcons.chevronLeft,
-              color: AppColors.hometextColor, size: 18),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
-            child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.appBarColor,
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
-          child: Column(
-            children: [
-              Stack(alignment: Alignment.bottomCenter, children: <Widget>[
-                Image.asset(
-                  AppAssetsConstants.BookAGuideImg,
-                  fit: BoxFit.cover,
-                  height: 200,
-                ),
-                Container(
-                  color: Colors.black.withOpacity(0.6),
-                  alignment: Alignment.bottomLeft,
-                  child: Padding(
-                    padding: const EdgeInsets.all(15.0),
-                    child: RichText(
-                      text: const TextSpan(
-                        children: <TextSpan>[
-                          TextSpan(
-                              text: 'Book a Guide',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontFamily: 'segoe-ui',
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 20)),
-                        ],
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 15, 15, 0),
+            child: Column(
+              children: [
+                Stack(alignment: Alignment.bottomCenter, children: <Widget>[
+                  Image.asset(
+                    AppAssetsConstants.BookAGuideImg,
+                    fit: BoxFit.cover,
+                    height: 200,
+                  ),
+                  Container(
+                    color: Colors.black.withOpacity(0.6),
+                    alignment: Alignment.bottomLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: RichText(
+                        text: const TextSpan(
+                          children: <TextSpan>[
+                            TextSpan(
+                                text: 'Book a Guide',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontFamily: 'segoe-ui',
+                                    fontWeight: FontWeight.w400,
+                                    fontSize: 20)),
+                          ],
+                        ),
                       ),
                     ),
                   ),
+                ]),
+                const SizedBox(
+                  height: 25,
                 ),
-              ]),
-              const SizedBox(
-                height: 25,
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 10, 0, 0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      height: 90,
-                      width: 90,
-                      child: CircleAvatar(
-                        backgroundColor: Colors.black,
-                        backgroundImage: NetworkImage(
-                            // 'https://democheck.in/kolhapur_tourism/uploads/guide/dummy_pic.png'
-                            widget.objGuideList.path +
-                                '/' +
-                                widget.objGuideList.profile_pic),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 10, 0, 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: 90,
+                        width: 90,
+                        child: CircleAvatar(
+                          backgroundColor: Colors.black,
+                          backgroundImage: NetworkImage(
+                              // 'https://democheck.in/kolhapur_tourism/uploads/guide/dummy_pic.png'
+                              widget.objGuideList.path +
+                                  '/' +
+                                  widget.objGuideList.profile_pic),
+                        ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    Row(
-                      children: [
-                        Text(
-                          'Name : ',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.bookGuideDetailBoldText,
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            'Name : ',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
                           ),
-                        ),
-                        Text(
-                          widget.objGuideList.name,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      children: [
-                        Text(
-                          'Gender : ',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                        Text(
-                          widget.objGuideList.gender,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      children: [
-                        Text(
-                          'Language : ',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                        Text(
-                          getLanguages(),
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      children: [
-                        Text(
-                          'Contact No : ',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                        Text(
-                          widget.objGuideList.contact_no,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      children: [
-                        Text(
-                          'Email Address : ',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                        Text(
-                          widget.objGuideList.email,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Address : ',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                        SizedBox(
-                          width: 240,
-                          child: Text(
-                            widget.objGuideList.address,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+                          Text(
+                            widget.objGuideList.name,
                             style: TextStyle(
                               fontSize: 14,
                               fontFamily: 'segoe-ui',
                               color: AppColors.bookGuideDetailBoldText,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      children: [
-                        Text(
-                          'DOB : ',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                        Text(
-                          widget.objGuideList.dob,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontFamily: 'segoe-ui',
-                            color: AppColors.bookGuideDetailBoldText,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    TextButton(
-                      style: TextButton.styleFrom(
-                          backgroundColor: AppColors.btnPinkColor,
-                          padding: const EdgeInsets.symmetric(horizontal: 100),
-                          shape: RoundedRectangleBorder(
-                              side: BorderSide(color: AppColors.btnPinkColor),
-                              borderRadius: BorderRadius.circular(5.0))),
-                      onPressed: () =>
-                          launch("tel:${widget.objGuideList.contact_no}"),
-                      child: Row(
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
                         children: [
                           Text(
-                            'BOOK',
+                            'Gender : ',
                             style: TextStyle(
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w600,
-                                fontSize: 13,
-                                color: AppColors.btnTextColor),
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
                           ),
                           Text(
-                            ' YOUR',
+                            widget.objGuideList.gender,
                             style: TextStyle(
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w600,
-                                fontSize: 13,
-                                color: AppColors.btnTextColor),
-                          ),
-                          Text(
-                            ' GUIDE',
-                            style: TextStyle(
-                                fontFamily: 'segoe-ui',
-                                fontWeight: FontWeight.w600,
-                                fontSize: 13,
-                                color: AppColors.btnTextColor),
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
                           ),
                         ],
                       ),
-                    ),
-                    const SizedBox(
-                      height: 40,
-                    ),
-                  ],
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            'Language : ',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
+                          ),
+                          Text(
+                            getLanguages(),
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            'Contact No : ',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
+                          ),
+                          Text(
+                            widget.objGuideList.contact_no,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            'Email Address : ',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
+                          ),
+                          Text(
+                            widget.objGuideList.email,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Address : ',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
+                          ),
+                          SizedBox(
+                            width: 240,
+                            child: Text(
+                              widget.objGuideList.address,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontFamily: 'segoe-ui',
+                                color: AppColors.bookGuideDetailBoldText,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            'DOB : ',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
+                          ),
+                          Text(
+                            widget.objGuideList.dob,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'segoe-ui',
+                              color: AppColors.bookGuideDetailBoldText,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                            backgroundColor: AppColors.btnPinkColor,
+                            padding: const EdgeInsets.symmetric(horizontal: 100),
+                            shape: RoundedRectangleBorder(
+                                side: BorderSide(color: AppColors.btnPinkColor),
+                                borderRadius: BorderRadius.circular(5.0))),
+                        onPressed: () =>
+                            launch("tel:${widget.objGuideList.contact_no}"),
+                        child: Row(
+                          children: [
+                            Text(
+                              'BOOK',
+                              style: TextStyle(
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                  color: AppColors.btnTextColor),
+                            ),
+                            Text(
+                              ' YOUR',
+                              style: TextStyle(
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                  color: AppColors.btnTextColor),
+                            ),
+                            Text(
+                              ' GUIDE',
+                              style: TextStyle(
+                                  fontFamily: 'segoe-ui',
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                  color: AppColors.btnTextColor),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 40,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

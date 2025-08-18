@@ -33,92 +33,96 @@ class _WaysToTravelState extends State<WaysToTravel> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'Ways To Travel',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-              color: AppColors.textColor,
-              fontFamily: 'segoe-ui',
-              fontWeight: FontWeight.w600,
-              fontSize: 18,
-              wordSpacing: 0.9),
+    return  SafeArea(
+        top: false,
+        bottom: true,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'Ways To Travel',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: AppColors.textColor,
+                fontFamily: 'segoe-ui',
+                fontWeight: FontWeight.w600,
+                fontSize: 18,
+                wordSpacing: 0.9),
+          ),
+          leading: IconButton(
+            icon: Icon(FontAwesomeIcons.chevronLeft,
+                color: AppColors.hometextColor, size: 18),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          centerTitle: true,
+          bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(4.0),
+              child: Container(
+                color: AppColors.btnPinkColor,
+                height: 4.0,
+              )),
+          backgroundColor: AppColors.btnTextColor,
         ),
-        leading: IconButton(
-          icon: Icon(FontAwesomeIcons.chevronLeft,
-              color: AppColors.hometextColor, size: 18),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        centerTitle: true,
-        bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4.0),
-            child: Container(
-              color: AppColors.btnPinkColor,
-              height: 4.0,
-            )),
-        backgroundColor: AppColors.btnTextColor,
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 22, 10, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Ways To Reach Kolhapur',
-                style: TextStyle(
-                    fontFamily: 'segoe-ui',
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
-                    letterSpacing: 0.32,
-                    color: AppColors.titleColor),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              Row(
-                children: [
-                  SizedBox(
-                    width: SizeConfig.widthMultiplier * 85,
-                    child: Text(
-                      'Kolhapur is a major city in the state of Maharashtra. It has its own airport and railway station and is easily accessible from all across India by road, rail and air. Here is how to reach Kolhapur:',
-                      style: TextStyle(
-                          fontFamily: 'segoe-ui',
-                          // fontWeight: FontWeight.w400,
-                          fontSize: 16,
-                          overflow: TextOverflow.ellipsis,
-                          color: AppColors.titleColor,
-                          letterSpacing: 0.32),
-                      textAlign: TextAlign.left,
-                      maxLines: 5,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-              Container(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 15, 15, 0),
-                  child: TravelList.isNotEmpty
-                      ? ListView(
-                          primary: false,
-                          shrinkWrap: true,
-                          padding: EdgeInsets.zero,
-                          scrollDirection: Axis.vertical,
-                          children: TravelList.map((model) {
-                            return CardWaysTOTravel(
-                              title: model.title ?? "BY AIR",
-                              description: model.description ?? "Description",
-                              btnText: model.button_name ?? "BOOK A TICKET",
-                            );
-                          }).toList())
-                      : showNoDataText(),
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 22, 10, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Ways To Reach Kolhapur',
+                  style: TextStyle(
+                      fontFamily: 'segoe-ui',
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      letterSpacing: 0.32,
+                      color: AppColors.titleColor),
                 ),
-              ),
-            ],
+                const SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  children: [
+                    SizedBox(
+                      width: SizeConfig.widthMultiplier * 85,
+                      child: Text(
+                        'Kolhapur is a major city in the state of Maharashtra. It has its own airport and railway station and is easily accessible from all across India by road, rail and air. Here is how to reach Kolhapur:',
+                        style: TextStyle(
+                            fontFamily: 'segoe-ui',
+                            // fontWeight: FontWeight.w400,
+                            fontSize: 16,
+                            overflow: TextOverflow.ellipsis,
+                            color: AppColors.titleColor,
+                            letterSpacing: 0.32),
+                        textAlign: TextAlign.left,
+                        maxLines: 5,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 30,
+                ),
+                Container(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(0, 15, 15, 0),
+                    child: TravelList.isNotEmpty
+                        ? ListView(
+                            primary: false,
+                            shrinkWrap: true,
+                            padding: EdgeInsets.zero,
+                            scrollDirection: Axis.vertical,
+                            children: TravelList.map((model) {
+                              return CardWaysTOTravel(
+                                title: model.title ?? "BY AIR",
+                                description: model.description ?? "Description",
+                                btnText: model.button_name ?? "BOOK A TICKET",
+                              );
+                            }).toList())
+                        : showNoDataText(),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
