@@ -14,6 +14,7 @@ import 'package:intl/intl.dart';
 import 'package:kolhapur_tourism/model/model_city_list.dart';
 import 'package:kolhapur_tourism/model/model_stateList.dart';
 import 'package:kolhapur_tourism/ui/Auth/ui_change_password.dart';
+import 'package:kolhapur_tourism/ui/Auth/ui_splash_screen.dart';
 import 'package:kolhapur_tourism/ui/Dashboard/dashboard.dart';
 import 'package:kolhapur_tourism/util/analytics_GA4.dart';
 import 'package:kolhapur_tourism/util/app_util.dart';
@@ -92,9 +93,9 @@ class _EditProfileState extends State<EditProfile> {
 
   @override
   Widget build(BuildContext context) {
-    return  SafeArea(
-        top: false,
-        bottom: true,
+    return SafeArea(
+      top: false,
+      bottom: true,
       child: Scaffold(
         key: scaffoldKey,
         extendBodyBehindAppBar: true,
@@ -185,15 +186,16 @@ class _EditProfileState extends State<EditProfile> {
                                               backgroundImage: FileImage(
                                                   File(selectedImage.path)),
                                             )
-                                          : _userModel.data.profile_pic != null ||
-                                                  _userModel
-                                                      .data.profile_pic.isNotEmpty
+                                          : _userModel.data.profile_pic !=
+                                                      null ||
+                                                  _userModel.data.profile_pic
+                                                      .isNotEmpty
                                               ? CachedNetworkImage(
-                                                  imageUrl:
-                                                      _userModel.data.profile_pic,
-                                                  imageBuilder:
-                                                      (context, imageProvider) =>
-                                                          Stack(
+                                                  imageUrl: _userModel
+                                                      .data.profile_pic,
+                                                  imageBuilder: (context,
+                                                          imageProvider) =>
+                                                      Stack(
                                                     children: [
                                                       CircleAvatar(
                                                         radius: 75,
@@ -220,8 +222,8 @@ class _EditProfileState extends State<EditProfile> {
                                                               AppAssetsConstants
                                                                   .profileImg)),
                                                 )
-                                              : Image.asset(
-                                                  AppAssetsConstants.profileImg)),
+                                              : Image.asset(AppAssetsConstants
+                                                  .profileImg)),
                                   Positioned(
                                       bottom: 0,
                                       right: 0,
@@ -460,12 +462,12 @@ class _EditProfileState extends State<EditProfile> {
                                   color: AppColors.textLightGrey,
                                 ),
                                 enabledBorder: UnderlineInputBorder(
-                                  borderSide:
-                                      BorderSide(color: AppColors.textLightGrey),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textLightGrey),
                                 ),
                                 focusedBorder: UnderlineInputBorder(
-                                  borderSide:
-                                      BorderSide(color: AppColors.textLightGrey),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textLightGrey),
                                 ),
                               ),
                               keyboardType: TextInputType.name,
@@ -519,12 +521,12 @@ class _EditProfileState extends State<EditProfile> {
                                   color: AppColors.textLightGrey,
                                 ),
                                 enabledBorder: UnderlineInputBorder(
-                                  borderSide:
-                                      BorderSide(color: AppColors.textLightGrey),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textLightGrey),
                                 ),
                                 focusedBorder: UnderlineInputBorder(
-                                  borderSide:
-                                      BorderSide(color: AppColors.textLightGrey),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textLightGrey),
                                 ),
                               ),
                               keyboardType: TextInputType.text,
@@ -632,12 +634,12 @@ class _EditProfileState extends State<EditProfile> {
                                   color: AppColors.textLightGrey,
                                 ),
                                 enabledBorder: UnderlineInputBorder(
-                                  borderSide:
-                                      BorderSide(color: AppColors.textLightGrey),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textLightGrey),
                                 ),
                                 focusedBorder: UnderlineInputBorder(
-                                  borderSide:
-                                      BorderSide(color: AppColors.textLightGrey),
+                                  borderSide: BorderSide(
+                                      color: AppColors.textLightGrey),
                                 ),
                               ),
                               keyboardType: TextInputType.text,
@@ -677,26 +679,23 @@ class _EditProfileState extends State<EditProfile> {
                                 child: FormField<String>(
                                   builder: (FormFieldState<String> state) {
                                     return InputDecorator(
-                                        decoration: InputDecoration(
-                                          enabledBorder: UnderlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: AppColors
-                                                  .textSignUpGrey, 
-                                              width:
-                                                  0.5, 
-                                            ),
+                                      decoration: InputDecoration(
+                                        enabledBorder: UnderlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: AppColors.textSignUpGrey,
+                                            width: 0.5,
                                           ),
-                                          focusedBorder: UnderlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: AppColors
-                                                  .textSignUpGrey,
-                                              width: 0.5,
-                                            ),
-                                          ),
-                                          border: const UnderlineInputBorder(),
-                                          hintStyle: const TextStyle(
-                                              color: Colors.black),
                                         ),
+                                        focusedBorder: UnderlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: AppColors.textSignUpGrey,
+                                            width: 0.5,
+                                          ),
+                                        ),
+                                        border: const UnderlineInputBorder(),
+                                        hintStyle: const TextStyle(
+                                            color: Colors.black),
+                                      ),
                                       child: DropdownButtonHideUnderline(
                                         child: DropdownButton<String>(
                                           hint: Text(
@@ -721,7 +720,8 @@ class _EditProfileState extends State<EditProfile> {
                                                 for (var model in _stateList) {
                                                   if (model.id.toString() ==
                                                       newValue) {
-                                                    print('g1---->${model.name}');
+                                                    print(
+                                                        'g1---->${model.name}');
                                                     txt_state.text = model.name;
                                                     break;
                                                   }
@@ -773,87 +773,100 @@ class _EditProfileState extends State<EditProfile> {
                                 // ),
                               ],
                             ),
-                            _cityList.isNotEmpty ?
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                              child: Container(
-                                  margin: EdgeInsets.only(
-                                    top: SizeConfig.heightMultiplier * 2,
-                                  ),
-                                  height: 55,
-                                  child: FormField<String>(
-                                    builder: (FormFieldState<String> state) {
-                                      return InputDecorator(
-                                        decoration: InputDecoration(
-                                          enabledBorder: UnderlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: AppColors
-                                                  .textSignUpGrey, 
-                                              width:
-                                                  0.5, 
-                                            ),
-                                          ),
-                                          focusedBorder: UnderlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color: AppColors
-                                                  .textSignUpGrey,
-                                              width: 0.5,
-                                            ),
-                                          ),
-                                          border: const UnderlineInputBorder(),
-                                          hintStyle: const TextStyle(
-                                              color: Colors.black),
+                            _cityList.isNotEmpty
+                                ? Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                                    child: Container(
+                                        margin: EdgeInsets.only(
+                                          top: SizeConfig.heightMultiplier * 2,
                                         ),
-                                        child: DropdownButtonHideUnderline(
-                                          child: DropdownButton<String>(
-                                            hint: Text(
-                                              txt_city.text == ''
-                                                  ? "City"
-                                                  : txt_city.text,
-                                              style: TextStyle(
-                                                color: txt_state.text == ''
-                                                    ? Colors.grey
-                                                    : Colors.black,
-                                                fontSize: 14,
-                                              ),
-                                            ),
-                                            dropdownColor: Colors.white,
-                                            iconEnabledColor:
-                                                AppColors.btnPinkColor,
-                                            value: dropdownValuecity,
-                                            isDense: true,
-                                            onChanged: (newValue) {
-                                              setState(() {
-                                                dropdownValuecity = newValue;
-                                                if (_cityList.isNotEmpty) {
-                                                  for (var model in _cityList) {
-                                                    if (model.id.toString() ==
-                                                        newValue) {
-                                                      txt_city.text = model.name;
-                                                      break;
-                                                    }
-                                                  }
-                                                }
-                                              });
-                                            },
-                                            items: _cityList.map((model) {
-                                              return DropdownMenuItem(
-                                                value: model.id.toString(),
-                                                child: Text(
-                                                  model.name.toString(),
-                                                  style: const TextStyle(
-                                                      fontSize: 14,
-                                                      color: Colors.black),
+                                        height: 55,
+                                        child: FormField<String>(
+                                          builder:
+                                              (FormFieldState<String> state) {
+                                            return InputDecorator(
+                                              decoration: InputDecoration(
+                                                enabledBorder:
+                                                    UnderlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                    color: AppColors
+                                                        .textSignUpGrey,
+                                                    width: 0.5,
+                                                  ),
                                                 ),
-                                              );
-                                            }).toList(),
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  )),
-                            )
-                           :Container(),
+                                                focusedBorder:
+                                                    UnderlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                    color: AppColors
+                                                        .textSignUpGrey,
+                                                    width: 0.5,
+                                                  ),
+                                                ),
+                                                border:
+                                                    const UnderlineInputBorder(),
+                                                hintStyle: const TextStyle(
+                                                    color: Colors.black),
+                                              ),
+                                              child:
+                                                  DropdownButtonHideUnderline(
+                                                child: DropdownButton<String>(
+                                                  hint: Text(
+                                                    txt_city.text == ''
+                                                        ? "City"
+                                                        : txt_city.text,
+                                                    style: TextStyle(
+                                                      color:
+                                                          txt_state.text == ''
+                                                              ? Colors.grey
+                                                              : Colors.black,
+                                                      fontSize: 14,
+                                                    ),
+                                                  ),
+                                                  dropdownColor: Colors.white,
+                                                  iconEnabledColor:
+                                                      AppColors.btnPinkColor,
+                                                  value: dropdownValuecity,
+                                                  isDense: true,
+                                                  onChanged: (newValue) {
+                                                    setState(() {
+                                                      dropdownValuecity =
+                                                          newValue;
+                                                      if (_cityList
+                                                          .isNotEmpty) {
+                                                        for (var model
+                                                            in _cityList) {
+                                                          if (model.id
+                                                                  .toString() ==
+                                                              newValue) {
+                                                            txt_city.text =
+                                                                model.name;
+                                                            break;
+                                                          }
+                                                        }
+                                                      }
+                                                    });
+                                                  },
+                                                  items: _cityList.map((model) {
+                                                    return DropdownMenuItem(
+                                                      value:
+                                                          model.id.toString(),
+                                                      child: Text(
+                                                        model.name.toString(),
+                                                        style: const TextStyle(
+                                                            fontSize: 14,
+                                                            color:
+                                                                Colors.black),
+                                                      ),
+                                                    );
+                                                  }).toList(),
+                                                ),
+                                              ),
+                                            );
+                                          },
+                                        )),
+                                  )
+                                : Container(),
                             const SizedBox(
                               height: 20,
                             ),
@@ -894,11 +907,12 @@ class _EditProfileState extends State<EditProfile> {
                                   print(
                                       pickedDate); //pickedDate output format => 2021-03-10 00:00:00.000
                                   String formattedDate =
-                                      DateFormat('yyyy-MM-dd').format(pickedDate);
+                                      DateFormat('yyyy-MM-dd')
+                                          .format(pickedDate);
                                   print(
                                       "formattedDate"); //formatted date output using intl package =>  2021-03-16
                                   //you can implement different kind of Date Format here according to your requirement
-      
+
                                   setState(() {
                                     txt_dob.text =
                                         formattedDate; //set output date to TextField value.
@@ -913,7 +927,7 @@ class _EditProfileState extends State<EditProfile> {
                                 fontWeight: FontWeight.w300,
                                 fontSize: 16,
                               ),
-      
+
                               decoration: InputDecoration(
                                   suffixIcon: Icon(
                                     Icons.date_range,
@@ -1006,7 +1020,7 @@ class _EditProfileState extends State<EditProfile> {
                                 //         color: Colors.white),
                                 //   ),
                                 // ),
-      
+
                                 TextButton(
                                   style: TextButton.styleFrom(
                                     backgroundColor: AppColors.cancelBtnBg,
@@ -1036,11 +1050,11 @@ class _EditProfileState extends State<EditProfile> {
                                         color: Colors.white),
                                   ),
                                 ),
-      
+
                                 const SizedBox(
                                   width: 8,
                                 ),
-      
+
                                 TextButton(
                                   style: TextButton.styleFrom(
                                     backgroundColor: AppColors.btnPinkColor,
@@ -1052,7 +1066,8 @@ class _EditProfileState extends State<EditProfile> {
                                   ),
                                   onPressed: () {
                                     if (_formKey.currentState!.validate() &&
-                                        EmailValidator.validate(txt_email.text) &&
+                                        EmailValidator.validate(
+                                            txt_email.text) &&
                                         txt_email.text.isNotEmpty &&
                                         txt_mobile.text.isNotEmpty &&
                                         txt_mobile.text.trim().length == 10) {
@@ -1103,6 +1118,31 @@ class _EditProfileState extends State<EditProfile> {
                                   ),
                                 ),
                               ],
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            
+                            InkWell(
+                              onTap: () {
+                                FirebaseAnalyticsGA4().sendAnalyticsEvent(
+                                    'editprofileSn_delete_account_btn_click',
+                                    'EditProfileScreen',
+                                    'EditProfileScreen Delete account Button Click');
+
+                                showDeleteAccountDialog(context, () {
+                                  // 👇 Place your API call for delete account here
+                                  apiCallForDeleteMyAccount();
+                                });
+                              },
+                              child: Text(
+                                "Delete my Destinatin Kolhapur account",
+                                style: TextStyle(
+                                    color: AppColors.btnPinkColor,
+                                    fontFamily: 'segoe',
+                                    decoration: TextDecoration.underline,
+                                    fontSize: 14),
+                              ),
                             ),
                             const SizedBox(
                               height: 40,
@@ -1462,6 +1502,83 @@ class _EditProfileState extends State<EditProfile> {
         gravity: ToastGravity.CENTER,
         toastLength: Toast.LENGTH_SHORT,
       );
+    }
+  }
+
+//Function add for delete my account...G1
+  void showDeleteAccountDialog(BuildContext context, VoidCallback onConfirm) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Delete Account"),
+          content: const Text("Are you sure you want to delete your account?"),
+          actions: [
+            TextButton(
+              child: const Text("Cancel"),
+              onPressed: () {
+                Navigator.of(context).pop(); // close dialog
+              },
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+              ),
+              child: Text("Delete",
+                  style: TextStyle(
+                    color: AppColors.appBarColor,
+                    fontSize: 16,
+                    fontFamily: 'OpenSans',
+                    fontWeight: FontWeight.w600,
+                  )),
+              onPressed: () {
+                Navigator.of(context).pop(); // close dialog
+                onConfirm(); // call delete API
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+//Function add for delete my account api call...G1
+  Future<dynamic> apiCallForDeleteMyAccount() async {
+    // print(selectedImage.path);
+
+    showLoader(context);
+    var url = Uri.parse(updateUserActiveDactive);
+
+    try {
+      showLoader(context);
+      Response response;
+      var dio = Dio();
+      var formData = FormData.fromMap({
+        "session_token": _userModel.data.userSessionToken,
+        "user_id": _userModel.data.id,
+        "is_active": 1,
+      });
+      print('G1--->$formData');
+      print(url);
+      response = await dio.post('$url', data: formData, options: Options());
+      Navigator.of(context).pop();
+      if (response.statusCode == 200) {
+        print('Add Document:---> $response');
+        final jsonResponse = json.decode(response.toString());
+        LoginCallBackModelOTP model =
+            LoginCallBackModelOTP.fromJson(jsonResponse);
+        Navigator.pop(context);
+        showToast(model.message);
+        UserPreferences.setUserLogin(false);
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+                builder: (BuildContext context) => const SplashScreen()));
+      } else {
+        print("Failure");
+      }
+    } catch (e) {
+      print("Exception - makeProductRequest(): $e");
     }
   }
 }

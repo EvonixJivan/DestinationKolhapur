@@ -528,14 +528,18 @@ class _LoginScreenState extends State<LoginScreen> {
             "password": passwordController.text,
             "device_id": _deviceId,
           }));
+          print("-----------------------------");
       print(response.statusCode);
 //      isLoading = false;
 
       if (200 == response.statusCode) {
+          Navigator.pop(context);
         final jsonResponse = json.decode(response.body.toString());
+       
+      
         LoginCallBackModelOTP model =
             LoginCallBackModelOTP.fromJson(jsonResponse);
-        Navigator.pop(context);
+        // Navigator.pop(context);
         // showToast(model.message);
         showToast("Successfully login!");
 
@@ -553,11 +557,20 @@ class _LoginScreenState extends State<LoginScreen> {
             context,
             MaterialPageRoute(
                 builder: (BuildContext context) => const Dashboard()));
+        
       } else if (500 == response.statusCode) {
         Navigator.pop(context);
         final jsonResponse = json.decode(response.body.toString());
-        // showToast("Mobile Number Not Verified or OTP not correct");
-        showToast("Please enter valid email id or password");
+        showToast("Mobile Number Not Verified or OTP not correct");
+        // showToast(jsonResponse.message);
+        
+        } else if (401 == response.statusCode) {
+        Navigator.pop(context);
+        final jsonResponse = json.decode(response.body.toString());
+        // showToast(jsonResponse.message);
+        
+            showToast(jsonResponse["message"]);
+        
       } else {
         //  isLoading = false;
         Navigator.pop(context);

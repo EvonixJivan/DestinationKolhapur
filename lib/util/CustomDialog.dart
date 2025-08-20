@@ -247,8 +247,7 @@ class CustomDialog extends StatelessWidget {
 
   void _sendEmail(String text, BuildContext context) async {
     Navigator.of(context).pop();
-    final String email = 'mailto:' 'shruti@evonix.co' '?subject=' 'DSRW Issue and Query' '&body=' +
-        text;
+    final String email = 'mailto:shruti@evonix.co?subject=DSRW Issue and Query&body=$text';
     try {
       // await launch(_email);
     } catch (e) {

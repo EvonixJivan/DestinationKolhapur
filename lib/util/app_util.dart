@@ -102,6 +102,8 @@ class AppColors {
   static Color light_pink_card = const Color(0xFFCF0EBC);
   static Color lightTextColor = const Color(0xFF171C23);
   static Color greyTextColorTab = const Color(0xFFCDCACA);
+
+  static var white;
 }
 
 class AppConstants {

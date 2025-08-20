@@ -7,7 +7,6 @@ import 'package:kolhapur_tourism/util/analytics_GA4.dart';
 import 'package:kolhapur_tourism/util/loader.dart';
 import 'package:kolhapur_tourism/util/network_util.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
-import 'package:google_places_flutter/model/place_type.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 
 import '../../util/app_util.dart';

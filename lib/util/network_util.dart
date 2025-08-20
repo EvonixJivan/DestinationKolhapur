@@ -72,6 +72,7 @@ const days_list = '${base_url}days_list';
 const restaurant_details = '${base_url}restaurant_details';
 const news_events = '${base_url}news_events';
 const nearme = '${base_url}nearme';
+const updateUserActiveDactive = '${base_url}update_user_status';
 
 class NetworkUtil {
   static final NetworkUtil _instance = NetworkUtil.internal();
